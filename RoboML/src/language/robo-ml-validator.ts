@@ -1,5 +1,5 @@
 import { ValidationAcceptor, ValidationChecks, AstUtils } from 'langium';
-import type { RoboMLAstType, Func, EntryFunc, VarDecl, Parameter, VarCallExpr, Declaration, FuncCall, RoboMLProgram, If, Loop, Statement, Expression, VarAssign, Return } from './generated/ast.js';
+import type { RoboMLAstType, Func, EntryFunc, VarDecl, Parameter, VarCallExpr, Declaration, FuncCall, RoboMLProgram, If, Loop, Statement, Expression, VarAssign, Return, CallStmt } from './generated/ast.js';
 import type { RoboMLServices } from './robo-ml-module.js';
 import { DiagnosticTag } from 'vscode-languageserver-types';
 
@@ -26,7 +26,8 @@ export function registerValidationChecks(services: RoboMLServices) {
         VarDecl: [validator.checkUniqueVariableName, validator.checkVariableAssignmentType],
         Parameter: validator.checkUniqueParameterName,
         Return: validator.checkReturnType,
-        FuncCall: validator.checkFunctionCallArguments
+        FuncCall: validator.checkFunctionCallArguments,
+        CallStmt: validator.checkUnusedReturnValue
     };
     registry.register(checks, validator);
 }
@@ -307,43 +308,43 @@ export class RoboMLValidator {
         }
     }
 
-	checkUninitializedVariables(container: Func | EntryFunc, accept: ValidationAcceptor): void {
-	        const initialized = new Set<Declaration>();
-	        
-	        if (container.$type === 'Func') {
-	            const func = container as Func;
-	            func.parameter?.forEach(p => initialized.add(p));
-	        }
+    checkUninitializedVariables(container: Func | EntryFunc, accept: ValidationAcceptor): void {
+        const initialized = new Set<Declaration>();
 
-	        const allNodes = AstUtils.streamAllContents(container);
+        if (container.$type === 'Func') {
+            const func = container as Func;
+            func.parameter?.forEach(p => initialized.add(p));
+        }
 
-	        for (const node of allNodes) {
-	            if (node.$type === 'VarDecl') {
-	                const decl = node as VarDecl;
-	                if (decl.expression) {
-	                    initialized.add(decl);
-	                }
-	            } else if (node.$type === 'VarCallExpr') {
-	                const call = node as VarCallExpr;
-	                const decl = call.declaration?.ref;
-	                if (!decl) continue;
+        const allNodes = AstUtils.streamAllContents(container);
 
-	                const parent = call.$container;
-	                const isLeftOfAssignment = parent?.$type === 'VarAssign' && (parent as VarAssign).varCallExpr === call;
+        for (const node of allNodes) {
+            if (node.$type === 'VarDecl') {
+                const decl = node as VarDecl;
+                if (decl.expression) {
+                    initialized.add(decl);
+                }
+            } else if (node.$type === 'VarCallExpr') {
+                const call = node as VarCallExpr;
+                const decl = call.declaration?.ref;
+                if (!decl) continue;
 
-	                if (isLeftOfAssignment) {
-	                    initialized.add(decl);
-	                } else {
-	                    if (!initialized.has(decl)) {
-	                        accept('warning', `Variable '${decl.name}' is used before being assigned a value.`, {
-	                            node: call,
-	                            property: 'declaration'
-	                        });
-	                    }
-	                }
-	            }
-	        }
-	    }
+                const parent = call.$container;
+                const isLeftOfAssignment = parent?.$type === 'VarAssign' && (parent as VarAssign).varCallExpr === call;
+
+                if (isLeftOfAssignment) {
+                    initialized.add(decl);
+                } else {
+                    if (!initialized.has(decl)) {
+                        accept('warning', `Variable '${decl.name}' is used before being assigned a value.`, {
+                            node: call,
+                            property: 'declaration'
+                        });
+                    }
+                }
+            }
+        }
+    }
 
     checkReturnType(returnStmt: Return, accept: ValidationAcceptor): void {
         let container = returnStmt.$container;
@@ -407,6 +408,22 @@ export class RoboMLValidator {
                     index: i
                 });
             }
+        }
+    }
+
+    checkUnusedReturnValue(callStmt: CallStmt, accept: ValidationAcceptor): void {
+        const funcCall = callStmt.funcCall;
+        if (!funcCall) return;
+
+        const func = funcCall.function?.ref;
+        if (!func || !func.type) return;
+
+        if (func.type.$type === 'NumberType' || func.type.$type === 'BooleanType') {
+            const returnedType = func.type.$type === 'NumberType' ? 'number' : 'boolean';
+            accept('warning', `The return value of this function is '${returnedType}' but it is never used.`, {
+                node: callStmt,
+                property: 'funcCall'
+            });
         }
     }
 
