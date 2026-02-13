@@ -50,7 +50,6 @@ NumberType returns NumberType:
 BooleanType returns BooleanType:
 	{BooleanType} 'boolean';
 
-// Correction ici : Syntactic predicate pour l'expression optionnelle
 Return returns Return:
 	{Return}
 	'Return' (=>expression=Expression)?;
@@ -58,7 +57,6 @@ Return returns Return:
 VarDecl returns VarDecl:
 	'var' datatype=Datatype name=EString ('=' expression=Expression)?;
 
-// Correction ici : On s'assure que VarCallExpr est bien reconnu comme une cible
 VarAssign returns VarAssign:
 	varCallExpr=VarCallExpr '=' expression=Expression;
 
@@ -95,7 +93,6 @@ Backward returns Backward:
 CallStmt returns CallStmt:
 	funcCall=FuncCall;
 
-// Utilisation d'un prédicat pour différencier l'appel de la simple référence
 FuncCall returns FuncCall:
 	function=[Func|EString] '(' (params+=Expression ( "," params+=Expression)* )? ')';
 
