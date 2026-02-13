@@ -25,7 +25,8 @@ export function registerValidationChecks(services: RoboMLServices) {
         Loop: validator.checkDeadCode,
         VarDecl: [validator.checkUniqueVariableName, validator.checkVariableAssignmentType],
         Parameter: validator.checkUniqueParameterName,
-        Return: validator.checkReturnType
+        Return: validator.checkReturnType,
+        FuncCall: validator.checkFunctionCallArguments
     };
     registry.register(checks, validator);
 }
@@ -361,6 +362,43 @@ export class RoboMLValidator {
                 accept('error', `Type mismatch: Expected return type '${expectedType}', but found '${actualType}'.`, {
                     node: returnStmt,
                     property: 'expression'
+                });
+            }
+        }
+    }
+
+    checkFunctionCallArguments(funcCall: FuncCall, accept: ValidationAcceptor): void {
+        const func = funcCall.function?.ref;
+        if (!func) return;
+
+        const expectedParams = func.parameter || [];
+        const providedArgs = funcCall.params || [];
+
+        if (expectedParams.length !== providedArgs.length) {
+            accept('error', `Expected ${expectedParams.length} arguments, but got ${providedArgs.length}.`, {
+                node: funcCall,
+                property: 'function'
+            });
+        }
+
+        const minLen = Math.min(expectedParams.length, providedArgs.length);
+
+        for (let i = 0; i < minLen; i++) {
+            const expectedParam = expectedParams[i];
+            const providedArg = providedArgs[i];
+
+            let expectedType = 'unknown';
+            if (expectedParam.datatype) {
+                expectedType = expectedParam.datatype.$type === 'NumberType' ? 'number' : 'boolean';
+            }
+
+            const actualType = this.inferType(providedArg);
+
+            if (actualType !== 'unknown' && expectedType !== 'unknown' && actualType !== expectedType) {
+                accept('error', `Argument type mismatch for parameter '${expectedParam.name}': Expected '${expectedType}', but found '${actualType}'.`, {
+                    node: funcCall,
+                    property: 'params',
+                    index: i
                 });
             }
         }
