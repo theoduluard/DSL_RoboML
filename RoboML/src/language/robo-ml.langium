@@ -51,7 +51,7 @@ BooleanType returns BooleanType:
 ;
 
 Return returns Return:
-    'Return' expression=Expression
+    'Return' expression=Expression?
 ;
 
 VarDecl returns VarDecl:

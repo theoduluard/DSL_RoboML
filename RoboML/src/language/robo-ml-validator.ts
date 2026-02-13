@@ -1,5 +1,5 @@
 import { ValidationAcceptor, ValidationChecks, AstUtils } from 'langium';
-import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter, VarCallExpr, FuncCall, RoboML, If, Loop, Statement, Expression, VarAssign } from './generated/ast.js';
+import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter, VarCallExpr, FuncCall, RoboML, If, Loop, Statement, Expression, VarAssign, Return } from './generated/ast.js';
 import type { RoboMLServices } from './robo-ml-module.js';
 import { DiagnosticTag } from 'vscode-languageserver-types';
 
@@ -24,7 +24,8 @@ export function registerValidationChecks(services: RoboMLServices) {
         If: validator.checkDeadCode,
         Loop: validator.checkDeadCode,
         VarDecl: [validator.checkUniqueVariableName, validator.checkVariableAssignmentType],
-        Parameter: validator.checkUniqueParameterName
+        Parameter: validator.checkUniqueParameterName,
+        Return: validator.checkReturnType
     };
     registry.register(checks, validator);
 }
@@ -255,8 +256,8 @@ export class RoboMLValidator {
     /**
      * Helper to infer the type of any given expression.
      */
-    inferType(expr: Expression): 'number' | 'boolean' | 'unknown' {
-        if (!expr) return 'unknown';
+    inferType(expr: Expression | undefined): 'number' | 'boolean' | 'void' | 'unknown' {
+        if (!expr) return 'void';
 
         if (expr.$type === 'NumberConst' || expr.$type === 'ObstacleDistanceGetter' || expr.$type === 'TimeGetter') {
             return 'number';
@@ -333,6 +334,34 @@ export class RoboMLValidator {
                         });
                     }
                 }
+            }
+        }
+    }
+
+    checkReturnType(returnStmt: Return, accept: ValidationAcceptor): void {
+        let container = returnStmt.$container;
+
+        while (container && container.$type !== 'Func' && container.$type !== 'EntryFunction') {
+            container = container.$container;
+        }
+
+        if (!container) return;
+
+        let expectedType = 'void';
+        if (container.$type === 'Func') {
+            const funcType = (container as Func).type?.$type;
+            if (funcType === 'NumberType') expectedType = 'number';
+            else if (funcType === 'BooleanType') expectedType = 'boolean';
+        }
+
+        const actualType = this.inferType(returnStmt.expression);
+
+        if (actualType !== 'unknown') {
+            if (actualType !== expectedType) {
+                accept('error', `Type mismatch: Expected return type '${expectedType}', but found '${actualType}'.`, {
+                    node: returnStmt,
+                    property: 'expression'
+                });
             }
         }
     }
