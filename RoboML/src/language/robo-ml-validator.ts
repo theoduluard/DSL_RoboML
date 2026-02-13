@@ -30,7 +30,6 @@ export class RoboMLValidator {
     }
 
     checkUniqueVariableName(varDecl: VarDecl, accept: ValidationAcceptor): void {
-        // Remonte l'arbre manuellement pour trouver la fonction parente
         let container = varDecl.$container;
         while (container && container.$type !== 'Func' && container.$type !== 'EntryFunction') {
             container = container.$container;
@@ -38,17 +37,29 @@ export class RoboMLValidator {
 
         if (!container || !varDecl.name) return;
 
-        // Récupération des statements du bloc
-        const statements = (container as Func | EntryFunction).statement || [];
+        if (container.$type === 'Func') {
+            const func = container as Func;
+            const parameters = func.parameter || [];
 
-        // Recherche d'une autre déclaration avec le même nom
-        const duplicate = statements.find(s =>
+            const duplicateParam = parameters.find(p => p.name === varDecl.name);
+
+            if (duplicateParam) {
+                accept('error', `La variable '${varDecl.name}' utilise le même nom qu'un paramètre de la fonction.`, {
+                    node: varDecl,
+                    property: 'name'
+                });
+                return;
+            }
+        }
+
+        const statements = (container as Func | EntryFunction).statement || [];
+        const duplicateVar = statements.find(s =>
             s.$type === 'VarDecl' &&
             s !== varDecl &&
             (s as VarDecl).name === varDecl.name
         );
 
-        if (duplicate) {
+        if (duplicateVar) {
             accept('error', `La variable '${varDecl.name}' est déjà définie dans cette portée.`, {
                 node: varDecl,
                 property: 'name'
