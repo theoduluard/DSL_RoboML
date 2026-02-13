@@ -35,6 +35,7 @@ public class RoboMLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getTypeAccess().getAlternatives(), "rule__Type__Alternatives");
 			builder.put(grammarAccess.getDatatypeAccess().getAlternatives(), "rule__Datatype__Alternatives");
 			builder.put(grammarAccess.getDistanceUnitAccess().getAlternatives(), "rule__DistanceUnit__Alternatives");
+			builder.put(grammarAccess.getDeclarationAccess().getAlternatives(), "rule__Declaration__Alternatives");
 			builder.put(grammarAccess.getEStringAccess().getAlternatives(), "rule__EString__Alternatives");
 			builder.put(grammarAccess.getEqualityExpressionAccess().getAlternatives_1(), "rule__EqualityExpression__Alternatives_1");
 			builder.put(grammarAccess.getComparisonExpressionAccess().getAlternatives_1(), "rule__ComparisonExpression__Alternatives_1");
@@ -42,15 +43,11 @@ public class RoboMLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getMultiplicativeExpressionAccess().getAlternatives_1(), "rule__MultiplicativeExpression__Alternatives_1");
 			builder.put(grammarAccess.getAtomicExpressionAccess().getAlternatives(), "rule__AtomicExpression__Alternatives");
 			builder.put(grammarAccess.getEBooleanAccess().getAlternatives(), "rule__EBoolean__Alternatives");
-			builder.put(grammarAccess.getRoboMLAccess().getGroup(), "rule__RoboML__Group__0");
-			builder.put(grammarAccess.getRoboMLAccess().getGroup_0(), "rule__RoboML__Group_0__0");
-			builder.put(grammarAccess.getRoboMLAccess().getGroup_2(), "rule__RoboML__Group_2__0");
-			builder.put(grammarAccess.getFunctionAccess().getGroup(), "rule__Function__Group__0");
-			builder.put(grammarAccess.getFunctionAccess().getGroup_4(), "rule__Function__Group_4__0");
-			builder.put(grammarAccess.getFunctionAccess().getGroup_4_1(), "rule__Function__Group_4_1__0");
-			builder.put(grammarAccess.getFunctionAccess().getGroup_7(), "rule__Function__Group_7__0");
-			builder.put(grammarAccess.getEntryFunctionAccess().getGroup(), "rule__EntryFunction__Group__0");
-			builder.put(grammarAccess.getEntryFunctionAccess().getGroup_6(), "rule__EntryFunction__Group_6__0");
+			builder.put(grammarAccess.getRoboMLProgramAccess().getGroup(), "rule__RoboMLProgram__Group__0");
+			builder.put(grammarAccess.getFuncAccess().getGroup(), "rule__Func__Group__0");
+			builder.put(grammarAccess.getFuncAccess().getGroup_4(), "rule__Func__Group_4__0");
+			builder.put(grammarAccess.getFuncAccess().getGroup_4_1(), "rule__Func__Group_4_1__0");
+			builder.put(grammarAccess.getEntryFuncAccess().getGroup(), "rule__EntryFunc__Group__0");
 			builder.put(grammarAccess.getParameterAccess().getGroup(), "rule__Parameter__Group__0");
 			builder.put(grammarAccess.getNumberTypeAccess().getGroup(), "rule__NumberType__Group__0");
 			builder.put(grammarAccess.getBooleanTypeAccess().getGroup(), "rule__BooleanType__Group__0");
@@ -59,9 +56,8 @@ public class RoboMLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getVarDeclAccess().getGroup_3(), "rule__VarDecl__Group_3__0");
 			builder.put(grammarAccess.getVarAssignAccess().getGroup(), "rule__VarAssign__Group__0");
 			builder.put(grammarAccess.getIfAccess().getGroup(), "rule__If__Group__0");
-			builder.put(grammarAccess.getIfAccess().getGroup_6(), "rule__If__Group_6__0");
+			builder.put(grammarAccess.getIfAccess().getGroup_5(), "rule__If__Group_5__0");
 			builder.put(grammarAccess.getLoopAccess().getGroup(), "rule__Loop__Group__0");
-			builder.put(grammarAccess.getLoopAccess().getGroup_3(), "rule__Loop__Group_3__0");
 			builder.put(grammarAccess.getSpeedSetterAccess().getGroup(), "rule__SpeedSetter__Group__0");
 			builder.put(grammarAccess.getUnclockAccess().getGroup(), "rule__Unclock__Group__0");
 			builder.put(grammarAccess.getClockAccess().getGroup(), "rule__Clock__Group__0");
@@ -96,23 +92,19 @@ public class RoboMLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getMetersAccess().getGroup(), "rule__Meters__Group__0");
 			builder.put(grammarAccess.getMillimetersAccess().getGroup(), "rule__Millimeters__Group__0");
 			builder.put(grammarAccess.getVoidTypeAccess().getGroup(), "rule__VoidType__Group__0");
-			builder.put(grammarAccess.getRoboMLAccess().getFunctionAssignment_0_0(), "rule__RoboML__FunctionAssignment_0_0");
-			builder.put(grammarAccess.getRoboMLAccess().getFunctionAssignment_0_1(), "rule__RoboML__FunctionAssignment_0_1");
-			builder.put(grammarAccess.getRoboMLAccess().getEntryFunctionAssignment_1(), "rule__RoboML__EntryFunctionAssignment_1");
-			builder.put(grammarAccess.getRoboMLAccess().getFunctionAssignment_2_0(), "rule__RoboML__FunctionAssignment_2_0");
-			builder.put(grammarAccess.getRoboMLAccess().getFunctionAssignment_2_1(), "rule__RoboML__FunctionAssignment_2_1");
-			builder.put(grammarAccess.getFunctionAccess().getTypeAssignment_1(), "rule__Function__TypeAssignment_1");
-			builder.put(grammarAccess.getFunctionAccess().getNameAssignment_2(), "rule__Function__NameAssignment_2");
-			builder.put(grammarAccess.getFunctionAccess().getParameterAssignment_4_0(), "rule__Function__ParameterAssignment_4_0");
-			builder.put(grammarAccess.getFunctionAccess().getParameterAssignment_4_1_1(), "rule__Function__ParameterAssignment_4_1_1");
-			builder.put(grammarAccess.getFunctionAccess().getStatementAssignment_7_0(), "rule__Function__StatementAssignment_7_0");
-			builder.put(grammarAccess.getFunctionAccess().getStatementAssignment_7_1(), "rule__Function__StatementAssignment_7_1");
-			builder.put(grammarAccess.getEntryFunctionAccess().getVoidtypeAssignment_1(), "rule__EntryFunction__VoidtypeAssignment_1");
-			builder.put(grammarAccess.getEntryFunctionAccess().getStatementAssignment_6_0(), "rule__EntryFunction__StatementAssignment_6_0");
-			builder.put(grammarAccess.getEntryFunctionAccess().getStatementAssignment_6_1(), "rule__EntryFunction__StatementAssignment_6_1");
+			builder.put(grammarAccess.getRoboMLProgramAccess().getFunctionAssignment_0(), "rule__RoboMLProgram__FunctionAssignment_0");
+			builder.put(grammarAccess.getRoboMLProgramAccess().getEntryFunctionAssignment_1(), "rule__RoboMLProgram__EntryFunctionAssignment_1");
+			builder.put(grammarAccess.getRoboMLProgramAccess().getFunctionAssignment_2(), "rule__RoboMLProgram__FunctionAssignment_2");
+			builder.put(grammarAccess.getFuncAccess().getTypeAssignment_1(), "rule__Func__TypeAssignment_1");
+			builder.put(grammarAccess.getFuncAccess().getNameAssignment_2(), "rule__Func__NameAssignment_2");
+			builder.put(grammarAccess.getFuncAccess().getParameterAssignment_4_0(), "rule__Func__ParameterAssignment_4_0");
+			builder.put(grammarAccess.getFuncAccess().getParameterAssignment_4_1_1(), "rule__Func__ParameterAssignment_4_1_1");
+			builder.put(grammarAccess.getFuncAccess().getStatementAssignment_7(), "rule__Func__StatementAssignment_7");
+			builder.put(grammarAccess.getEntryFuncAccess().getVoidtypeAssignment_1(), "rule__EntryFunc__VoidtypeAssignment_1");
+			builder.put(grammarAccess.getEntryFuncAccess().getStatementAssignment_6(), "rule__EntryFunc__StatementAssignment_6");
 			builder.put(grammarAccess.getParameterAccess().getDatatypeAssignment_0(), "rule__Parameter__DatatypeAssignment_0");
 			builder.put(grammarAccess.getParameterAccess().getNameAssignment_1(), "rule__Parameter__NameAssignment_1");
-			builder.put(grammarAccess.getReturnAccess().getExpressionAssignment_1(), "rule__Return__ExpressionAssignment_1");
+			builder.put(grammarAccess.getReturnAccess().getExpressionAssignment_2(), "rule__Return__ExpressionAssignment_2");
 			builder.put(grammarAccess.getVarDeclAccess().getDatatypeAssignment_1(), "rule__VarDecl__DatatypeAssignment_1");
 			builder.put(grammarAccess.getVarDeclAccess().getNameAssignment_2(), "rule__VarDecl__NameAssignment_2");
 			builder.put(grammarAccess.getVarDeclAccess().getExpressionAssignment_3_1(), "rule__VarDecl__ExpressionAssignment_3_1");
@@ -120,12 +112,9 @@ public class RoboMLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getVarAssignAccess().getExpressionAssignment_2(), "rule__VarAssign__ExpressionAssignment_2");
 			builder.put(grammarAccess.getIfAccess().getExpressionAssignment_1(), "rule__If__ExpressionAssignment_1");
 			builder.put(grammarAccess.getIfAccess().getThenBodyAssignment_3(), "rule__If__ThenBodyAssignment_3");
-			builder.put(grammarAccess.getIfAccess().getThenBodyAssignment_4(), "rule__If__ThenBodyAssignment_4");
-			builder.put(grammarAccess.getIfAccess().getElseBodyAssignment_6_2(), "rule__If__ElseBodyAssignment_6_2");
-			builder.put(grammarAccess.getIfAccess().getElseBodyAssignment_6_3(), "rule__If__ElseBodyAssignment_6_3");
+			builder.put(grammarAccess.getIfAccess().getElseBodyAssignment_5_2(), "rule__If__ElseBodyAssignment_5_2");
 			builder.put(grammarAccess.getLoopAccess().getExpressionAssignment_1(), "rule__Loop__ExpressionAssignment_1");
-			builder.put(grammarAccess.getLoopAccess().getBodyAssignment_3_0(), "rule__Loop__BodyAssignment_3_0");
-			builder.put(grammarAccess.getLoopAccess().getBodyAssignment_3_1(), "rule__Loop__BodyAssignment_3_1");
+			builder.put(grammarAccess.getLoopAccess().getBodyAssignment_3(), "rule__Loop__BodyAssignment_3");
 			builder.put(grammarAccess.getSpeedSetterAccess().getExpressionAssignment_2(), "rule__SpeedSetter__ExpressionAssignment_2");
 			builder.put(grammarAccess.getSpeedSetterAccess().getDistanceUnitAssignment_4(), "rule__SpeedSetter__DistanceUnitAssignment_4");
 			builder.put(grammarAccess.getUnclockAccess().getExpressionAssignment_1(), "rule__Unclock__ExpressionAssignment_1");
@@ -142,7 +131,7 @@ public class RoboMLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getFuncCallAccess().getFunctionAssignment_0(), "rule__FuncCall__FunctionAssignment_0");
 			builder.put(grammarAccess.getFuncCallAccess().getParamsAssignment_2_0(), "rule__FuncCall__ParamsAssignment_2_0");
 			builder.put(grammarAccess.getFuncCallAccess().getParamsAssignment_2_1_1(), "rule__FuncCall__ParamsAssignment_2_1_1");
-			builder.put(grammarAccess.getVarCallExprAccess().getVarDeclAssignment(), "rule__VarCallExpr__VarDeclAssignment");
+			builder.put(grammarAccess.getVarCallExprAccess().getDeclarationAssignment(), "rule__VarCallExpr__DeclarationAssignment");
 			builder.put(grammarAccess.getOrExpressionAccess().getRightExprAssignment_1_2(), "rule__OrExpression__RightExprAssignment_1_2");
 			builder.put(grammarAccess.getAndExpressionAccess().getRightExprAssignment_1_2(), "rule__AndExpression__RightExprAssignment_1_2");
 			builder.put(grammarAccess.getEqualityExpressionAccess().getRightExprAssignment_1_0_2(), "rule__EqualityExpression__RightExprAssignment_1_0_2");
@@ -154,8 +143,8 @@ public class RoboMLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getMultiplicativeExpressionAccess().getRightExprAssignment_1_0_2(), "rule__MultiplicativeExpression__RightExprAssignment_1_0_2");
 			builder.put(grammarAccess.getMultiplicativeExpressionAccess().getRightExprAssignment_1_1_2(), "rule__MultiplicativeExpression__RightExprAssignment_1_1_2");
 			builder.put(grammarAccess.getObstacleDistanceGetterAccess().getDistanceUnitAssignment_4(), "rule__ObstacleDistanceGetter__DistanceUnitAssignment_4");
-			builder.put(grammarAccess.getBooleanConstAccess().getValueAssignment(), "rule__BooleanConst__ValueAssignment");
 			builder.put(grammarAccess.getNumberConstAccess().getValueAssignment(), "rule__NumberConst__ValueAssignment");
+			builder.put(grammarAccess.getBooleanConstAccess().getValueAssignment(), "rule__BooleanConst__ValueAssignment");
 		}
 	}
 	

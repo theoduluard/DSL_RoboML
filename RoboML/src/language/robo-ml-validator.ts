@@ -1,5 +1,5 @@
 import { ValidationAcceptor, ValidationChecks, AstUtils } from 'langium';
-import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter, VarCallExpr, FuncCall, RoboML, If, Loop, Statement, Expression, VarAssign, Return } from './generated/ast.js';
+import type { RoboMLAstType, Func, EntryFunc, VarDecl, Parameter, VarCallExpr, Declaration, FuncCall, RoboMLProgram, If, Loop, Statement, Expression, VarAssign, Return } from './generated/ast.js';
 import type { RoboMLServices } from './robo-ml-module.js';
 import { DiagnosticTag } from 'vscode-languageserver-types';
 
@@ -10,7 +10,7 @@ export function registerValidationChecks(services: RoboMLServices) {
     const registry = services.validation.ValidationRegistry;
     const validator = services.validation.RoboMLValidator;
     const checks: ValidationChecks<RoboMLAstType> = {
-        RoboML: validator.checkUnusedFunctions,
+        RoboMLProgram: validator.checkUnusedFunctions,
         Func: [
             validator.checkFunctionNameStartsWithLowerCase,
             validator.checkUnusedVariables,
@@ -19,7 +19,7 @@ export function registerValidationChecks(services: RoboMLServices) {
             validator.checkUniqueFunctionName,
             validator.checkUninitializedVariables
         ],
-        EntryFunction: [validator.checkUnusedVariables, validator.checkDeadCode,
+        EntryFunc: [validator.checkUnusedVariables, validator.checkDeadCode,
         validator.checkUninitializedVariables],
         If: validator.checkDeadCode,
         Loop: validator.checkDeadCode,
@@ -54,7 +54,7 @@ export class RoboMLValidator {
 
             let siblingStatements: Statement[] = [];
 
-            if (parent.$type === 'Func' || parent.$type === 'EntryFunction') {
+            if (parent.$type === 'Func' || parent.$type === 'EntryFunc') {
                 siblingStatements = parent.statement || [];
             } else if (parent.$type === 'If') {
                 if (parent.thenBody && parent.thenBody.includes(current)) {
@@ -116,7 +116,7 @@ export class RoboMLValidator {
      * Checks if variables are declared but never used.
      * Grays out the variable in the editor.
      */
-    checkUnusedVariables(container: Func | EntryFunction, accept: ValidationAcceptor): void {
+    checkUnusedVariables(container: Func | EntryFunc, accept: ValidationAcceptor): void {
         const declaredVariables = new Map<string, VarDecl>();
         const usedVariableNames = new Set<string>();
 
@@ -131,7 +131,7 @@ export class RoboMLValidator {
             }
             else if (node.$type === 'VarCallExpr') {
                 const call = node as VarCallExpr;
-                const linkedVar = call.varDecl?.ref;
+                const linkedVar = call.declaration?.ref;
                 if (linkedVar) {
                     usedVariableNames.add(linkedVar.name);
                 }
@@ -165,7 +165,7 @@ export class RoboMLValidator {
         for (const node of allNodes) {
             if (node.$type === 'VarCallExpr') {
                 const call = node as VarCallExpr;
-                const refName = call.varDecl?.$refText;
+                const refName = call.declaration?.$refText;
                 if (refName) {
                     usedParameterNames.add(refName);
                 }
@@ -183,7 +183,7 @@ export class RoboMLValidator {
         }
     }
 
-    checkUnusedFunctions(model: RoboML, accept: ValidationAcceptor): void {
+    checkUnusedFunctions(model: RoboMLProgram, accept: ValidationAcceptor): void {
         const declaredFunctions = model.function || [];
         if (declaredFunctions.length === 0) return;
 
@@ -211,7 +211,7 @@ export class RoboMLValidator {
         }
     }
 
-    checkDeadCode(node: Func | EntryFunction | If | Loop, accept: ValidationAcceptor): void {
+    checkDeadCode(node: Func | EntryFunc | If | Loop, accept: ValidationAcceptor): void {
         const checkStatements = (statements: Statement[]) => {
             let isDead = false;
             for (const stmt of statements) {
@@ -227,7 +227,7 @@ export class RoboMLValidator {
             }
         };
 
-        if (node.$type === 'Func' || node.$type === 'EntryFunction') {
+        if (node.$type === 'Func' || node.$type === 'EntryFunc') {
             checkStatements(node.statement || []);
         } else if (node.$type === 'If') {
             checkStatements((node as If).thenBody || []);
@@ -238,7 +238,7 @@ export class RoboMLValidator {
     }
 
     checkUniqueFunctionName(func: Func, accept: ValidationAcceptor): void {
-        const root = func.$container as RoboML;
+        const root = func.$container as RoboMLProgram;
         if (!root || !root.function || !func.name) return;
 
         const duplicate = root.function.find(f =>
@@ -268,7 +268,7 @@ export class RoboMLValidator {
         }
 
         if (expr.$type === 'VarCallExpr') {
-            const varDecl = (expr as VarCallExpr).varDecl?.ref;
+            const varDecl = (expr as VarCallExpr).declaration?.ref;
             if (varDecl && varDecl.datatype) {
                 return varDecl.datatype.$type === 'NumberType' ? 'number' : 'boolean';
             }
@@ -307,42 +307,48 @@ export class RoboMLValidator {
         }
     }
 
-    checkUninitializedVariables(container: Func | EntryFunction, accept: ValidationAcceptor): void {
-        const initialized = new Set<VarDecl>();
-        const allNodes = AstUtils.streamAllContents(container);
+	checkUninitializedVariables(container: Func | EntryFunc, accept: ValidationAcceptor): void {
+	        const initialized = new Set<Declaration>();
+	        
+	        if (container.$type === 'Func') {
+	            const func = container as Func;
+	            func.parameter?.forEach(p => initialized.add(p));
+	        }
 
-        for (const node of allNodes) {
-            if (node.$type === 'VarDecl') {
-                const decl = node as VarDecl;
-                if (decl.expression) {
-                    initialized.add(decl);
-                }
-            } else if (node.$type === 'VarCallExpr') {
-                const call = node as VarCallExpr;
-                const decl = call.varDecl?.ref;
-                if (!decl) continue;
+	        const allNodes = AstUtils.streamAllContents(container);
 
-                const parent = call.$container;
-                const isLeftOfAssignment = parent?.$type === 'VarAssign' && (parent as VarAssign).varCallExpr === call;
+	        for (const node of allNodes) {
+	            if (node.$type === 'VarDecl') {
+	                const decl = node as VarDecl;
+	                if (decl.expression) {
+	                    initialized.add(decl);
+	                }
+	            } else if (node.$type === 'VarCallExpr') {
+	                const call = node as VarCallExpr;
+	                const decl = call.declaration?.ref;
+	                if (!decl) continue;
 
-                if (isLeftOfAssignment) {
-                    initialized.add(decl);
-                } else {
-                    if (!initialized.has(decl)) {
-                        accept('warning', `Variable '${decl.name}' is used before being assigned a value.`, {
-                            node: call,
-                            property: 'varDecl'
-                        });
-                    }
-                }
-            }
-        }
-    }
+	                const parent = call.$container;
+	                const isLeftOfAssignment = parent?.$type === 'VarAssign' && (parent as VarAssign).varCallExpr === call;
+
+	                if (isLeftOfAssignment) {
+	                    initialized.add(decl);
+	                } else {
+	                    if (!initialized.has(decl)) {
+	                        accept('warning', `Variable '${decl.name}' is used before being assigned a value.`, {
+	                            node: call,
+	                            property: 'declaration'
+	                        });
+	                    }
+	                }
+	            }
+	        }
+	    }
 
     checkReturnType(returnStmt: Return, accept: ValidationAcceptor): void {
         let container = returnStmt.$container;
 
-        while (container && container.$type !== 'Func' && container.$type !== 'EntryFunction') {
+        while (container && container.$type !== 'Func' && container.$type !== 'EntryFunc') {
             container = container.$container;
         }
 

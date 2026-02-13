@@ -9,9 +9,9 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
+import roboML.Declaration;
 import roboML.RoboMLPackage;
 import roboML.VarCallExpr;
-import roboML.VarDecl;
 
 /**
  * <!-- begin-user-doc -->
@@ -21,21 +21,21 @@ import roboML.VarDecl;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link roboML.impl.VarCallExprImpl#getVarDecl <em>Var Decl</em>}</li>
+ *   <li>{@link roboML.impl.VarCallExprImpl#getDeclaration <em>Declaration</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class VarCallExprImpl extends ExpressionImpl implements VarCallExpr {
 	/**
-	 * The cached value of the '{@link #getVarDecl() <em>Var Decl</em>}' reference.
+	 * The cached value of the '{@link #getDeclaration() <em>Declaration</em>}' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see #getVarDecl()
+	 * @see #getDeclaration()
 	 * @generated
 	 * @ordered
 	 */
-	protected VarDecl varDecl;
+	protected Declaration declaration;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -62,17 +62,17 @@ public class VarCallExprImpl extends ExpressionImpl implements VarCallExpr {
 	 * @generated
 	 */
 	@Override
-	public VarDecl getVarDecl() {
-		if (varDecl != null && varDecl.eIsProxy()) {
-			InternalEObject oldVarDecl = (InternalEObject) varDecl;
-			varDecl = (VarDecl) eResolveProxy(oldVarDecl);
-			if (varDecl != oldVarDecl) {
+	public Declaration getDeclaration() {
+		if (declaration != null && declaration.eIsProxy()) {
+			InternalEObject oldDeclaration = (InternalEObject) declaration;
+			declaration = (Declaration) eResolveProxy(oldDeclaration);
+			if (declaration != oldDeclaration) {
 				if (eNotificationRequired())
-					eNotify(new ENotificationImpl(this, Notification.RESOLVE, RoboMLPackage.VAR_CALL_EXPR__VAR_DECL,
-							oldVarDecl, varDecl));
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, RoboMLPackage.VAR_CALL_EXPR__DECLARATION,
+							oldDeclaration, declaration));
 			}
 		}
-		return varDecl;
+		return declaration;
 	}
 
 	/**
@@ -80,8 +80,8 @@ public class VarCallExprImpl extends ExpressionImpl implements VarCallExpr {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public VarDecl basicGetVarDecl() {
-		return varDecl;
+	public Declaration basicGetDeclaration() {
+		return declaration;
 	}
 
 	/**
@@ -90,12 +90,12 @@ public class VarCallExprImpl extends ExpressionImpl implements VarCallExpr {
 	 * @generated
 	 */
 	@Override
-	public void setVarDecl(VarDecl newVarDecl) {
-		VarDecl oldVarDecl = varDecl;
-		varDecl = newVarDecl;
+	public void setDeclaration(Declaration newDeclaration) {
+		Declaration oldDeclaration = declaration;
+		declaration = newDeclaration;
 		if (eNotificationRequired())
-			eNotify(new ENotificationImpl(this, Notification.SET, RoboMLPackage.VAR_CALL_EXPR__VAR_DECL, oldVarDecl,
-					varDecl));
+			eNotify(new ENotificationImpl(this, Notification.SET, RoboMLPackage.VAR_CALL_EXPR__DECLARATION,
+					oldDeclaration, declaration));
 	}
 
 	/**
@@ -106,10 +106,10 @@ public class VarCallExprImpl extends ExpressionImpl implements VarCallExpr {
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
-		case RoboMLPackage.VAR_CALL_EXPR__VAR_DECL:
+		case RoboMLPackage.VAR_CALL_EXPR__DECLARATION:
 			if (resolve)
-				return getVarDecl();
-			return basicGetVarDecl();
+				return getDeclaration();
+			return basicGetDeclaration();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -122,8 +122,8 @@ public class VarCallExprImpl extends ExpressionImpl implements VarCallExpr {
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
-		case RoboMLPackage.VAR_CALL_EXPR__VAR_DECL:
-			setVarDecl((VarDecl) newValue);
+		case RoboMLPackage.VAR_CALL_EXPR__DECLARATION:
+			setDeclaration((Declaration) newValue);
 			return;
 		}
 		super.eSet(featureID, newValue);
@@ -137,8 +137,8 @@ public class VarCallExprImpl extends ExpressionImpl implements VarCallExpr {
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
-		case RoboMLPackage.VAR_CALL_EXPR__VAR_DECL:
-			setVarDecl((VarDecl) null);
+		case RoboMLPackage.VAR_CALL_EXPR__DECLARATION:
+			setDeclaration((Declaration) null);
 			return;
 		}
 		super.eUnset(featureID);
@@ -152,8 +152,8 @@ public class VarCallExprImpl extends ExpressionImpl implements VarCallExpr {
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
-		case RoboMLPackage.VAR_CALL_EXPR__VAR_DECL:
-			return varDecl != null;
+		case RoboMLPackage.VAR_CALL_EXPR__DECLARATION:
+			return declaration != null;
 		}
 		return super.eIsSet(featureID);
 	}

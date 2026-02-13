@@ -10,9 +10,7 @@ import org.eclipse.emf.common.notify.Notification;
 
 import org.eclipse.emf.ecore.EStructuralFeature;
 
-import org.eclipse.emf.edit.provider.ComposeableAdapterFactory;
 import org.eclipse.emf.edit.provider.IItemPropertyDescriptor;
-import org.eclipse.emf.edit.provider.ItemPropertyDescriptor;
 import org.eclipse.emf.edit.provider.ViewerNotification;
 
 import roboML.RoboMLFactory;
@@ -25,7 +23,7 @@ import roboML.VarDecl;
  * <!-- end-user-doc -->
  * @generated
  */
-public class VarDeclItemProvider extends StatementItemProvider {
+public class VarDeclItemProvider extends DeclarationItemProvider {
 	/**
 	 * This constructs an instance from a factory and a notifier.
 	 * <!-- begin-user-doc -->
@@ -47,24 +45,8 @@ public class VarDeclItemProvider extends StatementItemProvider {
 		if (itemPropertyDescriptors == null) {
 			super.getPropertyDescriptors(object);
 
-			addNamePropertyDescriptor(object);
 		}
 		return itemPropertyDescriptors;
-	}
-
-	/**
-	 * This adds a property descriptor for the Name feature.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	protected void addNamePropertyDescriptor(Object object) {
-		itemPropertyDescriptors
-				.add(createItemPropertyDescriptor(((ComposeableAdapterFactory) adapterFactory).getRootAdapterFactory(),
-						getResourceLocator(), getString("_UI_VarDecl_name_feature"),
-						getString("_UI_PropertyDescriptor_description", "_UI_VarDecl_name_feature", "_UI_VarDecl_type"),
-						RoboMLPackage.Literals.VAR_DECL__NAME, true, false, false,
-						ItemPropertyDescriptor.GENERIC_VALUE_IMAGE, null, null));
 	}
 
 	/**
@@ -79,7 +61,6 @@ public class VarDeclItemProvider extends StatementItemProvider {
 	public Collection<? extends EStructuralFeature> getChildrenFeatures(Object object) {
 		if (childrenFeatures == null) {
 			super.getChildrenFeatures(object);
-			childrenFeatures.add(RoboMLPackage.Literals.VAR_DECL__DATATYPE);
 			childrenFeatures.add(RoboMLPackage.Literals.VAR_DECL__EXPRESSION);
 		}
 		return childrenFeatures;
@@ -144,10 +125,6 @@ public class VarDeclItemProvider extends StatementItemProvider {
 		updateChildren(notification);
 
 		switch (notification.getFeatureID(VarDecl.class)) {
-		case RoboMLPackage.VAR_DECL__NAME:
-			fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), false, true));
-			return;
-		case RoboMLPackage.VAR_DECL__DATATYPE:
 		case RoboMLPackage.VAR_DECL__EXPRESSION:
 			fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), true, false));
 			return;
@@ -165,12 +142,6 @@ public class VarDeclItemProvider extends StatementItemProvider {
 	@Override
 	protected void collectNewChildDescriptors(Collection<Object> newChildDescriptors, Object object) {
 		super.collectNewChildDescriptors(newChildDescriptors, object);
-
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.VAR_DECL__DATATYPE,
-				RoboMLFactory.eINSTANCE.createNumberType()));
-
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.VAR_DECL__DATATYPE,
-				RoboMLFactory.eINSTANCE.createBooleanType()));
 
 		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.VAR_DECL__EXPRESSION,
 				RoboMLFactory.eINSTANCE.createFuncCall()));

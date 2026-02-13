@@ -2,179 +2,183 @@ grammar RoboML
 import 'Terminals'
 import 'roboML-types'
 
-entry RoboML returns RoboML:
-    (function+=Func  (function+=Func )* )? entryFunction=EntryFunction  (function+=Func  (function+=Func )* )?
+entry RoboMLProgram returns RoboMLProgram:
+    (function+=Func )* entryFunction=EntryFunc  (function+=Func )*  
 ;
 
 Statement returns Statement:
-    Return | VarDecl | VarAssign | If | Loop | SpeedSetter | Unclock | Clock | Right | Left | Forward | Backward | CallStmt
+    Return | VarDecl | VarAssign | If | Loop | SpeedSetter | Unclock | Clock | Right | Left | Forward | Backward | CallStmt 
 ;
 
 Type returns Type:
-    VoidType | NumberType | BooleanType
+    VoidType | NumberType | BooleanType 
 ;
 
 Datatype returns Datatype:
-    NumberType | BooleanType
+    NumberType | BooleanType 
 ;
 
 Expression returns Expression:
-    OrExpression
+    OrExpression 
 ;
 
 DistanceUnit returns DistanceUnit:
-    Centimeters | Meters | Millimeters
+    Centimeters | Meters | Millimeters 
+;
+
+Declaration returns Declaration:
+    Parameter | VarDecl 
 ;
 
 Func returns Func:
-    'let' ^type=Type  name=EString  '(' (parameter+=Parameter  ("," parameter+=Parameter  )* )? ')' '{' (statement+=Statement  (statement+=Statement )* )? '}'
+    'let' ^type=Type  name=EString  '(' (parameter+=Parameter  ("," parameter+=Parameter  )* )? ')' '{' (statement+=Statement )* '}'  
 ;
 
-EntryFunction returns EntryFunction:
-    'let' voidtype=VoidType  'entry' '(' ')' '{' (statement+=Statement  (statement+=Statement )* )? '}'
+EntryFunc returns EntryFunc:
+    'let' voidtype=VoidType  'entry' '(' ')' '{' (statement+=Statement )* '}'  
 ;
 
 EString returns string:
-    STRING | ID
+    STRING | ID 
 ;
 
 Parameter returns Parameter:
-    datatype=Datatype  name=EString
+    datatype=Datatype  name=EString   
 ;
 
 NumberType returns NumberType:
-    {NumberType} 'number'
+    {NumberType} 'number'  
 ;
 
 BooleanType returns BooleanType:
-    {BooleanType} 'boolean'
+    {BooleanType} 'boolean'  
 ;
 
 Return returns Return:
-    'Return' expression=Expression?
+    {Return} 'Return' (expression=Expression )?  
 ;
 
 VarDecl returns VarDecl:
-    'var' datatype=Datatype  name=EString  ('=' expression=Expression  )?
+    'var' datatype=Datatype  name=EString  ('=' expression=Expression  )?  
 ;
 
 VarAssign returns VarAssign:
-    varCallExpr=VarCallExpr  '=' expression=Expression
+    varCallExpr=VarCallExpr  '=' expression=Expression   
 ;
 
 If returns If:
-    'If' expression=Expression  '{' thenBody+=Statement  (thenBody+=Statement )* '}' ('Else' '{' elseBody+=Statement  (elseBody+=Statement )* '}' )?
+    'If' expression=Expression  '{' (thenBody+=Statement )* '}' ('Else' '{' (elseBody+=Statement )* '}' )?  
 ;
 
 Loop returns Loop:
-    'Loop' expression=Expression  '{' (body+=Statement  (body+=Statement )* )? '}'
+    'Loop' expression=Expression  '{' (body+=Statement )* '}'  
 ;
 
 SpeedSetter returns SpeedSetter:
-    'setSpeed' '(' expression=Expression  'in' distanceUnit=DistanceUnit  ')'
+    'setSpeed' '(' expression=Expression  'in' distanceUnit=DistanceUnit  ')'  
 ;
 
 Unclock returns Unclock:
-    'Unclock' expression=Expression
+    'Unclock' expression=Expression   
 ;
 
 Clock returns Clock:
-    'Clock' expression=Expression
+    'Clock' expression=Expression   
 ;
 
 Right returns Right:
-    'Right' expression=Expression  'in' distanceUnit=DistanceUnit
+    'Right' expression=Expression  'in' distanceUnit=DistanceUnit   
 ;
 
 Left returns Left:
-    'Left' expression=Expression  'in' distanceUnit=DistanceUnit
+    'Left' expression=Expression  'in' distanceUnit=DistanceUnit   
 ;
 
 Forward returns Forward:
-    'Forward' expression=Expression  'in' distanceUnit=DistanceUnit
+    'Forward' expression=Expression  'in' distanceUnit=DistanceUnit   
 ;
 
 Backward returns Backward:
-    'Backward' expression=Expression  'in' distanceUnit=DistanceUnit
+    'Backward' expression=Expression  'in' distanceUnit=DistanceUnit   
 ;
 
 CallStmt returns CallStmt:
-    funcCall=FuncCall
+    funcCall=FuncCall  
 ;
 
 FuncCall returns FuncCall:
-    function=[Func:EString] '(' (params+=Expression  ("," params+=Expression  )* )? ')'
+    function=[Func:EString ] '(' (params+=Expression  ("," params+=Expression  )* )? ')'  
 ;
 
 VarCallExpr returns VarCallExpr:
-    varDecl=[VarDecl:EString]
+    declaration=[Declaration:EString ] 
 ;
 
 OrExpression returns Expression:
-    AndExpression ({OrOp.leftExpr=current} 'or' rightExpr=AndExpression  )*
+    AndExpression ({OrOp.leftExpr=current} 'or' rightExpr=AndExpression  )*  
 ;
 
 AndExpression returns Expression:
-    EqualityExpression ({AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression  )*
+    EqualityExpression ({AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression  )*  
 ;
 
 EqualityExpression returns Expression:
-    ComparisonExpression (({EqualOp.leftExpr=current} '==' rightExpr=ComparisonExpression  ) | ({DiffOp.leftExpr=current} '!=' rightExpr=ComparisonExpression  ) )*
+    ComparisonExpression (({EqualOp.leftExpr=current} '==' rightExpr=ComparisonExpression  ) | ({DiffOp.leftExpr=current} '!=' rightExpr=ComparisonExpression  ) )* 
 ;
 
 ComparisonExpression returns Expression:
-    AdditiveExpression (({SupOp.leftExpr=current} '>' rightExpr=AdditiveExpression  ) | ({InfOp.leftExpr=current} '<' rightExpr=AdditiveExpression  ) )*
+    AdditiveExpression (({SupOp.leftExpr=current} '>' rightExpr=AdditiveExpression  ) | ({InfOp.leftExpr=current} '<' rightExpr=AdditiveExpression  ) )* 
 ;
 
 AdditiveExpression returns Expression:
-    MultiplicativeExpression (({PlusOp.leftExpr=current} '+' rightExpr=MultiplicativeExpression  ) | ({MinusOp.leftExpr=current} '-' rightExpr=MultiplicativeExpression  ) )*
+    MultiplicativeExpression (({PlusOp.leftExpr=current} '+' rightExpr=MultiplicativeExpression  ) | ({MinusOp.leftExpr=current} '-' rightExpr=MultiplicativeExpression  ) )* 
 ;
 
 MultiplicativeExpression returns Expression:
-    AtomicExpression (({MultOp.leftExpr=current} '*' rightExpr=AtomicExpression  ) | ({DivOp.leftExpr=current} '/' rightExpr=AtomicExpression  ) )*
+    AtomicExpression (({MultOp.leftExpr=current} '*' rightExpr=AtomicExpression  ) | ({DivOp.leftExpr=current} '/' rightExpr=AtomicExpression  ) )* 
 ;
 
 AtomicExpression returns Expression:
-    '(' Expression ')'  | NumberConst | BooleanConst | FuncCall | VarCallExpr | ObstacleDistanceGetter | TimeGetter
+    '(' Expression ')'  | NumberConst | BooleanConst | FuncCall | VarCallExpr | ObstacleDistanceGetter | TimeGetter 
 ;
 
 ObstacleDistanceGetter returns ObstacleDistanceGetter:
-    'getDistance' '(' ')' 'in' distanceUnit=DistanceUnit
+    'getDistance' '(' ')' 'in' distanceUnit=DistanceUnit   
 ;
 
 TimeGetter returns TimeGetter:
-    {TimeGetter} 'getTimestamp' '(' ')'
-;
-
-BooleanConst returns BooleanConst:
-    value?=EBoolean
+    {TimeGetter} 'getTimestamp' '(' ')'  
 ;
 
 NumberConst returns NumberConst:
-    value=EInt
+    value=EInt  
+;
+
+BooleanConst returns BooleanConst:
+    value?=EBoolean  
 ;
 
 EBoolean returns boolean:
-    'true' | 'false'
+    'true' | 'false' 
 ;
 
 EInt returns number:
-    '-'? INT
+    '-'? INT  
 ;
 
 Centimeters returns Centimeters:
-    {Centimeters} 'cm'
+    {Centimeters} 'cm'  
 ;
 
 Meters returns Meters:
-    {Meters} 'm'
+    {Meters} 'm'  
 ;
 
 Millimeters returns Millimeters:
-    {Millimeters} 'mm'
+    {Millimeters} 'mm'  
 ;
 
 VoidType returns VoidType:
-    {VoidType} 'void'
+    {VoidType} 'void'  
 ;
 

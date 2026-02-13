@@ -27,12 +27,12 @@ public interface FuncCall extends Expression {
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Function</em>' reference.
-	 * @see #setFunction(Function)
+	 * @see #setFunction(Func)
 	 * @see roboML.RoboMLPackage#getFuncCall_Function()
 	 * @model required="true"
 	 * @generated
 	 */
-	Function getFunction();
+	Func getFunction();
 
 	/**
 	 * Sets the value of the '{@link roboML.FuncCall#getFunction <em>Function</em>}' reference.
@@ -42,7 +42,7 @@ public interface FuncCall extends Expression {
 	 * @see #getFunction()
 	 * @generated
 	 */
-	void setFunction(Function value);
+	void setFunction(Func value);
 
 	/**
 	 * Returns the value of the '<em><b>Params</b></em>' containment reference list.

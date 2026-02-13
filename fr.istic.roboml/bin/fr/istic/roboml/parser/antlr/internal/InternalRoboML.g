@@ -43,7 +43,7 @@ import fr.istic.roboml.services.RoboMLGrammarAccess;
 
     @Override
     protected String getFirstRuleName() {
-    	return "RoboML";
+    	return "RoboMLProgram";
    	}
 
    	@Override
@@ -60,15 +60,15 @@ import fr.istic.roboml.services.RoboMLGrammarAccess;
     }
 }
 
-// Entry rule entryRuleRoboML
-entryRuleRoboML returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getRoboMLRule()); }
-	iv_ruleRoboML=ruleRoboML
-	{ $current=$iv_ruleRoboML.current; }
+// Entry rule entryRuleRoboMLProgram
+entryRuleRoboMLProgram returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getRoboMLProgramRule()); }
+	iv_ruleRoboMLProgram=ruleRoboMLProgram
+	{ $current=$iv_ruleRoboMLProgram.current; }
 	EOF;
 
-// Rule RoboML
-ruleRoboML returns [EObject current=null]
+// Rule RoboMLProgram
+ruleRoboMLProgram returns [EObject current=null]
 @init {
 	enterRule();
 }
@@ -78,103 +78,61 @@ ruleRoboML returns [EObject current=null]
 	(
 		(
 			(
-				(
-					{
-						newCompositeNode(grammarAccess.getRoboMLAccess().getFunctionFunctionParserRuleCall_0_0_0());
+				{
+					newCompositeNode(grammarAccess.getRoboMLProgramAccess().getFunctionFuncParserRuleCall_0_0());
+				}
+				lv_function_0_0=ruleFunc
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getRoboMLProgramRule());
 					}
-					lv_function_0_0=ruleFunction
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getRoboMLRule());
-						}
-						add(
-							$current,
-							"function",
-							lv_function_0_0,
-							"fr.istic.roboml.RoboML.Function");
-						afterParserOrEnumRuleCall();
-					}
-				)
+					add(
+						$current,
+						"function",
+						lv_function_0_0,
+						"fr.istic.roboml.RoboML.Func");
+					afterParserOrEnumRuleCall();
+				}
 			)
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getRoboMLAccess().getFunctionFunctionParserRuleCall_0_1_0());
-					}
-					lv_function_1_0=ruleFunction
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getRoboMLRule());
-						}
-						add(
-							$current,
-							"function",
-							lv_function_1_0,
-							"fr.istic.roboml.RoboML.Function");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)*
-		)?
+		)*
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getRoboMLAccess().getEntryFunctionEntryFunctionParserRuleCall_1_0());
+					newCompositeNode(grammarAccess.getRoboMLProgramAccess().getEntryFunctionEntryFuncParserRuleCall_1_0());
 				}
-				lv_entryFunction_2_0=ruleEntryFunction
+				lv_entryFunction_1_0=ruleEntryFunc
 				{
 					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getRoboMLRule());
+						$current = createModelElementForParent(grammarAccess.getRoboMLProgramRule());
 					}
 					set(
 						$current,
 						"entryFunction",
-						lv_entryFunction_2_0,
-						"fr.istic.roboml.RoboML.EntryFunction");
+						lv_entryFunction_1_0,
+						"fr.istic.roboml.RoboML.EntryFunc");
 					afterParserOrEnumRuleCall();
 				}
 			)
 		)
 		(
 			(
-				(
-					{
-						newCompositeNode(grammarAccess.getRoboMLAccess().getFunctionFunctionParserRuleCall_2_0_0());
+				{
+					newCompositeNode(grammarAccess.getRoboMLProgramAccess().getFunctionFuncParserRuleCall_2_0());
+				}
+				lv_function_2_0=ruleFunc
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getRoboMLProgramRule());
 					}
-					lv_function_3_0=ruleFunction
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getRoboMLRule());
-						}
-						add(
-							$current,
-							"function",
-							lv_function_3_0,
-							"fr.istic.roboml.RoboML.Function");
-						afterParserOrEnumRuleCall();
-					}
-				)
+					add(
+						$current,
+						"function",
+						lv_function_2_0,
+						"fr.istic.roboml.RoboML.Func");
+					afterParserOrEnumRuleCall();
+				}
 			)
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getRoboMLAccess().getFunctionFunctionParserRuleCall_2_1_0());
-					}
-					lv_function_4_0=ruleFunction
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getRoboMLRule());
-						}
-						add(
-							$current,
-							"function",
-							lv_function_4_0,
-							"fr.istic.roboml.RoboML.Function");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)*
-		)?
+		)*
 	)
 ;
 
@@ -464,15 +422,15 @@ ruleDistanceUnit returns [EObject current=null]
 	)
 ;
 
-// Entry rule entryRuleFunction
-entryRuleFunction returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getFunctionRule()); }
-	iv_ruleFunction=ruleFunction
-	{ $current=$iv_ruleFunction.current; }
+// Entry rule entryRuleFunc
+entryRuleFunc returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getFuncRule()); }
+	iv_ruleFunc=ruleFunc
+	{ $current=$iv_ruleFunc.current; }
 	EOF;
 
-// Rule Function
-ruleFunction returns [EObject current=null]
+// Rule Func
+ruleFunc returns [EObject current=null]
 @init {
 	enterRule();
 }
@@ -482,17 +440,17 @@ ruleFunction returns [EObject current=null]
 	(
 		otherlv_0='let'
 		{
-			newLeafNode(otherlv_0, grammarAccess.getFunctionAccess().getLetKeyword_0());
+			newLeafNode(otherlv_0, grammarAccess.getFuncAccess().getLetKeyword_0());
 		}
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getFunctionAccess().getTypeTypeParserRuleCall_1_0());
+					newCompositeNode(grammarAccess.getFuncAccess().getTypeTypeParserRuleCall_1_0());
 				}
 				lv_type_1_0=ruleType
 				{
 					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getFunctionRule());
+						$current = createModelElementForParent(grammarAccess.getFuncRule());
 					}
 					set(
 						$current,
@@ -506,12 +464,12 @@ ruleFunction returns [EObject current=null]
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getFunctionAccess().getNameEStringParserRuleCall_2_0());
+					newCompositeNode(grammarAccess.getFuncAccess().getNameEStringParserRuleCall_2_0());
 				}
 				lv_name_2_0=ruleEString
 				{
 					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getFunctionRule());
+						$current = createModelElementForParent(grammarAccess.getFuncRule());
 					}
 					set(
 						$current,
@@ -524,18 +482,18 @@ ruleFunction returns [EObject current=null]
 		)
 		otherlv_3='('
 		{
-			newLeafNode(otherlv_3, grammarAccess.getFunctionAccess().getLeftParenthesisKeyword_3());
+			newLeafNode(otherlv_3, grammarAccess.getFuncAccess().getLeftParenthesisKeyword_3());
 		}
 		(
 			(
 				(
 					{
-						newCompositeNode(grammarAccess.getFunctionAccess().getParameterParameterParserRuleCall_4_0_0());
+						newCompositeNode(grammarAccess.getFuncAccess().getParameterParameterParserRuleCall_4_0_0());
 					}
 					lv_parameter_4_0=ruleParameter
 					{
 						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getFunctionRule());
+							$current = createModelElementForParent(grammarAccess.getFuncRule());
 						}
 						add(
 							$current,
@@ -549,17 +507,17 @@ ruleFunction returns [EObject current=null]
 			(
 				otherlv_5=','
 				{
-					newLeafNode(otherlv_5, grammarAccess.getFunctionAccess().getCommaKeyword_4_1_0());
+					newLeafNode(otherlv_5, grammarAccess.getFuncAccess().getCommaKeyword_4_1_0());
 				}
 				(
 					(
 						{
-							newCompositeNode(grammarAccess.getFunctionAccess().getParameterParameterParserRuleCall_4_1_1_0());
+							newCompositeNode(grammarAccess.getFuncAccess().getParameterParameterParserRuleCall_4_1_1_0());
 						}
 						lv_parameter_6_0=ruleParameter
 						{
 							if ($current==null) {
-								$current = createModelElementForParent(grammarAccess.getFunctionRule());
+								$current = createModelElementForParent(grammarAccess.getFuncRule());
 							}
 							add(
 								$current,
@@ -574,68 +532,47 @@ ruleFunction returns [EObject current=null]
 		)?
 		otherlv_7=')'
 		{
-			newLeafNode(otherlv_7, grammarAccess.getFunctionAccess().getRightParenthesisKeyword_5());
+			newLeafNode(otherlv_7, grammarAccess.getFuncAccess().getRightParenthesisKeyword_5());
 		}
 		otherlv_8='{'
 		{
-			newLeafNode(otherlv_8, grammarAccess.getFunctionAccess().getLeftCurlyBracketKeyword_6());
+			newLeafNode(otherlv_8, grammarAccess.getFuncAccess().getLeftCurlyBracketKeyword_6());
 		}
 		(
 			(
-				(
-					{
-						newCompositeNode(grammarAccess.getFunctionAccess().getStatementStatementParserRuleCall_7_0_0());
+				{
+					newCompositeNode(grammarAccess.getFuncAccess().getStatementStatementParserRuleCall_7_0());
+				}
+				lv_statement_9_0=ruleStatement
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getFuncRule());
 					}
-					lv_statement_9_0=ruleStatement
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getFunctionRule());
-						}
-						add(
-							$current,
-							"statement",
-							lv_statement_9_0,
-							"fr.istic.roboml.RoboML.Statement");
-						afterParserOrEnumRuleCall();
-					}
-				)
+					add(
+						$current,
+						"statement",
+						lv_statement_9_0,
+						"fr.istic.roboml.RoboML.Statement");
+					afterParserOrEnumRuleCall();
+				}
 			)
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getFunctionAccess().getStatementStatementParserRuleCall_7_1_0());
-					}
-					lv_statement_10_0=ruleStatement
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getFunctionRule());
-						}
-						add(
-							$current,
-							"statement",
-							lv_statement_10_0,
-							"fr.istic.roboml.RoboML.Statement");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)*
-		)?
-		otherlv_11='}'
+		)*
+		otherlv_10='}'
 		{
-			newLeafNode(otherlv_11, grammarAccess.getFunctionAccess().getRightCurlyBracketKeyword_8());
+			newLeafNode(otherlv_10, grammarAccess.getFuncAccess().getRightCurlyBracketKeyword_8());
 		}
 	)
 ;
 
-// Entry rule entryRuleEntryFunction
-entryRuleEntryFunction returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getEntryFunctionRule()); }
-	iv_ruleEntryFunction=ruleEntryFunction
-	{ $current=$iv_ruleEntryFunction.current; }
+// Entry rule entryRuleEntryFunc
+entryRuleEntryFunc returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getEntryFuncRule()); }
+	iv_ruleEntryFunc=ruleEntryFunc
+	{ $current=$iv_ruleEntryFunc.current; }
 	EOF;
 
-// Rule EntryFunction
-ruleEntryFunction returns [EObject current=null]
+// Rule EntryFunc
+ruleEntryFunc returns [EObject current=null]
 @init {
 	enterRule();
 }
@@ -645,17 +582,17 @@ ruleEntryFunction returns [EObject current=null]
 	(
 		otherlv_0='let'
 		{
-			newLeafNode(otherlv_0, grammarAccess.getEntryFunctionAccess().getLetKeyword_0());
+			newLeafNode(otherlv_0, grammarAccess.getEntryFuncAccess().getLetKeyword_0());
 		}
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getEntryFunctionAccess().getVoidtypeVoidTypeParserRuleCall_1_0());
+					newCompositeNode(grammarAccess.getEntryFuncAccess().getVoidtypeVoidTypeParserRuleCall_1_0());
 				}
 				lv_voidtype_1_0=ruleVoidType
 				{
 					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getEntryFunctionRule());
+						$current = createModelElementForParent(grammarAccess.getEntryFuncRule());
 					}
 					set(
 						$current,
@@ -668,63 +605,42 @@ ruleEntryFunction returns [EObject current=null]
 		)
 		otherlv_2='entry'
 		{
-			newLeafNode(otherlv_2, grammarAccess.getEntryFunctionAccess().getEntryKeyword_2());
+			newLeafNode(otherlv_2, grammarAccess.getEntryFuncAccess().getEntryKeyword_2());
 		}
 		otherlv_3='('
 		{
-			newLeafNode(otherlv_3, grammarAccess.getEntryFunctionAccess().getLeftParenthesisKeyword_3());
+			newLeafNode(otherlv_3, grammarAccess.getEntryFuncAccess().getLeftParenthesisKeyword_3());
 		}
 		otherlv_4=')'
 		{
-			newLeafNode(otherlv_4, grammarAccess.getEntryFunctionAccess().getRightParenthesisKeyword_4());
+			newLeafNode(otherlv_4, grammarAccess.getEntryFuncAccess().getRightParenthesisKeyword_4());
 		}
 		otherlv_5='{'
 		{
-			newLeafNode(otherlv_5, grammarAccess.getEntryFunctionAccess().getLeftCurlyBracketKeyword_5());
+			newLeafNode(otherlv_5, grammarAccess.getEntryFuncAccess().getLeftCurlyBracketKeyword_5());
 		}
 		(
 			(
-				(
-					{
-						newCompositeNode(grammarAccess.getEntryFunctionAccess().getStatementStatementParserRuleCall_6_0_0());
+				{
+					newCompositeNode(grammarAccess.getEntryFuncAccess().getStatementStatementParserRuleCall_6_0());
+				}
+				lv_statement_6_0=ruleStatement
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getEntryFuncRule());
 					}
-					lv_statement_6_0=ruleStatement
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getEntryFunctionRule());
-						}
-						add(
-							$current,
-							"statement",
-							lv_statement_6_0,
-							"fr.istic.roboml.RoboML.Statement");
-						afterParserOrEnumRuleCall();
-					}
-				)
+					add(
+						$current,
+						"statement",
+						lv_statement_6_0,
+						"fr.istic.roboml.RoboML.Statement");
+					afterParserOrEnumRuleCall();
+				}
 			)
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getEntryFunctionAccess().getStatementStatementParserRuleCall_6_1_0());
-					}
-					lv_statement_7_0=ruleStatement
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getEntryFunctionRule());
-						}
-						add(
-							$current,
-							"statement",
-							lv_statement_7_0,
-							"fr.istic.roboml.RoboML.Statement");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)*
-		)?
-		otherlv_8='}'
+		)*
+		otherlv_7='}'
 		{
-			newLeafNode(otherlv_8, grammarAccess.getEntryFunctionAccess().getRightCurlyBracketKeyword_7());
+			newLeafNode(otherlv_7, grammarAccess.getEntryFuncAccess().getRightCurlyBracketKeyword_7());
 		}
 	)
 ;
@@ -896,16 +812,27 @@ ruleReturn returns [EObject current=null]
 	leaveRule();
 }:
 	(
-		otherlv_0='Return'
+		(
+			{
+				$current = forceCreateModelElement(
+					grammarAccess.getReturnAccess().getReturnAction_0(),
+					$current);
+			}
+		)
+		otherlv_1='Return'
 		{
-			newLeafNode(otherlv_0, grammarAccess.getReturnAccess().getReturnKeyword_0());
+			newLeafNode(otherlv_1, grammarAccess.getReturnAccess().getReturnKeyword_1());
 		}
 		(
+			((
+				ruleExpression
+			)
+			)=>
 			(
 				{
-					newCompositeNode(grammarAccess.getReturnAccess().getExpressionExpressionParserRuleCall_1_0());
+					newCompositeNode(grammarAccess.getReturnAccess().getExpressionExpressionParserRuleCall_2_0());
 				}
-				lv_expression_1_0=ruleExpression
+				lv_expression_2_0=ruleExpression
 				{
 					if ($current==null) {
 						$current = createModelElementForParent(grammarAccess.getReturnRule());
@@ -913,12 +840,12 @@ ruleReturn returns [EObject current=null]
 					set(
 						$current,
 						"expression",
-						lv_expression_1_0,
+						lv_expression_2_0,
 						"fr.istic.roboml.RoboML.Expression");
 					afterParserOrEnumRuleCall();
 				}
 			)
-		)
+		)?
 	)
 ;
 
@@ -1130,45 +1057,26 @@ ruleIf returns [EObject current=null]
 					afterParserOrEnumRuleCall();
 				}
 			)
-		)
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getIfAccess().getThenBodyStatementParserRuleCall_4_0());
-				}
-				lv_thenBody_4_0=ruleStatement
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getIfRule());
-					}
-					add(
-						$current,
-						"thenBody",
-						lv_thenBody_4_0,
-						"fr.istic.roboml.RoboML.Statement");
-					afterParserOrEnumRuleCall();
-				}
-			)
 		)*
-		otherlv_5='}'
+		otherlv_4='}'
 		{
-			newLeafNode(otherlv_5, grammarAccess.getIfAccess().getRightCurlyBracketKeyword_5());
+			newLeafNode(otherlv_4, grammarAccess.getIfAccess().getRightCurlyBracketKeyword_4());
 		}
 		(
-			otherlv_6='Else'
+			otherlv_5='Else'
 			{
-				newLeafNode(otherlv_6, grammarAccess.getIfAccess().getElseKeyword_6_0());
+				newLeafNode(otherlv_5, grammarAccess.getIfAccess().getElseKeyword_5_0());
 			}
-			otherlv_7='{'
+			otherlv_6='{'
 			{
-				newLeafNode(otherlv_7, grammarAccess.getIfAccess().getLeftCurlyBracketKeyword_6_1());
+				newLeafNode(otherlv_6, grammarAccess.getIfAccess().getLeftCurlyBracketKeyword_5_1());
 			}
 			(
 				(
 					{
-						newCompositeNode(grammarAccess.getIfAccess().getElseBodyStatementParserRuleCall_6_2_0());
+						newCompositeNode(grammarAccess.getIfAccess().getElseBodyStatementParserRuleCall_5_2_0());
 					}
-					lv_elseBody_8_0=ruleStatement
+					lv_elseBody_7_0=ruleStatement
 					{
 						if ($current==null) {
 							$current = createModelElementForParent(grammarAccess.getIfRule());
@@ -1176,34 +1084,15 @@ ruleIf returns [EObject current=null]
 						add(
 							$current,
 							"elseBody",
-							lv_elseBody_8_0,
-							"fr.istic.roboml.RoboML.Statement");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getIfAccess().getElseBodyStatementParserRuleCall_6_3_0());
-					}
-					lv_elseBody_9_0=ruleStatement
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getIfRule());
-						}
-						add(
-							$current,
-							"elseBody",
-							lv_elseBody_9_0,
+							lv_elseBody_7_0,
 							"fr.istic.roboml.RoboML.Statement");
 						afterParserOrEnumRuleCall();
 					}
 				)
 			)*
-			otherlv_10='}'
+			otherlv_8='}'
 			{
-				newLeafNode(otherlv_10, grammarAccess.getIfAccess().getRightCurlyBracketKeyword_6_4());
+				newLeafNode(otherlv_8, grammarAccess.getIfAccess().getRightCurlyBracketKeyword_5_3());
 			}
 		)?
 	)
@@ -1254,47 +1143,26 @@ ruleLoop returns [EObject current=null]
 		}
 		(
 			(
-				(
-					{
-						newCompositeNode(grammarAccess.getLoopAccess().getBodyStatementParserRuleCall_3_0_0());
+				{
+					newCompositeNode(grammarAccess.getLoopAccess().getBodyStatementParserRuleCall_3_0());
+				}
+				lv_body_3_0=ruleStatement
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getLoopRule());
 					}
-					lv_body_3_0=ruleStatement
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getLoopRule());
-						}
-						add(
-							$current,
-							"body",
-							lv_body_3_0,
-							"fr.istic.roboml.RoboML.Statement");
-						afterParserOrEnumRuleCall();
-					}
-				)
+					add(
+						$current,
+						"body",
+						lv_body_3_0,
+						"fr.istic.roboml.RoboML.Statement");
+					afterParserOrEnumRuleCall();
+				}
 			)
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getLoopAccess().getBodyStatementParserRuleCall_3_1_0());
-					}
-					lv_body_4_0=ruleStatement
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getLoopRule());
-						}
-						add(
-							$current,
-							"body",
-							lv_body_4_0,
-							"fr.istic.roboml.RoboML.Statement");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)*
-		)?
-		otherlv_5='}'
+		)*
+		otherlv_4='}'
 		{
-			newLeafNode(otherlv_5, grammarAccess.getLoopAccess().getRightCurlyBracketKeyword_4());
+			newLeafNode(otherlv_4, grammarAccess.getLoopAccess().getRightCurlyBracketKeyword_4());
 		}
 	)
 ;
@@ -1776,7 +1644,7 @@ ruleFuncCall returns [EObject current=null]
 					}
 				}
 				{
-					newCompositeNode(grammarAccess.getFuncCallAccess().getFunctionFunctionCrossReference_0_0());
+					newCompositeNode(grammarAccess.getFuncCallAccess().getFunctionFuncCrossReference_0_0());
 				}
 				ruleEString
 				{
@@ -1864,7 +1732,7 @@ ruleVarCallExpr returns [EObject current=null]
 				}
 			}
 			{
-				newCompositeNode(grammarAccess.getVarCallExprAccess().getVarDeclVarDeclCrossReference_0());
+				newCompositeNode(grammarAccess.getVarCallExprAccess().getDeclarationDeclarationCrossReference_0());
 			}
 			ruleEString
 			{
@@ -2421,14 +2289,17 @@ ruleAtomicExpression returns [EObject current=null]
 			afterParserOrEnumRuleCall();
 		}
 		    |
-		{
-			newCompositeNode(grammarAccess.getAtomicExpressionAccess().getFuncCallParserRuleCall_3());
-		}
-		this_FuncCall_5=ruleFuncCall
-		{
-			$current = $this_FuncCall_5.current;
-			afterParserOrEnumRuleCall();
-		}
+		(
+			(ruleFuncCall)=>
+			{
+				newCompositeNode(grammarAccess.getAtomicExpressionAccess().getFuncCallParserRuleCall_3());
+			}
+			this_FuncCall_5=ruleFuncCall
+			{
+				$current = $this_FuncCall_5.current;
+				afterParserOrEnumRuleCall();
+			}
+		)
 		    |
 		{
 			newCompositeNode(grammarAccess.getAtomicExpressionAccess().getVarCallExprParserRuleCall_4());
@@ -2551,42 +2422,6 @@ ruleTimeGetter returns [EObject current=null]
 	)
 ;
 
-// Entry rule entryRuleBooleanConst
-entryRuleBooleanConst returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getBooleanConstRule()); }
-	iv_ruleBooleanConst=ruleBooleanConst
-	{ $current=$iv_ruleBooleanConst.current; }
-	EOF;
-
-// Rule BooleanConst
-ruleBooleanConst returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		(
-			{
-				newCompositeNode(grammarAccess.getBooleanConstAccess().getValueEBooleanParserRuleCall_0());
-			}
-			lv_value_0_0=ruleEBoolean
-			{
-				if ($current==null) {
-					$current = createModelElementForParent(grammarAccess.getBooleanConstRule());
-				}
-				set(
-					$current,
-					"value",
-					lv_value_0_0 != null,
-					"fr.istic.roboml.RoboML.EBoolean");
-				afterParserOrEnumRuleCall();
-			}
-		)
-	)
-;
-
 // Entry rule entryRuleNumberConst
 entryRuleNumberConst returns [EObject current=null]:
 	{ newCompositeNode(grammarAccess.getNumberConstRule()); }
@@ -2617,6 +2452,42 @@ ruleNumberConst returns [EObject current=null]
 					"value",
 					lv_value_0_0,
 					"fr.istic.roboml.RoboML.EInt");
+				afterParserOrEnumRuleCall();
+			}
+		)
+	)
+;
+
+// Entry rule entryRuleBooleanConst
+entryRuleBooleanConst returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getBooleanConstRule()); }
+	iv_ruleBooleanConst=ruleBooleanConst
+	{ $current=$iv_ruleBooleanConst.current; }
+	EOF;
+
+// Rule BooleanConst
+ruleBooleanConst returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			{
+				newCompositeNode(grammarAccess.getBooleanConstAccess().getValueEBooleanParserRuleCall_0());
+			}
+			lv_value_0_0=ruleEBoolean
+			{
+				if ($current==null) {
+					$current = createModelElementForParent(grammarAccess.getBooleanConstRule());
+				}
+				set(
+					$current,
+					"value",
+					lv_value_0_0 != null,
+					"fr.istic.roboml.RoboML.EBoolean");
 				afterParserOrEnumRuleCall();
 			}
 		)

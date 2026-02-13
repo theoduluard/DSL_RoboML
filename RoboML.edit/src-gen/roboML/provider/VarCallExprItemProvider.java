@@ -41,24 +41,24 @@ public class VarCallExprItemProvider extends ExpressionItemProvider {
 		if (itemPropertyDescriptors == null) {
 			super.getPropertyDescriptors(object);
 
-			addVarDeclPropertyDescriptor(object);
+			addDeclarationPropertyDescriptor(object);
 		}
 		return itemPropertyDescriptors;
 	}
 
 	/**
-	 * This adds a property descriptor for the Var Decl feature.
+	 * This adds a property descriptor for the Declaration feature.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	protected void addVarDeclPropertyDescriptor(Object object) {
+	protected void addDeclarationPropertyDescriptor(Object object) {
 		itemPropertyDescriptors
 				.add(createItemPropertyDescriptor(((ComposeableAdapterFactory) adapterFactory).getRootAdapterFactory(),
-						getResourceLocator(), getString("_UI_VarCallExpr_varDecl_feature"),
-						getString("_UI_PropertyDescriptor_description", "_UI_VarCallExpr_varDecl_feature",
+						getResourceLocator(), getString("_UI_VarCallExpr_declaration_feature"),
+						getString("_UI_PropertyDescriptor_description", "_UI_VarCallExpr_declaration_feature",
 								"_UI_VarCallExpr_type"),
-						RoboMLPackage.Literals.VAR_CALL_EXPR__VAR_DECL, true, false, true, null, null, null));
+						RoboMLPackage.Literals.VAR_CALL_EXPR__DECLARATION, true, false, true, null, null, null));
 	}
 
 	/**

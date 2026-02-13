@@ -144,6 +144,9 @@ public class IfItemProvider extends ControlStructItemProvider {
 		super.collectNewChildDescriptors(newChildDescriptors, object);
 
 		newChildDescriptors.add(
+				createChildParameter(RoboMLPackage.Literals.IF__THEN_BODY, RoboMLFactory.eINSTANCE.createParameter()));
+
+		newChildDescriptors.add(
 				createChildParameter(RoboMLPackage.Literals.IF__THEN_BODY, RoboMLFactory.eINSTANCE.createReturn()));
 
 		newChildDescriptors.add(
@@ -181,6 +184,9 @@ public class IfItemProvider extends ControlStructItemProvider {
 
 		newChildDescriptors.add(
 				createChildParameter(RoboMLPackage.Literals.IF__THEN_BODY, RoboMLFactory.eINSTANCE.createCallStmt()));
+
+		newChildDescriptors.add(
+				createChildParameter(RoboMLPackage.Literals.IF__ELSE_BODY, RoboMLFactory.eINSTANCE.createParameter()));
 
 		newChildDescriptors.add(
 				createChildParameter(RoboMLPackage.Literals.IF__ELSE_BODY, RoboMLFactory.eINSTANCE.createReturn()));

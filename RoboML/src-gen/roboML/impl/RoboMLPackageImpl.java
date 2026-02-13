@@ -21,15 +21,16 @@ import roboML.Clock;
 import roboML.ComparisonExpr;
 import roboML.ControlStruct;
 import roboML.Datatype;
+import roboML.Declaration;
 import roboML.DiffOp;
 import roboML.DistanceUnit;
 import roboML.DivOp;
-import roboML.EntryFunction;
+import roboML.EntryFunc;
 import roboML.EqualOp;
 import roboML.Expression;
 import roboML.Forward;
+import roboML.Func;
 import roboML.FuncCall;
-import roboML.Function;
 import roboML.If;
 import roboML.InfOp;
 import roboML.Left;
@@ -49,9 +50,9 @@ import roboML.PlusOp;
 import roboML.Primitive;
 import roboML.Return;
 import roboML.Right;
-import roboML.RoboML;
 import roboML.RoboMLFactory;
 import roboML.RoboMLPackage;
+import roboML.RoboMLProgram;
 import roboML.Rotation;
 import roboML.SensorExpr;
 import roboML.SpeedSetter;
@@ -77,21 +78,21 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass roboMLEClass = null;
+	private EClass roboMLProgramEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass entryFunctionEClass = null;
+	private EClass entryFuncEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass functionEClass = null;
+	private EClass funcEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -444,6 +445,13 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	private EClass callStmtEClass = null;
 
 	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass declarationEClass = null;
+
+	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
 	 * {@link org.eclipse.emf.ecore.EPackage.Registry EPackage.Registry} by the package
 	 * package URI value.
@@ -513,8 +521,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EClass getRoboML() {
-		return roboMLEClass;
+	public EClass getRoboMLProgram() {
+		return roboMLProgramEClass;
 	}
 
 	/**
@@ -523,8 +531,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getRoboML_Function() {
-		return (EReference) roboMLEClass.getEStructuralFeatures().get(0);
+	public EReference getRoboMLProgram_Function() {
+		return (EReference) roboMLProgramEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -533,8 +541,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getRoboML_EntryFunction() {
-		return (EReference) roboMLEClass.getEStructuralFeatures().get(1);
+	public EReference getRoboMLProgram_EntryFunction() {
+		return (EReference) roboMLProgramEClass.getEStructuralFeatures().get(1);
 	}
 
 	/**
@@ -543,8 +551,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EClass getEntryFunction() {
-		return entryFunctionEClass;
+	public EClass getEntryFunc() {
+		return entryFuncEClass;
 	}
 
 	/**
@@ -553,8 +561,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getEntryFunction_Statement() {
-		return (EReference) entryFunctionEClass.getEStructuralFeatures().get(0);
+	public EReference getEntryFunc_Statement() {
+		return (EReference) entryFuncEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -563,8 +571,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getEntryFunction_Voidtype() {
-		return (EReference) entryFunctionEClass.getEStructuralFeatures().get(1);
+	public EReference getEntryFunc_Voidtype() {
+		return (EReference) entryFuncEClass.getEStructuralFeatures().get(1);
 	}
 
 	/**
@@ -573,8 +581,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EClass getFunction() {
-		return functionEClass;
+	public EClass getFunc() {
+		return funcEClass;
 	}
 
 	/**
@@ -583,8 +591,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EAttribute getFunction_Name() {
-		return (EAttribute) functionEClass.getEStructuralFeatures().get(0);
+	public EAttribute getFunc_Name() {
+		return (EAttribute) funcEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -593,8 +601,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getFunction_Parameter() {
-		return (EReference) functionEClass.getEStructuralFeatures().get(1);
+	public EReference getFunc_Parameter() {
+		return (EReference) funcEClass.getEStructuralFeatures().get(1);
 	}
 
 	/**
@@ -603,8 +611,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getFunction_Statement() {
-		return (EReference) functionEClass.getEStructuralFeatures().get(2);
+	public EReference getFunc_Statement() {
+		return (EReference) funcEClass.getEStructuralFeatures().get(2);
 	}
 
 	/**
@@ -613,8 +621,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getFunction_Type() {
-		return (EReference) functionEClass.getEStructuralFeatures().get(3);
+	public EReference getFunc_Type() {
+		return (EReference) funcEClass.getEStructuralFeatures().get(3);
 	}
 
 	/**
@@ -625,26 +633,6 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	@Override
 	public EClass getParameter() {
 		return parameterEClass;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public EAttribute getParameter_Name() {
-		return (EAttribute) parameterEClass.getEStructuralFeatures().get(0);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public EReference getParameter_Datatype() {
-		return (EReference) parameterEClass.getEStructuralFeatures().get(1);
 	}
 
 	/**
@@ -763,28 +751,8 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EAttribute getVarDecl_Name() {
-		return (EAttribute) varDeclEClass.getEStructuralFeatures().get(0);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public EReference getVarDecl_Datatype() {
-		return (EReference) varDeclEClass.getEStructuralFeatures().get(1);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
 	public EReference getVarDecl_Expression() {
-		return (EReference) varDeclEClass.getEStructuralFeatures().get(2);
+		return (EReference) varDeclEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -1093,7 +1061,7 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getVarCallExpr_VarDecl() {
+	public EReference getVarCallExpr_Declaration() {
 		return (EReference) varCallExprEClass.getEStructuralFeatures().get(0);
 	}
 
@@ -1363,6 +1331,36 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 	 * @generated
 	 */
 	@Override
+	public EClass getDeclaration() {
+		return declarationEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getDeclaration_Name() {
+		return (EAttribute) declarationEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getDeclaration_Datatype() {
+		return (EReference) declarationEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public RoboMLFactory getRoboMLFactory() {
 		return (RoboMLFactory) getEFactoryInstance();
 	}
@@ -1387,23 +1385,21 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 		isCreated = true;
 
 		// Create classes and their features
-		roboMLEClass = createEClass(ROBO_ML);
-		createEReference(roboMLEClass, ROBO_ML__FUNCTION);
-		createEReference(roboMLEClass, ROBO_ML__ENTRY_FUNCTION);
+		roboMLProgramEClass = createEClass(ROBO_ML_PROGRAM);
+		createEReference(roboMLProgramEClass, ROBO_ML_PROGRAM__FUNCTION);
+		createEReference(roboMLProgramEClass, ROBO_ML_PROGRAM__ENTRY_FUNCTION);
 
-		entryFunctionEClass = createEClass(ENTRY_FUNCTION);
-		createEReference(entryFunctionEClass, ENTRY_FUNCTION__STATEMENT);
-		createEReference(entryFunctionEClass, ENTRY_FUNCTION__VOIDTYPE);
+		entryFuncEClass = createEClass(ENTRY_FUNC);
+		createEReference(entryFuncEClass, ENTRY_FUNC__STATEMENT);
+		createEReference(entryFuncEClass, ENTRY_FUNC__VOIDTYPE);
 
-		functionEClass = createEClass(FUNCTION);
-		createEAttribute(functionEClass, FUNCTION__NAME);
-		createEReference(functionEClass, FUNCTION__PARAMETER);
-		createEReference(functionEClass, FUNCTION__STATEMENT);
-		createEReference(functionEClass, FUNCTION__TYPE);
+		funcEClass = createEClass(FUNC);
+		createEAttribute(funcEClass, FUNC__NAME);
+		createEReference(funcEClass, FUNC__PARAMETER);
+		createEReference(funcEClass, FUNC__STATEMENT);
+		createEReference(funcEClass, FUNC__TYPE);
 
 		parameterEClass = createEClass(PARAMETER);
-		createEAttribute(parameterEClass, PARAMETER__NAME);
-		createEReference(parameterEClass, PARAMETER__DATATYPE);
 
 		statementEClass = createEClass(STATEMENT);
 
@@ -1421,8 +1417,6 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 		createEReference(funcCallEClass, FUNC_CALL__PARAMS);
 
 		varDeclEClass = createEClass(VAR_DECL);
-		createEAttribute(varDeclEClass, VAR_DECL__NAME);
-		createEReference(varDeclEClass, VAR_DECL__DATATYPE);
 		createEReference(varDeclEClass, VAR_DECL__EXPRESSION);
 
 		varAssignEClass = createEClass(VAR_ASSIGN);
@@ -1477,7 +1471,7 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 		millimetersEClass = createEClass(MILLIMETERS);
 
 		varCallExprEClass = createEClass(VAR_CALL_EXPR);
-		createEReference(varCallExprEClass, VAR_CALL_EXPR__VAR_DECL);
+		createEReference(varCallExprEClass, VAR_CALL_EXPR__DECLARATION);
 
 		booleanConstEClass = createEClass(BOOLEAN_CONST);
 		createEAttribute(booleanConstEClass, BOOLEAN_CONST__VALUE);
@@ -1524,6 +1518,10 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 
 		callStmtEClass = createEClass(CALL_STMT);
 		createEReference(callStmtEClass, CALL_STMT__FUNC_CALL);
+
+		declarationEClass = createEClass(DECLARATION);
+		createEAttribute(declarationEClass, DECLARATION__NAME);
+		createEReference(declarationEClass, DECLARATION__DATATYPE);
 	}
 
 	/**
@@ -1555,11 +1553,12 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
+		parameterEClass.getESuperTypes().add(this.getDeclaration());
 		primitiveEClass.getESuperTypes().add(this.getStatement());
 		returnEClass.getESuperTypes().add(this.getStatement());
 		controlStructEClass.getESuperTypes().add(this.getStatement());
 		funcCallEClass.getESuperTypes().add(this.getExpression());
-		varDeclEClass.getESuperTypes().add(this.getStatement());
+		varDeclEClass.getESuperTypes().add(this.getDeclaration());
 		varAssignEClass.getESuperTypes().add(this.getStatement());
 		ifEClass.getESuperTypes().add(this.getControlStruct());
 		loopEClass.getESuperTypes().add(this.getControlStruct());
@@ -1600,46 +1599,42 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 		multOpEClass.getESuperTypes().add(this.getArithmeticExpr());
 		binaryExprEClass.getESuperTypes().add(this.getExpression());
 		callStmtEClass.getESuperTypes().add(this.getStatement());
+		declarationEClass.getESuperTypes().add(this.getStatement());
 
 		// Initialize classes, features, and operations; add parameters
-		initEClass(roboMLEClass, RoboML.class, "RoboML", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getRoboML_Function(), this.getFunction(), null, "function", null, 0, -1, RoboML.class,
+		initEClass(roboMLProgramEClass, RoboMLProgram.class, "RoboMLProgram", !IS_ABSTRACT, !IS_INTERFACE,
+				IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getRoboMLProgram_Function(), this.getFunc(), null, "function", null, 0, -1, RoboMLProgram.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getRoboML_EntryFunction(), this.getEntryFunction(), null, "entryFunction", null, 1, 1,
-				RoboML.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES,
+		initEReference(getRoboMLProgram_EntryFunction(), this.getEntryFunc(), null, "entryFunction", null, 1, 1,
+				RoboMLProgram.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES,
 				!IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(entryFunctionEClass, EntryFunction.class, "EntryFunction", !IS_ABSTRACT, !IS_INTERFACE,
+		initEClass(entryFuncEClass, EntryFunc.class, "EntryFunc", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getEntryFunction_Statement(), this.getStatement(), null, "statement", null, 0, -1,
-				EntryFunction.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES,
-				!IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getEntryFunction_Voidtype(), this.getVoidType(), null, "voidtype", null, 1, 1,
-				EntryFunction.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES,
-				!IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getEntryFunc_Statement(), this.getStatement(), null, "statement", null, 0, -1, EntryFunc.class,
+				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
+				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getEntryFunc_Voidtype(), this.getVoidType(), null, "voidtype", null, 1, 1, EntryFunc.class,
+				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
+				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(functionEClass, Function.class, "Function", !IS_ABSTRACT, !IS_INTERFACE,
-				IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getFunction_Name(), ecorePackage.getEString(), "name", null, 1, 1, Function.class, !IS_TRANSIENT,
+		initEClass(funcEClass, Func.class, "Func", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getFunc_Name(), ecorePackage.getEString(), "name", null, 1, 1, Func.class, !IS_TRANSIENT,
 				!IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getFunction_Parameter(), this.getParameter(), null, "parameter", null, 0, -1, Function.class,
+		initEReference(getFunc_Parameter(), this.getParameter(), null, "parameter", null, 0, -1, Func.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getFunction_Statement(), this.getStatement(), null, "statement", null, 0, -1, Function.class,
+		initEReference(getFunc_Statement(), this.getStatement(), null, "statement", null, 0, -1, Func.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getFunction_Type(), this.getType(), null, "type", null, 1, 1, Function.class, !IS_TRANSIENT,
+		initEReference(getFunc_Type(), this.getType(), null, "type", null, 1, 1, Func.class, !IS_TRANSIENT,
 				!IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED,
 				IS_ORDERED);
 
 		initEClass(parameterEClass, Parameter.class, "Parameter", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getParameter_Name(), ecorePackage.getEString(), "name", null, 1, 1, Parameter.class,
-				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getParameter_Datatype(), this.getDatatype(), null, "datatype", null, 1, 1, Parameter.class,
-				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
-				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(statementEClass, Statement.class, "Statement", IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
@@ -1651,7 +1646,7 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(returnEClass, Return.class, "Return", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getReturn_Expression(), this.getExpression(), null, "expression", null, 1, 1, Return.class,
+		initEReference(getReturn_Expression(), this.getExpression(), null, "expression", null, 0, 1, Return.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
@@ -1663,7 +1658,7 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 
 		initEClass(funcCallEClass, FuncCall.class, "FuncCall", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getFuncCall_Function(), this.getFunction(), null, "function", null, 1, 1, FuncCall.class,
+		initEReference(getFuncCall_Function(), this.getFunc(), null, "function", null, 1, 1, FuncCall.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getFuncCall_Params(), this.getExpression(), null, "params", null, 0, -1, FuncCall.class,
@@ -1671,11 +1666,6 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(varDeclEClass, VarDecl.class, "VarDecl", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getVarDecl_Name(), ecorePackage.getEString(), "name", null, 1, 1, VarDecl.class, !IS_TRANSIENT,
-				!IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getVarDecl_Datatype(), this.getDatatype(), null, "datatype", null, 1, 1, VarDecl.class,
-				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
-				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getVarDecl_Expression(), this.getExpression(), null, "expression", null, 0, 1, VarDecl.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -1690,7 +1680,7 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 				!IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(ifEClass, If.class, "If", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getIf_ThenBody(), this.getStatement(), null, "thenBody", null, 1, -1, If.class, !IS_TRANSIENT,
+		initEReference(getIf_ThenBody(), this.getStatement(), null, "thenBody", null, 0, -1, If.class, !IS_TRANSIENT,
 				!IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED,
 				IS_ORDERED);
 		initEReference(getIf_ElseBody(), this.getStatement(), null, "elseBody", null, 0, -1, If.class, !IS_TRANSIENT,
@@ -1757,9 +1747,9 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 
 		initEClass(varCallExprEClass, VarCallExpr.class, "VarCallExpr", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getVarCallExpr_VarDecl(), this.getVarDecl(), null, "varDecl", null, 1, 1, VarCallExpr.class,
-				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
-				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getVarCallExpr_Declaration(), this.getDeclaration(), null, "declaration", null, 1, 1,
+				VarCallExpr.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES,
+				!IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(booleanConstEClass, BooleanConst.class, "BooleanConst", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
@@ -1824,6 +1814,14 @@ public class RoboMLPackageImpl extends EPackageImpl implements RoboMLPackage {
 		initEClass(callStmtEClass, CallStmt.class, "CallStmt", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getCallStmt_FuncCall(), this.getFuncCall(), null, "funcCall", null, 1, 1, CallStmt.class,
+				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
+				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEClass(declarationEClass, Declaration.class, "Declaration", IS_ABSTRACT, !IS_INTERFACE,
+				IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getDeclaration_Name(), ecorePackage.getEString(), "name", null, 1, 1, Declaration.class,
+				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getDeclaration_Datatype(), this.getDatatype(), null, "datatype", null, 1, 1, Declaration.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 

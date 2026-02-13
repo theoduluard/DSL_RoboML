@@ -26,7 +26,7 @@ public interface Return extends Statement {
 	 * @return the value of the '<em>Expression</em>' containment reference.
 	 * @see #setExpression(Expression)
 	 * @see roboML.RoboMLPackage#getReturn_Expression()
-	 * @model containment="true" required="true"
+	 * @model containment="true"
 	 * @generated
 	 */
 	Expression getExpression();

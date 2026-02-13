@@ -56,12 +56,12 @@ public class RoboMLFactoryImpl extends EFactoryImpl implements RoboMLFactory {
 	@Override
 	public EObject create(EClass eClass) {
 		switch (eClass.getClassifierID()) {
-		case RoboMLPackage.ROBO_ML:
-			return createRoboML();
-		case RoboMLPackage.ENTRY_FUNCTION:
-			return createEntryFunction();
-		case RoboMLPackage.FUNCTION:
-			return createFunction();
+		case RoboMLPackage.ROBO_ML_PROGRAM:
+			return createRoboMLProgram();
+		case RoboMLPackage.ENTRY_FUNC:
+			return createEntryFunc();
+		case RoboMLPackage.FUNC:
+			return createFunc();
 		case RoboMLPackage.PARAMETER:
 			return createParameter();
 		case RoboMLPackage.RETURN:
@@ -145,9 +145,9 @@ public class RoboMLFactoryImpl extends EFactoryImpl implements RoboMLFactory {
 	 * @generated
 	 */
 	@Override
-	public RoboML createRoboML() {
-		RoboMLImpl roboML = new RoboMLImpl();
-		return roboML;
+	public RoboMLProgram createRoboMLProgram() {
+		RoboMLProgramImpl roboMLProgram = new RoboMLProgramImpl();
+		return roboMLProgram;
 	}
 
 	/**
@@ -156,9 +156,9 @@ public class RoboMLFactoryImpl extends EFactoryImpl implements RoboMLFactory {
 	 * @generated
 	 */
 	@Override
-	public EntryFunction createEntryFunction() {
-		EntryFunctionImpl entryFunction = new EntryFunctionImpl();
-		return entryFunction;
+	public EntryFunc createEntryFunc() {
+		EntryFuncImpl entryFunc = new EntryFuncImpl();
+		return entryFunc;
 	}
 
 	/**
@@ -167,9 +167,9 @@ public class RoboMLFactoryImpl extends EFactoryImpl implements RoboMLFactory {
 	 * @generated
 	 */
 	@Override
-	public Function createFunction() {
-		FunctionImpl function = new FunctionImpl();
-		return function;
+	public Func createFunc() {
+		FuncImpl func = new FuncImpl();
+		return func;
 	}
 
 	/**

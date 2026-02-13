@@ -12,28 +12,26 @@ import org.eclipse.emf.common.util.ResourceLocator;
 
 import org.eclipse.emf.ecore.EStructuralFeature;
 
-import org.eclipse.emf.edit.provider.ComposeableAdapterFactory;
 import org.eclipse.emf.edit.provider.IEditingDomainItemProvider;
 import org.eclipse.emf.edit.provider.IItemLabelProvider;
 import org.eclipse.emf.edit.provider.IItemPropertyDescriptor;
 import org.eclipse.emf.edit.provider.IItemPropertySource;
 import org.eclipse.emf.edit.provider.IStructuredItemContentProvider;
 import org.eclipse.emf.edit.provider.ITreeItemContentProvider;
-import org.eclipse.emf.edit.provider.ItemPropertyDescriptor;
 import org.eclipse.emf.edit.provider.ItemProviderAdapter;
 import org.eclipse.emf.edit.provider.ViewerNotification;
 
-import roboML.Function;
+import roboML.EntryFunc;
 import roboML.RoboMLFactory;
 import roboML.RoboMLPackage;
 
 /**
- * This is the item provider adapter for a {@link roboML.Function} object.
+ * This is the item provider adapter for a {@link roboML.EntryFunc} object.
  * <!-- begin-user-doc -->
  * <!-- end-user-doc -->
  * @generated
  */
-public class FunctionItemProvider extends ItemProviderAdapter implements IEditingDomainItemProvider,
+public class EntryFuncItemProvider extends ItemProviderAdapter implements IEditingDomainItemProvider,
 		IStructuredItemContentProvider, ITreeItemContentProvider, IItemLabelProvider, IItemPropertySource {
 	/**
 	 * This constructs an instance from a factory and a notifier.
@@ -41,7 +39,7 @@ public class FunctionItemProvider extends ItemProviderAdapter implements IEditin
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public FunctionItemProvider(AdapterFactory adapterFactory) {
+	public EntryFuncItemProvider(AdapterFactory adapterFactory) {
 		super(adapterFactory);
 	}
 
@@ -56,25 +54,8 @@ public class FunctionItemProvider extends ItemProviderAdapter implements IEditin
 		if (itemPropertyDescriptors == null) {
 			super.getPropertyDescriptors(object);
 
-			addNamePropertyDescriptor(object);
 		}
 		return itemPropertyDescriptors;
-	}
-
-	/**
-	 * This adds a property descriptor for the Name feature.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	protected void addNamePropertyDescriptor(Object object) {
-		itemPropertyDescriptors
-				.add(createItemPropertyDescriptor(((ComposeableAdapterFactory) adapterFactory).getRootAdapterFactory(),
-						getResourceLocator(), getString("_UI_Function_name_feature"),
-						getString("_UI_PropertyDescriptor_description", "_UI_Function_name_feature",
-								"_UI_Function_type"),
-						RoboMLPackage.Literals.FUNCTION__NAME, true, false, false,
-						ItemPropertyDescriptor.GENERIC_VALUE_IMAGE, null, null));
 	}
 
 	/**
@@ -89,9 +70,8 @@ public class FunctionItemProvider extends ItemProviderAdapter implements IEditin
 	public Collection<? extends EStructuralFeature> getChildrenFeatures(Object object) {
 		if (childrenFeatures == null) {
 			super.getChildrenFeatures(object);
-			childrenFeatures.add(RoboMLPackage.Literals.FUNCTION__PARAMETER);
-			childrenFeatures.add(RoboMLPackage.Literals.FUNCTION__STATEMENT);
-			childrenFeatures.add(RoboMLPackage.Literals.FUNCTION__TYPE);
+			childrenFeatures.add(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT);
+			childrenFeatures.add(RoboMLPackage.Literals.ENTRY_FUNC__VOIDTYPE);
 		}
 		return childrenFeatures;
 	}
@@ -110,14 +90,14 @@ public class FunctionItemProvider extends ItemProviderAdapter implements IEditin
 	}
 
 	/**
-	 * This returns Function.gif.
+	 * This returns EntryFunc.gif.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
 	@Override
 	public Object getImage(Object object) {
-		return overlayImage(object, getResourceLocator().getImage("full/obj16/Function"));
+		return overlayImage(object, getResourceLocator().getImage("full/obj16/EntryFunc"));
 	}
 
 	/**
@@ -138,9 +118,7 @@ public class FunctionItemProvider extends ItemProviderAdapter implements IEditin
 	 */
 	@Override
 	public String getText(Object object) {
-		String label = ((Function) object).getName();
-		return label == null || label.length() == 0 ? getString("_UI_Function_type")
-				: getString("_UI_Function_type") + " " + label;
+		return getString("_UI_EntryFunc_type");
 	}
 
 	/**
@@ -154,13 +132,9 @@ public class FunctionItemProvider extends ItemProviderAdapter implements IEditin
 	public void notifyChanged(Notification notification) {
 		updateChildren(notification);
 
-		switch (notification.getFeatureID(Function.class)) {
-		case RoboMLPackage.FUNCTION__NAME:
-			fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), false, true));
-			return;
-		case RoboMLPackage.FUNCTION__PARAMETER:
-		case RoboMLPackage.FUNCTION__STATEMENT:
-		case RoboMLPackage.FUNCTION__TYPE:
+		switch (notification.getFeatureID(EntryFunc.class)) {
+		case RoboMLPackage.ENTRY_FUNC__STATEMENT:
+		case RoboMLPackage.ENTRY_FUNC__VOIDTYPE:
 			fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), true, false));
 			return;
 		}
@@ -178,56 +152,50 @@ public class FunctionItemProvider extends ItemProviderAdapter implements IEditin
 	protected void collectNewChildDescriptors(Collection<Object> newChildDescriptors, Object object) {
 		super.collectNewChildDescriptors(newChildDescriptors, object);
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__PARAMETER,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createParameter()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createReturn()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createVarDecl()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createVarAssign()));
 
 		newChildDescriptors.add(
-				createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT, RoboMLFactory.eINSTANCE.createIf()));
+				createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT, RoboMLFactory.eINSTANCE.createIf()));
 
-		newChildDescriptors.add(
-				createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT, RoboMLFactory.eINSTANCE.createLoop()));
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
+				RoboMLFactory.eINSTANCE.createLoop()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createSpeedSetter()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createUnclock()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createClock()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createRight()));
 
-		newChildDescriptors.add(
-				createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT, RoboMLFactory.eINSTANCE.createLeft()));
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
+				RoboMLFactory.eINSTANCE.createLeft()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createForward()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createBackward()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__STATEMENT,
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__STATEMENT,
 				RoboMLFactory.eINSTANCE.createCallStmt()));
 
-		newChildDescriptors.add(
-				createChildParameter(RoboMLPackage.Literals.FUNCTION__TYPE, RoboMLFactory.eINSTANCE.createVoidType()));
-
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__TYPE,
-				RoboMLFactory.eINSTANCE.createNumberType()));
-
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.FUNCTION__TYPE,
-				RoboMLFactory.eINSTANCE.createBooleanType()));
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ENTRY_FUNC__VOIDTYPE,
+				RoboMLFactory.eINSTANCE.createVoidType()));
 	}
 
 	/**

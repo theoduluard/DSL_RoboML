@@ -22,31 +22,31 @@ public interface RoboMLFactory extends EFactory {
 	RoboMLFactory eINSTANCE = roboML.impl.RoboMLFactoryImpl.init();
 
 	/**
-	 * Returns a new object of class '<em>Robo ML</em>'.
+	 * Returns a new object of class '<em>Program</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Robo ML</em>'.
+	 * @return a new object of class '<em>Program</em>'.
 	 * @generated
 	 */
-	RoboML createRoboML();
+	RoboMLProgram createRoboMLProgram();
 
 	/**
-	 * Returns a new object of class '<em>Entry Function</em>'.
+	 * Returns a new object of class '<em>Entry Func</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Entry Function</em>'.
+	 * @return a new object of class '<em>Entry Func</em>'.
 	 * @generated
 	 */
-	EntryFunction createEntryFunction();
+	EntryFunc createEntryFunc();
 
 	/**
-	 * Returns a new object of class '<em>Function</em>'.
+	 * Returns a new object of class '<em>Func</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Function</em>'.
+	 * @return a new object of class '<em>Func</em>'.
 	 * @generated
 	 */
-	Function createFunction();
+	Func createFunc();
 
 	/**
 	 * Returns a new object of class '<em>Parameter</em>'.

@@ -29,7 +29,7 @@ public interface If extends ControlStruct {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Then Body</em>' containment reference list.
 	 * @see roboML.RoboMLPackage#getIf_ThenBody()
-	 * @model containment="true" required="true"
+	 * @model containment="true"
 	 * @generated
 	 */
 	EList<Statement> getThenBody();

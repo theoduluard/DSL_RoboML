@@ -18,8 +18,8 @@ import org.eclipse.emf.ecore.util.EObjectContainmentEList;
 import org.eclipse.emf.ecore.util.InternalEList;
 
 import roboML.Expression;
+import roboML.Func;
 import roboML.FuncCall;
-import roboML.Function;
 import roboML.RoboMLPackage;
 
 /**
@@ -45,7 +45,7 @@ public class FuncCallImpl extends ExpressionImpl implements FuncCall {
 	 * @generated
 	 * @ordered
 	 */
-	protected Function function;
+	protected Func function;
 
 	/**
 	 * The cached value of the '{@link #getParams() <em>Params</em>}' containment reference list.
@@ -82,10 +82,10 @@ public class FuncCallImpl extends ExpressionImpl implements FuncCall {
 	 * @generated
 	 */
 	@Override
-	public Function getFunction() {
+	public Func getFunction() {
 		if (function != null && function.eIsProxy()) {
 			InternalEObject oldFunction = (InternalEObject) function;
-			function = (Function) eResolveProxy(oldFunction);
+			function = (Func) eResolveProxy(oldFunction);
 			if (function != oldFunction) {
 				if (eNotificationRequired())
 					eNotify(new ENotificationImpl(this, Notification.RESOLVE, RoboMLPackage.FUNC_CALL__FUNCTION,
@@ -100,7 +100,7 @@ public class FuncCallImpl extends ExpressionImpl implements FuncCall {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public Function basicGetFunction() {
+	public Func basicGetFunction() {
 		return function;
 	}
 
@@ -110,8 +110,8 @@ public class FuncCallImpl extends ExpressionImpl implements FuncCall {
 	 * @generated
 	 */
 	@Override
-	public void setFunction(Function newFunction) {
-		Function oldFunction = function;
+	public void setFunction(Func newFunction) {
+		Func oldFunction = function;
 		function = newFunction;
 		if (eNotificationRequired())
 			eNotify(new ENotificationImpl(this, Notification.SET, RoboMLPackage.FUNC_CALL__FUNCTION, oldFunction,
@@ -173,7 +173,7 @@ public class FuncCallImpl extends ExpressionImpl implements FuncCall {
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
 		case RoboMLPackage.FUNC_CALL__FUNCTION:
-			setFunction((Function) newValue);
+			setFunction((Func) newValue);
 			return;
 		case RoboMLPackage.FUNC_CALL__PARAMS:
 			getParams().clear();
@@ -192,7 +192,7 @@ public class FuncCallImpl extends ExpressionImpl implements FuncCall {
 	public void eUnset(int featureID) {
 		switch (featureID) {
 		case RoboMLPackage.FUNC_CALL__FUNCTION:
-			setFunction((Function) null);
+			setFunction((Func) null);
 			return;
 		case RoboMLPackage.FUNC_CALL__PARAMS:
 			getParams().clear();

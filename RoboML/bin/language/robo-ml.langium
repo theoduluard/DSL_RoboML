@@ -2,8 +2,8 @@ grammar RoboML
 import 'Terminals'
 import 'roboML-types'
 
-entry RoboML returns RoboML:
-    (function+=Func  (function+=Func )* )? entryFunction=EntryFunction  (function+=Func  (function+=Func )* )?  
+entry RoboMLProgram returns RoboMLProgram:
+    (function+=Func )* entryFunction=EntryFunc  (function+=Func )*  
 ;
 
 Statement returns Statement:
@@ -26,12 +26,16 @@ DistanceUnit returns DistanceUnit:
     Centimeters | Meters | Millimeters 
 ;
 
-Func returns Func:
-    'let' ^type=Type  name=EString  '(' (parameter+=Parameter  ("," parameter+=Parameter  )* )? ')' '{' (statement+=Statement  (statement+=Statement )* )? '}'  
+Declaration returns Declaration:
+    Parameter | VarDecl 
 ;
 
-EntryFunction returns EntryFunction:
-    'let' voidtype=VoidType  'entry' '(' ')' '{' (statement+=Statement  (statement+=Statement )* )? '}'  
+Func returns Func:
+    'let' ^type=Type  name=EString  '(' (parameter+=Parameter  ("," parameter+=Parameter  )* )? ')' '{' (statement+=Statement )* '}'  
+;
+
+EntryFunc returns EntryFunc:
+    'let' voidtype=VoidType  'entry' '(' ')' '{' (statement+=Statement )* '}'  
 ;
 
 EString returns string:
@@ -51,7 +55,7 @@ BooleanType returns BooleanType:
 ;
 
 Return returns Return:
-    'Return' expression=Expression   
+    {Return} 'Return' (expression=Expression )?  
 ;
 
 VarDecl returns VarDecl:
@@ -63,11 +67,11 @@ VarAssign returns VarAssign:
 ;
 
 If returns If:
-    'If' expression=Expression  '{' thenBody+=Statement  (thenBody+=Statement )* '}' ('Else' '{' elseBody+=Statement  (elseBody+=Statement )* '}' )?  
+    'If' expression=Expression  '{' (thenBody+=Statement )* '}' ('Else' '{' (elseBody+=Statement )* '}' )?  
 ;
 
 Loop returns Loop:
-    'Loop' expression=Expression  '{' (body+=Statement  (body+=Statement )* )? '}'  
+    'Loop' expression=Expression  '{' (body+=Statement )* '}'  
 ;
 
 SpeedSetter returns SpeedSetter:
@@ -107,7 +111,7 @@ FuncCall returns FuncCall:
 ;
 
 VarCallExpr returns VarCallExpr:
-    varDecl=[VarDecl:EString ] 
+    declaration=[Declaration:EString ] 
 ;
 
 OrExpression returns Expression:
@@ -146,12 +150,12 @@ TimeGetter returns TimeGetter:
     {TimeGetter} 'getTimestamp' '(' ')'  
 ;
 
-BooleanConst returns BooleanConst:
-    value?=EBoolean  
-;
-
 NumberConst returns NumberConst:
     value=EInt  
+;
+
+BooleanConst returns BooleanConst:
+    value?=EBoolean  
 ;
 
 EBoolean returns boolean:

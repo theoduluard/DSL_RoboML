@@ -8,29 +8,29 @@ import org.eclipse.emf.ecore.EObject;
 
 /**
  * <!-- begin-user-doc -->
- * A representation of the model object '<em><b>Entry Function</b></em>'.
+ * A representation of the model object '<em><b>Entry Func</b></em>'.
  * <!-- end-user-doc -->
  *
  * <p>
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link roboML.EntryFunction#getStatement <em>Statement</em>}</li>
- *   <li>{@link roboML.EntryFunction#getVoidtype <em>Voidtype</em>}</li>
+ *   <li>{@link roboML.EntryFunc#getStatement <em>Statement</em>}</li>
+ *   <li>{@link roboML.EntryFunc#getVoidtype <em>Voidtype</em>}</li>
  * </ul>
  *
- * @see roboML.RoboMLPackage#getEntryFunction()
+ * @see roboML.RoboMLPackage#getEntryFunc()
  * @model
  * @generated
  */
-public interface EntryFunction extends EObject {
+public interface EntryFunc extends EObject {
 	/**
 	 * Returns the value of the '<em><b>Statement</b></em>' containment reference list.
 	 * The list contents are of type {@link roboML.Statement}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Statement</em>' containment reference list.
-	 * @see roboML.RoboMLPackage#getEntryFunction_Statement()
+	 * @see roboML.RoboMLPackage#getEntryFunc_Statement()
 	 * @model containment="true"
 	 * @generated
 	 */
@@ -42,14 +42,14 @@ public interface EntryFunction extends EObject {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Voidtype</em>' containment reference.
 	 * @see #setVoidtype(VoidType)
-	 * @see roboML.RoboMLPackage#getEntryFunction_Voidtype()
+	 * @see roboML.RoboMLPackage#getEntryFunc_Voidtype()
 	 * @model containment="true" required="true"
 	 * @generated
 	 */
 	VoidType getVoidtype();
 
 	/**
-	 * Sets the value of the '{@link roboML.EntryFunction#getVoidtype <em>Voidtype</em>}' containment reference.
+	 * Sets the value of the '{@link roboML.EntryFunc#getVoidtype <em>Voidtype</em>}' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @param value the new value of the '<em>Voidtype</em>' containment reference.
@@ -58,4 +58,4 @@ public interface EntryFunction extends EObject {
 	 */
 	void setVoidtype(VoidType value);
 
-} // EntryFunction
+} // EntryFunc

@@ -13,10 +13,10 @@ import org.eclipse.xtext.formatting2.IFormattableDocument;
 import org.eclipse.xtext.resource.XtextResource;
 import org.eclipse.xtext.xbase.lib.Extension;
 import org.eclipse.xtext.xbase.lib.XbaseGenerated;
-import roboML.EntryFunction;
-import roboML.Function;
+import roboML.EntryFunc;
+import roboML.Func;
 import roboML.Parameter;
-import roboML.RoboML;
+import roboML.RoboMLProgram;
 import roboML.Statement;
 import roboML.Type;
 
@@ -26,49 +26,49 @@ public class RoboMLFormatter extends AbstractFormatter2 {
   @Extension
   private RoboMLGrammarAccess _roboMLGrammarAccess;
 
-  protected void _format(final RoboML roboML, @Extension final IFormattableDocument document) {
-    EList<Function> _function = roboML.getFunction();
-    for (final Function function : _function) {
-      document.<Function>format(function);
+  protected void _format(final RoboMLProgram roboMLProgram, @Extension final IFormattableDocument document) {
+    EList<Func> _function = roboMLProgram.getFunction();
+    for (final Func func : _function) {
+      document.<Func>format(func);
     }
-    document.<EntryFunction>format(roboML.getEntryFunction());
+    document.<EntryFunc>format(roboMLProgram.getEntryFunction());
   }
 
-  protected void _format(final Function function, @Extension final IFormattableDocument document) {
-    document.<Type>format(function.getType());
-    EList<Parameter> _parameter = function.getParameter();
+  protected void _format(final Func func, @Extension final IFormattableDocument document) {
+    document.<Type>format(func.getType());
+    EList<Parameter> _parameter = func.getParameter();
     for (final Parameter parameter : _parameter) {
       document.<Parameter>format(parameter);
     }
-    EList<Statement> _statement = function.getStatement();
+    EList<Statement> _statement = func.getStatement();
     for (final Statement statement : _statement) {
       document.<Statement>format(statement);
     }
   }
 
   @XbaseGenerated
-  public void format(final Object function, final IFormattableDocument document) {
-    if (function instanceof XtextResource) {
-      _format((XtextResource)function, document);
+  public void format(final Object func, final IFormattableDocument document) {
+    if (func instanceof XtextResource) {
+      _format((XtextResource)func, document);
       return;
-    } else if (function instanceof Function) {
-      _format((Function)function, document);
+    } else if (func instanceof Func) {
+      _format((Func)func, document);
       return;
-    } else if (function instanceof RoboML) {
-      _format((RoboML)function, document);
+    } else if (func instanceof RoboMLProgram) {
+      _format((RoboMLProgram)func, document);
       return;
-    } else if (function instanceof EObject) {
-      _format((EObject)function, document);
+    } else if (func instanceof EObject) {
+      _format((EObject)func, document);
       return;
-    } else if (function == null) {
+    } else if (func == null) {
       _format((Void)null, document);
       return;
-    } else if (function != null) {
-      _format(function, document);
+    } else if (func != null) {
+      _format(func, document);
       return;
     } else {
       throw new IllegalArgumentException("Unhandled parameter types: " +
-        Arrays.<Object>asList(function, document).toString());
+        Arrays.<Object>asList(func, document).toString());
     }
   }
 }

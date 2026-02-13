@@ -10,13 +10,13 @@ import org.eclipse.xtext.testing.util.ParseHelper
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.^extension.ExtendWith
-import roboML.RoboML
+import roboML.RoboMLProgram
 
 @ExtendWith(InjectionExtension)
 @InjectWith(RoboMLInjectorProvider)
 class RoboMLParsingTest {
 	@Inject
-	ParseHelper<RoboML> parseHelper
+	ParseHelper<RoboMLProgram> parseHelper
 	
 	@Test
 	def void loadModel() {

@@ -18,26 +18,26 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 import org.eclipse.emf.ecore.util.EObjectContainmentEList;
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import roboML.EntryFunction;
-import roboML.Function;
-import roboML.RoboML;
+import roboML.EntryFunc;
+import roboML.Func;
 import roboML.RoboMLPackage;
+import roboML.RoboMLProgram;
 
 /**
  * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Robo ML</b></em>'.
+ * An implementation of the model object '<em><b>Program</b></em>'.
  * <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link roboML.impl.RoboMLImpl#getFunction <em>Function</em>}</li>
- *   <li>{@link roboML.impl.RoboMLImpl#getEntryFunction <em>Entry Function</em>}</li>
+ *   <li>{@link roboML.impl.RoboMLProgramImpl#getFunction <em>Function</em>}</li>
+ *   <li>{@link roboML.impl.RoboMLProgramImpl#getEntryFunction <em>Entry Function</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
+public class RoboMLProgramImpl extends MinimalEObjectImpl.Container implements RoboMLProgram {
 	/**
 	 * The cached value of the '{@link #getFunction() <em>Function</em>}' containment reference list.
 	 * <!-- begin-user-doc -->
@@ -46,7 +46,7 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	 * @generated
 	 * @ordered
 	 */
-	protected EList<Function> function;
+	protected EList<Func> function;
 
 	/**
 	 * The cached value of the '{@link #getEntryFunction() <em>Entry Function</em>}' containment reference.
@@ -56,14 +56,14 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	 * @generated
 	 * @ordered
 	 */
-	protected EntryFunction entryFunction;
+	protected EntryFunc entryFunction;
 
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	protected RoboMLImpl() {
+	protected RoboMLProgramImpl() {
 		super();
 	}
 
@@ -74,7 +74,7 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	 */
 	@Override
 	protected EClass eStaticClass() {
-		return RoboMLPackage.Literals.ROBO_ML;
+		return RoboMLPackage.Literals.ROBO_ML_PROGRAM;
 	}
 
 	/**
@@ -83,9 +83,9 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	 * @generated
 	 */
 	@Override
-	public EList<Function> getFunction() {
+	public EList<Func> getFunction() {
 		if (function == null) {
-			function = new EObjectContainmentEList<Function>(Function.class, this, RoboMLPackage.ROBO_ML__FUNCTION);
+			function = new EObjectContainmentEList<Func>(Func.class, this, RoboMLPackage.ROBO_ML_PROGRAM__FUNCTION);
 		}
 		return function;
 	}
@@ -96,7 +96,7 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	 * @generated
 	 */
 	@Override
-	public EntryFunction getEntryFunction() {
+	public EntryFunc getEntryFunction() {
 		return entryFunction;
 	}
 
@@ -105,12 +105,12 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public NotificationChain basicSetEntryFunction(EntryFunction newEntryFunction, NotificationChain msgs) {
-		EntryFunction oldEntryFunction = entryFunction;
+	public NotificationChain basicSetEntryFunction(EntryFunc newEntryFunction, NotificationChain msgs) {
+		EntryFunc oldEntryFunction = entryFunction;
 		entryFunction = newEntryFunction;
 		if (eNotificationRequired()) {
 			ENotificationImpl notification = new ENotificationImpl(this, Notification.SET,
-					RoboMLPackage.ROBO_ML__ENTRY_FUNCTION, oldEntryFunction, newEntryFunction);
+					RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION, oldEntryFunction, newEntryFunction);
 			if (msgs == null)
 				msgs = notification;
 			else
@@ -125,20 +125,20 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	 * @generated
 	 */
 	@Override
-	public void setEntryFunction(EntryFunction newEntryFunction) {
+	public void setEntryFunction(EntryFunc newEntryFunction) {
 		if (newEntryFunction != entryFunction) {
 			NotificationChain msgs = null;
 			if (entryFunction != null)
 				msgs = ((InternalEObject) entryFunction).eInverseRemove(this,
-						EOPPOSITE_FEATURE_BASE - RoboMLPackage.ROBO_ML__ENTRY_FUNCTION, null, msgs);
+						EOPPOSITE_FEATURE_BASE - RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION, null, msgs);
 			if (newEntryFunction != null)
 				msgs = ((InternalEObject) newEntryFunction).eInverseAdd(this,
-						EOPPOSITE_FEATURE_BASE - RoboMLPackage.ROBO_ML__ENTRY_FUNCTION, null, msgs);
+						EOPPOSITE_FEATURE_BASE - RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION, null, msgs);
 			msgs = basicSetEntryFunction(newEntryFunction, msgs);
 			if (msgs != null)
 				msgs.dispatch();
 		} else if (eNotificationRequired())
-			eNotify(new ENotificationImpl(this, Notification.SET, RoboMLPackage.ROBO_ML__ENTRY_FUNCTION,
+			eNotify(new ENotificationImpl(this, Notification.SET, RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION,
 					newEntryFunction, newEntryFunction));
 	}
 
@@ -150,9 +150,9 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
-		case RoboMLPackage.ROBO_ML__FUNCTION:
+		case RoboMLPackage.ROBO_ML_PROGRAM__FUNCTION:
 			return ((InternalEList<?>) getFunction()).basicRemove(otherEnd, msgs);
-		case RoboMLPackage.ROBO_ML__ENTRY_FUNCTION:
+		case RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION:
 			return basicSetEntryFunction(null, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
@@ -166,9 +166,9 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
-		case RoboMLPackage.ROBO_ML__FUNCTION:
+		case RoboMLPackage.ROBO_ML_PROGRAM__FUNCTION:
 			return getFunction();
-		case RoboMLPackage.ROBO_ML__ENTRY_FUNCTION:
+		case RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION:
 			return getEntryFunction();
 		}
 		return super.eGet(featureID, resolve, coreType);
@@ -183,12 +183,12 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
-		case RoboMLPackage.ROBO_ML__FUNCTION:
+		case RoboMLPackage.ROBO_ML_PROGRAM__FUNCTION:
 			getFunction().clear();
-			getFunction().addAll((Collection<? extends Function>) newValue);
+			getFunction().addAll((Collection<? extends Func>) newValue);
 			return;
-		case RoboMLPackage.ROBO_ML__ENTRY_FUNCTION:
-			setEntryFunction((EntryFunction) newValue);
+		case RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION:
+			setEntryFunction((EntryFunc) newValue);
 			return;
 		}
 		super.eSet(featureID, newValue);
@@ -202,11 +202,11 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
-		case RoboMLPackage.ROBO_ML__FUNCTION:
+		case RoboMLPackage.ROBO_ML_PROGRAM__FUNCTION:
 			getFunction().clear();
 			return;
-		case RoboMLPackage.ROBO_ML__ENTRY_FUNCTION:
-			setEntryFunction((EntryFunction) null);
+		case RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION:
+			setEntryFunction((EntryFunc) null);
 			return;
 		}
 		super.eUnset(featureID);
@@ -220,12 +220,12 @@ public class RoboMLImpl extends MinimalEObjectImpl.Container implements RoboML {
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
-		case RoboMLPackage.ROBO_ML__FUNCTION:
+		case RoboMLPackage.ROBO_ML_PROGRAM__FUNCTION:
 			return function != null && !function.isEmpty();
-		case RoboMLPackage.ROBO_ML__ENTRY_FUNCTION:
+		case RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION:
 			return entryFunction != null;
 		}
 		return super.eIsSet(featureID);
 	}
 
-} //RoboMLImpl
+} //RoboMLProgramImpl

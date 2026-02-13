@@ -73,72 +73,72 @@ public class RoboMLItemProviderAdapterFactory extends RoboMLAdapterFactory
 	}
 
 	/**
-	 * This keeps track of the one adapter used for all {@link roboML.RoboML} instances.
+	 * This keeps track of the one adapter used for all {@link roboML.RoboMLProgram} instances.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	protected RoboMLItemProvider roboMLItemProvider;
+	protected RoboMLProgramItemProvider roboMLProgramItemProvider;
 
 	/**
-	 * This creates an adapter for a {@link roboML.RoboML}.
+	 * This creates an adapter for a {@link roboML.RoboMLProgram}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
 	@Override
-	public Adapter createRoboMLAdapter() {
-		if (roboMLItemProvider == null) {
-			roboMLItemProvider = new RoboMLItemProvider(this);
+	public Adapter createRoboMLProgramAdapter() {
+		if (roboMLProgramItemProvider == null) {
+			roboMLProgramItemProvider = new RoboMLProgramItemProvider(this);
 		}
 
-		return roboMLItemProvider;
+		return roboMLProgramItemProvider;
 	}
 
 	/**
-	 * This keeps track of the one adapter used for all {@link roboML.EntryFunction} instances.
+	 * This keeps track of the one adapter used for all {@link roboML.EntryFunc} instances.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	protected EntryFunctionItemProvider entryFunctionItemProvider;
+	protected EntryFuncItemProvider entryFuncItemProvider;
 
 	/**
-	 * This creates an adapter for a {@link roboML.EntryFunction}.
+	 * This creates an adapter for a {@link roboML.EntryFunc}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
 	@Override
-	public Adapter createEntryFunctionAdapter() {
-		if (entryFunctionItemProvider == null) {
-			entryFunctionItemProvider = new EntryFunctionItemProvider(this);
+	public Adapter createEntryFuncAdapter() {
+		if (entryFuncItemProvider == null) {
+			entryFuncItemProvider = new EntryFuncItemProvider(this);
 		}
 
-		return entryFunctionItemProvider;
+		return entryFuncItemProvider;
 	}
 
 	/**
-	 * This keeps track of the one adapter used for all {@link roboML.Function} instances.
+	 * This keeps track of the one adapter used for all {@link roboML.Func} instances.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	protected FunctionItemProvider functionItemProvider;
+	protected FuncItemProvider funcItemProvider;
 
 	/**
-	 * This creates an adapter for a {@link roboML.Function}.
+	 * This creates an adapter for a {@link roboML.Func}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
 	@Override
-	public Adapter createFunctionAdapter() {
-		if (functionItemProvider == null) {
-			functionItemProvider = new FunctionItemProvider(this);
+	public Adapter createFuncAdapter() {
+		if (funcItemProvider == null) {
+			funcItemProvider = new FuncItemProvider(this);
 		}
 
-		return functionItemProvider;
+		return funcItemProvider;
 	}
 
 	/**
@@ -1074,12 +1074,12 @@ public class RoboMLItemProviderAdapterFactory extends RoboMLAdapterFactory
 	 */
 	@Override
 	public void dispose() {
-		if (roboMLItemProvider != null)
-			roboMLItemProvider.dispose();
-		if (entryFunctionItemProvider != null)
-			entryFunctionItemProvider.dispose();
-		if (functionItemProvider != null)
-			functionItemProvider.dispose();
+		if (roboMLProgramItemProvider != null)
+			roboMLProgramItemProvider.dispose();
+		if (entryFuncItemProvider != null)
+			entryFuncItemProvider.dispose();
+		if (funcItemProvider != null)
+			funcItemProvider.dispose();
 		if (parameterItemProvider != null)
 			parameterItemProvider.dispose();
 		if (returnItemProvider != null)

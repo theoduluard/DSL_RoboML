@@ -66,23 +66,23 @@ public class RoboMLSwitch<T> extends Switch<T> {
 	@Override
 	protected T doSwitch(int classifierID, EObject theEObject) {
 		switch (classifierID) {
-		case RoboMLPackage.ROBO_ML: {
-			RoboML roboML = (RoboML) theEObject;
-			T result = caseRoboML(roboML);
+		case RoboMLPackage.ROBO_ML_PROGRAM: {
+			RoboMLProgram roboMLProgram = (RoboMLProgram) theEObject;
+			T result = caseRoboMLProgram(roboMLProgram);
 			if (result == null)
 				result = defaultCase(theEObject);
 			return result;
 		}
-		case RoboMLPackage.ENTRY_FUNCTION: {
-			EntryFunction entryFunction = (EntryFunction) theEObject;
-			T result = caseEntryFunction(entryFunction);
+		case RoboMLPackage.ENTRY_FUNC: {
+			EntryFunc entryFunc = (EntryFunc) theEObject;
+			T result = caseEntryFunc(entryFunc);
 			if (result == null)
 				result = defaultCase(theEObject);
 			return result;
 		}
-		case RoboMLPackage.FUNCTION: {
-			Function function = (Function) theEObject;
-			T result = caseFunction(function);
+		case RoboMLPackage.FUNC: {
+			Func func = (Func) theEObject;
+			T result = caseFunc(func);
 			if (result == null)
 				result = defaultCase(theEObject);
 			return result;
@@ -90,6 +90,10 @@ public class RoboMLSwitch<T> extends Switch<T> {
 		case RoboMLPackage.PARAMETER: {
 			Parameter parameter = (Parameter) theEObject;
 			T result = caseParameter(parameter);
+			if (result == null)
+				result = caseDeclaration(parameter);
+			if (result == null)
+				result = caseStatement(parameter);
 			if (result == null)
 				result = defaultCase(theEObject);
 			return result;
@@ -140,6 +144,8 @@ public class RoboMLSwitch<T> extends Switch<T> {
 		case RoboMLPackage.VAR_DECL: {
 			VarDecl varDecl = (VarDecl) theEObject;
 			T result = caseVarDecl(varDecl);
+			if (result == null)
+				result = caseDeclaration(varDecl);
 			if (result == null)
 				result = caseStatement(varDecl);
 			if (result == null)
@@ -615,53 +621,62 @@ public class RoboMLSwitch<T> extends Switch<T> {
 				result = defaultCase(theEObject);
 			return result;
 		}
+		case RoboMLPackage.DECLARATION: {
+			Declaration declaration = (Declaration) theEObject;
+			T result = caseDeclaration(declaration);
+			if (result == null)
+				result = caseStatement(declaration);
+			if (result == null)
+				result = defaultCase(theEObject);
+			return result;
+		}
 		default:
 			return defaultCase(theEObject);
 		}
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Robo ML</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Program</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Robo ML</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Program</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseRoboML(RoboML object) {
+	public T caseRoboMLProgram(RoboMLProgram object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Entry Function</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Entry Func</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Entry Function</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Entry Func</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseEntryFunction(EntryFunction object) {
+	public T caseEntryFunc(EntryFunc object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Function</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Func</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Function</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Func</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseFunction(Function object) {
+	public T caseFunc(Func object) {
 		return null;
 	}
 
@@ -1412,6 +1427,21 @@ public class RoboMLSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseCallStmt(CallStmt object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Declaration</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Declaration</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseDeclaration(Declaration object) {
 		return null;
 	}
 

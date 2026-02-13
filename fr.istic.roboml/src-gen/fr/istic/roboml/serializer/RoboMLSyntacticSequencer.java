@@ -11,6 +11,7 @@ import org.eclipse.xtext.IGrammarAccess;
 import org.eclipse.xtext.RuleCall;
 import org.eclipse.xtext.nodemodel.INode;
 import org.eclipse.xtext.serializer.analysis.GrammarAlias.AbstractElementAlias;
+import org.eclipse.xtext.serializer.analysis.GrammarAlias.GroupAlias;
 import org.eclipse.xtext.serializer.analysis.GrammarAlias.TokenAlias;
 import org.eclipse.xtext.serializer.analysis.ISyntacticSequencerPDAProvider.ISynNavigable;
 import org.eclipse.xtext.serializer.analysis.ISyntacticSequencerPDAProvider.ISynTransition;
@@ -22,12 +23,14 @@ public class RoboMLSyntacticSequencer extends AbstractSyntacticSequencer {
 	protected RoboMLGrammarAccess grammarAccess;
 	protected AbstractElementAlias match_AtomicExpression_LeftParenthesisKeyword_0_0_a;
 	protected AbstractElementAlias match_AtomicExpression_LeftParenthesisKeyword_0_0_p;
+	protected AbstractElementAlias match_If___ElseKeyword_5_0_LeftCurlyBracketKeyword_5_1_RightCurlyBracketKeyword_5_3__q;
 	
 	@Inject
 	protected void init(IGrammarAccess access) {
 		grammarAccess = (RoboMLGrammarAccess) access;
 		match_AtomicExpression_LeftParenthesisKeyword_0_0_a = new TokenAlias(true, true, grammarAccess.getAtomicExpressionAccess().getLeftParenthesisKeyword_0_0());
 		match_AtomicExpression_LeftParenthesisKeyword_0_0_p = new TokenAlias(true, false, grammarAccess.getAtomicExpressionAccess().getLeftParenthesisKeyword_0_0());
+		match_If___ElseKeyword_5_0_LeftCurlyBracketKeyword_5_1_RightCurlyBracketKeyword_5_3__q = new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getIfAccess().getElseKeyword_5_0()), new TokenAlias(false, false, grammarAccess.getIfAccess().getLeftCurlyBracketKeyword_5_1()), new TokenAlias(false, false, grammarAccess.getIfAccess().getRightCurlyBracketKeyword_5_3()));
 	}
 	
 	@Override
@@ -57,6 +60,8 @@ public class RoboMLSyntacticSequencer extends AbstractSyntacticSequencer {
 				emit_AtomicExpression_LeftParenthesisKeyword_0_0_a(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_AtomicExpression_LeftParenthesisKeyword_0_0_p.equals(syntax))
 				emit_AtomicExpression_LeftParenthesisKeyword_0_0_p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_If___ElseKeyword_5_0_LeftCurlyBracketKeyword_5_1_RightCurlyBracketKeyword_5_3__q.equals(syntax))
+				emit_If___ElseKeyword_5_0_LeftCurlyBracketKeyword_5_1_RightCurlyBracketKeyword_5_3__q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else acceptNodes(getLastNavigableState(), syntaxNodes);
 		}
 	}
@@ -69,10 +74,10 @@ public class RoboMLSyntacticSequencer extends AbstractSyntacticSequencer {
 	 * This ambiguous syntax occurs at:
 	 *     (rule start) (ambiguity) 'getDistance' '(' ')' 'in' distanceUnit=DistanceUnit
 	 *     (rule start) (ambiguity) 'getTimestamp' '(' ')' (rule start)
-	 *     (rule start) (ambiguity) function=[Function|EString]
+	 *     (rule start) (ambiguity) declaration=[Declaration|EString]
+	 *     (rule start) (ambiguity) function=[Func|EString]
 	 *     (rule start) (ambiguity) value=EInt
 	 *     (rule start) (ambiguity) value?=EBoolean
-	 *     (rule start) (ambiguity) varDecl=[VarDecl|EString]
 	 *     (rule start) (ambiguity) {AndOp.leftExpr=}
 	 *     (rule start) (ambiguity) {DiffOp.leftExpr=}
 	 *     (rule start) (ambiguity) {DivOp.leftExpr=}
@@ -110,6 +115,21 @@ public class RoboMLSyntacticSequencer extends AbstractSyntacticSequencer {
 	 * </pre>
 	 */
 	protected void emit_AtomicExpression_LeftParenthesisKeyword_0_0_p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ('Else' '{' '}')?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     expression=Expression '{' '}' (ambiguity) (rule end)
+	 *     thenBody+=Statement '}' (ambiguity) (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_If___ElseKeyword_5_0_LeftCurlyBracketKeyword_5_1_RightCurlyBracketKeyword_5_3__q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
 		acceptNodes(transition, nodes);
 	}
 	

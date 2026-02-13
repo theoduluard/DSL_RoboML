@@ -57,14 +57,14 @@ public interface RoboMLPackage extends EPackage {
 	RoboMLPackage eINSTANCE = roboML.impl.RoboMLPackageImpl.init();
 
 	/**
-	 * The meta object id for the '{@link roboML.impl.RoboMLImpl <em>Robo ML</em>}' class.
+	 * The meta object id for the '{@link roboML.impl.RoboMLProgramImpl <em>Program</em>}' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see roboML.impl.RoboMLImpl
-	 * @see roboML.impl.RoboMLPackageImpl#getRoboML()
+	 * @see roboML.impl.RoboMLProgramImpl
+	 * @see roboML.impl.RoboMLPackageImpl#getRoboMLProgram()
 	 * @generated
 	 */
-	int ROBO_ML = 0;
+	int ROBO_ML_PROGRAM = 0;
 
 	/**
 	 * The feature id for the '<em><b>Function</b></em>' containment reference list.
@@ -73,7 +73,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROBO_ML__FUNCTION = 0;
+	int ROBO_ML_PROGRAM__FUNCTION = 0;
 
 	/**
 	 * The feature id for the '<em><b>Entry Function</b></em>' containment reference.
@@ -82,35 +82,35 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROBO_ML__ENTRY_FUNCTION = 1;
+	int ROBO_ML_PROGRAM__ENTRY_FUNCTION = 1;
 
 	/**
-	 * The number of structural features of the '<em>Robo ML</em>' class.
+	 * The number of structural features of the '<em>Program</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ROBO_ML_FEATURE_COUNT = 2;
+	int ROBO_ML_PROGRAM_FEATURE_COUNT = 2;
 
 	/**
-	 * The number of operations of the '<em>Robo ML</em>' class.
+	 * The number of operations of the '<em>Program</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ROBO_ML_OPERATION_COUNT = 0;
+	int ROBO_ML_PROGRAM_OPERATION_COUNT = 0;
 
 	/**
-	 * The meta object id for the '{@link roboML.impl.EntryFunctionImpl <em>Entry Function</em>}' class.
+	 * The meta object id for the '{@link roboML.impl.EntryFuncImpl <em>Entry Func</em>}' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see roboML.impl.EntryFunctionImpl
-	 * @see roboML.impl.RoboMLPackageImpl#getEntryFunction()
+	 * @see roboML.impl.EntryFuncImpl
+	 * @see roboML.impl.RoboMLPackageImpl#getEntryFunc()
 	 * @generated
 	 */
-	int ENTRY_FUNCTION = 1;
+	int ENTRY_FUNC = 1;
 
 	/**
 	 * The feature id for the '<em><b>Statement</b></em>' containment reference list.
@@ -119,7 +119,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY_FUNCTION__STATEMENT = 0;
+	int ENTRY_FUNC__STATEMENT = 0;
 
 	/**
 	 * The feature id for the '<em><b>Voidtype</b></em>' containment reference.
@@ -128,35 +128,35 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY_FUNCTION__VOIDTYPE = 1;
+	int ENTRY_FUNC__VOIDTYPE = 1;
 
 	/**
-	 * The number of structural features of the '<em>Entry Function</em>' class.
+	 * The number of structural features of the '<em>Entry Func</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY_FUNCTION_FEATURE_COUNT = 2;
+	int ENTRY_FUNC_FEATURE_COUNT = 2;
 
 	/**
-	 * The number of operations of the '<em>Entry Function</em>' class.
+	 * The number of operations of the '<em>Entry Func</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY_FUNCTION_OPERATION_COUNT = 0;
+	int ENTRY_FUNC_OPERATION_COUNT = 0;
 
 	/**
-	 * The meta object id for the '{@link roboML.impl.FunctionImpl <em>Function</em>}' class.
+	 * The meta object id for the '{@link roboML.impl.FuncImpl <em>Func</em>}' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see roboML.impl.FunctionImpl
-	 * @see roboML.impl.RoboMLPackageImpl#getFunction()
+	 * @see roboML.impl.FuncImpl
+	 * @see roboML.impl.RoboMLPackageImpl#getFunc()
 	 * @generated
 	 */
-	int FUNCTION = 2;
+	int FUNC = 2;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -165,7 +165,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FUNCTION__NAME = 0;
+	int FUNC__NAME = 0;
 
 	/**
 	 * The feature id for the '<em><b>Parameter</b></em>' containment reference list.
@@ -174,7 +174,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FUNCTION__PARAMETER = 1;
+	int FUNC__PARAMETER = 1;
 
 	/**
 	 * The feature id for the '<em><b>Statement</b></em>' containment reference list.
@@ -183,7 +183,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FUNCTION__STATEMENT = 2;
+	int FUNC__STATEMENT = 2;
 
 	/**
 	 * The feature id for the '<em><b>Type</b></em>' containment reference.
@@ -192,71 +192,25 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FUNCTION__TYPE = 3;
+	int FUNC__TYPE = 3;
 
 	/**
-	 * The number of structural features of the '<em>Function</em>' class.
+	 * The number of structural features of the '<em>Func</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FUNCTION_FEATURE_COUNT = 4;
+	int FUNC_FEATURE_COUNT = 4;
 
 	/**
-	 * The number of operations of the '<em>Function</em>' class.
+	 * The number of operations of the '<em>Func</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FUNCTION_OPERATION_COUNT = 0;
-
-	/**
-	 * The meta object id for the '{@link roboML.impl.ParameterImpl <em>Parameter</em>}' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see roboML.impl.ParameterImpl
-	 * @see roboML.impl.RoboMLPackageImpl#getParameter()
-	 * @generated
-	 */
-	int PARAMETER = 3;
-
-	/**
-	 * The feature id for the '<em><b>Name</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PARAMETER__NAME = 0;
-
-	/**
-	 * The feature id for the '<em><b>Datatype</b></em>' containment reference.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PARAMETER__DATATYPE = 1;
-
-	/**
-	 * The number of structural features of the '<em>Parameter</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PARAMETER_FEATURE_COUNT = 2;
-
-	/**
-	 * The number of operations of the '<em>Parameter</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PARAMETER_OPERATION_COUNT = 0;
+	int FUNC_OPERATION_COUNT = 0;
 
 	/**
 	 * The meta object id for the '{@link roboML.impl.StatementImpl <em>Statement</em>}' class.
@@ -285,6 +239,98 @@ public interface RoboMLPackage extends EPackage {
 	 * @ordered
 	 */
 	int STATEMENT_OPERATION_COUNT = 0;
+
+	/**
+	 * The meta object id for the '{@link roboML.impl.DeclarationImpl <em>Declaration</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see roboML.impl.DeclarationImpl
+	 * @see roboML.impl.RoboMLPackageImpl#getDeclaration()
+	 * @generated
+	 */
+	int DECLARATION = 53;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DECLARATION__NAME = STATEMENT_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Datatype</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DECLARATION__DATATYPE = STATEMENT_FEATURE_COUNT + 1;
+
+	/**
+	 * The number of structural features of the '<em>Declaration</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DECLARATION_FEATURE_COUNT = STATEMENT_FEATURE_COUNT + 2;
+
+	/**
+	 * The number of operations of the '<em>Declaration</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DECLARATION_OPERATION_COUNT = STATEMENT_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link roboML.impl.ParameterImpl <em>Parameter</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see roboML.impl.ParameterImpl
+	 * @see roboML.impl.RoboMLPackageImpl#getParameter()
+	 * @generated
+	 */
+	int PARAMETER = 3;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__NAME = DECLARATION__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Datatype</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__DATATYPE = DECLARATION__DATATYPE;
+
+	/**
+	 * The number of structural features of the '<em>Parameter</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER_FEATURE_COUNT = DECLARATION_FEATURE_COUNT + 0;
+
+	/**
+	 * The number of operations of the '<em>Parameter</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER_OPERATION_COUNT = DECLARATION_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link roboML.impl.PrimitiveImpl <em>Primitive</em>}' class.
@@ -488,7 +534,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VAR_DECL__NAME = STATEMENT_FEATURE_COUNT + 0;
+	int VAR_DECL__NAME = DECLARATION__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Datatype</b></em>' containment reference.
@@ -497,7 +543,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VAR_DECL__DATATYPE = STATEMENT_FEATURE_COUNT + 1;
+	int VAR_DECL__DATATYPE = DECLARATION__DATATYPE;
 
 	/**
 	 * The feature id for the '<em><b>Expression</b></em>' containment reference.
@@ -506,7 +552,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VAR_DECL__EXPRESSION = STATEMENT_FEATURE_COUNT + 2;
+	int VAR_DECL__EXPRESSION = DECLARATION_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Var Decl</em>' class.
@@ -515,7 +561,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VAR_DECL_FEATURE_COUNT = STATEMENT_FEATURE_COUNT + 3;
+	int VAR_DECL_FEATURE_COUNT = DECLARATION_FEATURE_COUNT + 1;
 
 	/**
 	 * The number of operations of the '<em>Var Decl</em>' class.
@@ -524,7 +570,7 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VAR_DECL_OPERATION_COUNT = STATEMENT_OPERATION_COUNT + 0;
+	int VAR_DECL_OPERATION_COUNT = DECLARATION_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link roboML.impl.VarAssignImpl <em>Var Assign</em>}' class.
@@ -1323,13 +1369,13 @@ public interface RoboMLPackage extends EPackage {
 	int VAR_CALL_EXPR = 32;
 
 	/**
-	 * The feature id for the '<em><b>Var Decl</b></em>' reference.
+	 * The feature id for the '<em><b>Declaration</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int VAR_CALL_EXPR__VAR_DECL = EXPRESSION_FEATURE_COUNT + 0;
+	int VAR_CALL_EXPR__DECLARATION = EXPRESSION_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Var Call Expr</em>' class.
@@ -2198,122 +2244,122 @@ public interface RoboMLPackage extends EPackage {
 	int CALL_STMT_OPERATION_COUNT = STATEMENT_OPERATION_COUNT + 0;
 
 	/**
-	 * Returns the meta object for class '{@link roboML.RoboML <em>Robo ML</em>}'.
+	 * Returns the meta object for class '{@link roboML.RoboMLProgram <em>Program</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Robo ML</em>'.
-	 * @see roboML.RoboML
+	 * @return the meta object for class '<em>Program</em>'.
+	 * @see roboML.RoboMLProgram
 	 * @generated
 	 */
-	EClass getRoboML();
+	EClass getRoboMLProgram();
 
 	/**
-	 * Returns the meta object for the containment reference list '{@link roboML.RoboML#getFunction <em>Function</em>}'.
+	 * Returns the meta object for the containment reference list '{@link roboML.RoboMLProgram#getFunction <em>Function</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the containment reference list '<em>Function</em>'.
-	 * @see roboML.RoboML#getFunction()
-	 * @see #getRoboML()
+	 * @see roboML.RoboMLProgram#getFunction()
+	 * @see #getRoboMLProgram()
 	 * @generated
 	 */
-	EReference getRoboML_Function();
+	EReference getRoboMLProgram_Function();
 
 	/**
-	 * Returns the meta object for the containment reference '{@link roboML.RoboML#getEntryFunction <em>Entry Function</em>}'.
+	 * Returns the meta object for the containment reference '{@link roboML.RoboMLProgram#getEntryFunction <em>Entry Function</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the containment reference '<em>Entry Function</em>'.
-	 * @see roboML.RoboML#getEntryFunction()
-	 * @see #getRoboML()
+	 * @see roboML.RoboMLProgram#getEntryFunction()
+	 * @see #getRoboMLProgram()
 	 * @generated
 	 */
-	EReference getRoboML_EntryFunction();
+	EReference getRoboMLProgram_EntryFunction();
 
 	/**
-	 * Returns the meta object for class '{@link roboML.EntryFunction <em>Entry Function</em>}'.
+	 * Returns the meta object for class '{@link roboML.EntryFunc <em>Entry Func</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Entry Function</em>'.
-	 * @see roboML.EntryFunction
+	 * @return the meta object for class '<em>Entry Func</em>'.
+	 * @see roboML.EntryFunc
 	 * @generated
 	 */
-	EClass getEntryFunction();
+	EClass getEntryFunc();
 
 	/**
-	 * Returns the meta object for the containment reference list '{@link roboML.EntryFunction#getStatement <em>Statement</em>}'.
+	 * Returns the meta object for the containment reference list '{@link roboML.EntryFunc#getStatement <em>Statement</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the containment reference list '<em>Statement</em>'.
-	 * @see roboML.EntryFunction#getStatement()
-	 * @see #getEntryFunction()
+	 * @see roboML.EntryFunc#getStatement()
+	 * @see #getEntryFunc()
 	 * @generated
 	 */
-	EReference getEntryFunction_Statement();
+	EReference getEntryFunc_Statement();
 
 	/**
-	 * Returns the meta object for the containment reference '{@link roboML.EntryFunction#getVoidtype <em>Voidtype</em>}'.
+	 * Returns the meta object for the containment reference '{@link roboML.EntryFunc#getVoidtype <em>Voidtype</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the containment reference '<em>Voidtype</em>'.
-	 * @see roboML.EntryFunction#getVoidtype()
-	 * @see #getEntryFunction()
+	 * @see roboML.EntryFunc#getVoidtype()
+	 * @see #getEntryFunc()
 	 * @generated
 	 */
-	EReference getEntryFunction_Voidtype();
+	EReference getEntryFunc_Voidtype();
 
 	/**
-	 * Returns the meta object for class '{@link roboML.Function <em>Function</em>}'.
+	 * Returns the meta object for class '{@link roboML.Func <em>Func</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Function</em>'.
-	 * @see roboML.Function
+	 * @return the meta object for class '<em>Func</em>'.
+	 * @see roboML.Func
 	 * @generated
 	 */
-	EClass getFunction();
+	EClass getFunc();
 
 	/**
-	 * Returns the meta object for the attribute '{@link roboML.Function#getName <em>Name</em>}'.
+	 * Returns the meta object for the attribute '{@link roboML.Func#getName <em>Name</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the attribute '<em>Name</em>'.
-	 * @see roboML.Function#getName()
-	 * @see #getFunction()
+	 * @see roboML.Func#getName()
+	 * @see #getFunc()
 	 * @generated
 	 */
-	EAttribute getFunction_Name();
+	EAttribute getFunc_Name();
 
 	/**
-	 * Returns the meta object for the containment reference list '{@link roboML.Function#getParameter <em>Parameter</em>}'.
+	 * Returns the meta object for the containment reference list '{@link roboML.Func#getParameter <em>Parameter</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the containment reference list '<em>Parameter</em>'.
-	 * @see roboML.Function#getParameter()
-	 * @see #getFunction()
+	 * @see roboML.Func#getParameter()
+	 * @see #getFunc()
 	 * @generated
 	 */
-	EReference getFunction_Parameter();
+	EReference getFunc_Parameter();
 
 	/**
-	 * Returns the meta object for the containment reference list '{@link roboML.Function#getStatement <em>Statement</em>}'.
+	 * Returns the meta object for the containment reference list '{@link roboML.Func#getStatement <em>Statement</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the containment reference list '<em>Statement</em>'.
-	 * @see roboML.Function#getStatement()
-	 * @see #getFunction()
+	 * @see roboML.Func#getStatement()
+	 * @see #getFunc()
 	 * @generated
 	 */
-	EReference getFunction_Statement();
+	EReference getFunc_Statement();
 
 	/**
-	 * Returns the meta object for the containment reference '{@link roboML.Function#getType <em>Type</em>}'.
+	 * Returns the meta object for the containment reference '{@link roboML.Func#getType <em>Type</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the containment reference '<em>Type</em>'.
-	 * @see roboML.Function#getType()
-	 * @see #getFunction()
+	 * @see roboML.Func#getType()
+	 * @see #getFunc()
 	 * @generated
 	 */
-	EReference getFunction_Type();
+	EReference getFunc_Type();
 
 	/**
 	 * Returns the meta object for class '{@link roboML.Parameter <em>Parameter</em>}'.
@@ -2324,28 +2370,6 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 */
 	EClass getParameter();
-
-	/**
-	 * Returns the meta object for the attribute '{@link roboML.Parameter#getName <em>Name</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Name</em>'.
-	 * @see roboML.Parameter#getName()
-	 * @see #getParameter()
-	 * @generated
-	 */
-	EAttribute getParameter_Name();
-
-	/**
-	 * Returns the meta object for the containment reference '{@link roboML.Parameter#getDatatype <em>Datatype</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the containment reference '<em>Datatype</em>'.
-	 * @see roboML.Parameter#getDatatype()
-	 * @see #getParameter()
-	 * @generated
-	 */
-	EReference getParameter_Datatype();
 
 	/**
 	 * Returns the meta object for class '{@link roboML.Statement <em>Statement</em>}'.
@@ -2461,28 +2485,6 @@ public interface RoboMLPackage extends EPackage {
 	 * @generated
 	 */
 	EClass getVarDecl();
-
-	/**
-	 * Returns the meta object for the attribute '{@link roboML.VarDecl#getName <em>Name</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Name</em>'.
-	 * @see roboML.VarDecl#getName()
-	 * @see #getVarDecl()
-	 * @generated
-	 */
-	EAttribute getVarDecl_Name();
-
-	/**
-	 * Returns the meta object for the containment reference '{@link roboML.VarDecl#getDatatype <em>Datatype</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the containment reference '<em>Datatype</em>'.
-	 * @see roboML.VarDecl#getDatatype()
-	 * @see #getVarDecl()
-	 * @generated
-	 */
-	EReference getVarDecl_Datatype();
 
 	/**
 	 * Returns the meta object for the containment reference '{@link roboML.VarDecl#getExpression <em>Expression</em>}'.
@@ -2803,15 +2805,15 @@ public interface RoboMLPackage extends EPackage {
 	EClass getVarCallExpr();
 
 	/**
-	 * Returns the meta object for the reference '{@link roboML.VarCallExpr#getVarDecl <em>Var Decl</em>}'.
+	 * Returns the meta object for the reference '{@link roboML.VarCallExpr#getDeclaration <em>Declaration</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the reference '<em>Var Decl</em>'.
-	 * @see roboML.VarCallExpr#getVarDecl()
+	 * @return the meta object for the reference '<em>Declaration</em>'.
+	 * @see roboML.VarCallExpr#getDeclaration()
 	 * @see #getVarCallExpr()
 	 * @generated
 	 */
-	EReference getVarCallExpr_VarDecl();
+	EReference getVarCallExpr_Declaration();
 
 	/**
 	 * Returns the meta object for class '{@link roboML.BooleanConst <em>Boolean Const</em>}'.
@@ -3080,6 +3082,38 @@ public interface RoboMLPackage extends EPackage {
 	EReference getCallStmt_FuncCall();
 
 	/**
+	 * Returns the meta object for class '{@link roboML.Declaration <em>Declaration</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Declaration</em>'.
+	 * @see roboML.Declaration
+	 * @generated
+	 */
+	EClass getDeclaration();
+
+	/**
+	 * Returns the meta object for the attribute '{@link roboML.Declaration#getName <em>Name</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Name</em>'.
+	 * @see roboML.Declaration#getName()
+	 * @see #getDeclaration()
+	 * @generated
+	 */
+	EAttribute getDeclaration_Name();
+
+	/**
+	 * Returns the meta object for the containment reference '{@link roboML.Declaration#getDatatype <em>Datatype</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the containment reference '<em>Datatype</em>'.
+	 * @see roboML.Declaration#getDatatype()
+	 * @see #getDeclaration()
+	 * @generated
+	 */
+	EReference getDeclaration_Datatype();
+
+	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3103,14 +3137,14 @@ public interface RoboMLPackage extends EPackage {
 	 */
 	interface Literals {
 		/**
-		 * The meta object literal for the '{@link roboML.impl.RoboMLImpl <em>Robo ML</em>}' class.
+		 * The meta object literal for the '{@link roboML.impl.RoboMLProgramImpl <em>Program</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
-		 * @see roboML.impl.RoboMLImpl
-		 * @see roboML.impl.RoboMLPackageImpl#getRoboML()
+		 * @see roboML.impl.RoboMLProgramImpl
+		 * @see roboML.impl.RoboMLPackageImpl#getRoboMLProgram()
 		 * @generated
 		 */
-		EClass ROBO_ML = eINSTANCE.getRoboML();
+		EClass ROBO_ML_PROGRAM = eINSTANCE.getRoboMLProgram();
 
 		/**
 		 * The meta object literal for the '<em><b>Function</b></em>' containment reference list feature.
@@ -3118,7 +3152,7 @@ public interface RoboMLPackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference ROBO_ML__FUNCTION = eINSTANCE.getRoboML_Function();
+		EReference ROBO_ML_PROGRAM__FUNCTION = eINSTANCE.getRoboMLProgram_Function();
 
 		/**
 		 * The meta object literal for the '<em><b>Entry Function</b></em>' containment reference feature.
@@ -3126,17 +3160,17 @@ public interface RoboMLPackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference ROBO_ML__ENTRY_FUNCTION = eINSTANCE.getRoboML_EntryFunction();
+		EReference ROBO_ML_PROGRAM__ENTRY_FUNCTION = eINSTANCE.getRoboMLProgram_EntryFunction();
 
 		/**
-		 * The meta object literal for the '{@link roboML.impl.EntryFunctionImpl <em>Entry Function</em>}' class.
+		 * The meta object literal for the '{@link roboML.impl.EntryFuncImpl <em>Entry Func</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
-		 * @see roboML.impl.EntryFunctionImpl
-		 * @see roboML.impl.RoboMLPackageImpl#getEntryFunction()
+		 * @see roboML.impl.EntryFuncImpl
+		 * @see roboML.impl.RoboMLPackageImpl#getEntryFunc()
 		 * @generated
 		 */
-		EClass ENTRY_FUNCTION = eINSTANCE.getEntryFunction();
+		EClass ENTRY_FUNC = eINSTANCE.getEntryFunc();
 
 		/**
 		 * The meta object literal for the '<em><b>Statement</b></em>' containment reference list feature.
@@ -3144,7 +3178,7 @@ public interface RoboMLPackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference ENTRY_FUNCTION__STATEMENT = eINSTANCE.getEntryFunction_Statement();
+		EReference ENTRY_FUNC__STATEMENT = eINSTANCE.getEntryFunc_Statement();
 
 		/**
 		 * The meta object literal for the '<em><b>Voidtype</b></em>' containment reference feature.
@@ -3152,17 +3186,17 @@ public interface RoboMLPackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference ENTRY_FUNCTION__VOIDTYPE = eINSTANCE.getEntryFunction_Voidtype();
+		EReference ENTRY_FUNC__VOIDTYPE = eINSTANCE.getEntryFunc_Voidtype();
 
 		/**
-		 * The meta object literal for the '{@link roboML.impl.FunctionImpl <em>Function</em>}' class.
+		 * The meta object literal for the '{@link roboML.impl.FuncImpl <em>Func</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
-		 * @see roboML.impl.FunctionImpl
-		 * @see roboML.impl.RoboMLPackageImpl#getFunction()
+		 * @see roboML.impl.FuncImpl
+		 * @see roboML.impl.RoboMLPackageImpl#getFunc()
 		 * @generated
 		 */
-		EClass FUNCTION = eINSTANCE.getFunction();
+		EClass FUNC = eINSTANCE.getFunc();
 
 		/**
 		 * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
@@ -3170,7 +3204,7 @@ public interface RoboMLPackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute FUNCTION__NAME = eINSTANCE.getFunction_Name();
+		EAttribute FUNC__NAME = eINSTANCE.getFunc_Name();
 
 		/**
 		 * The meta object literal for the '<em><b>Parameter</b></em>' containment reference list feature.
@@ -3178,7 +3212,7 @@ public interface RoboMLPackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference FUNCTION__PARAMETER = eINSTANCE.getFunction_Parameter();
+		EReference FUNC__PARAMETER = eINSTANCE.getFunc_Parameter();
 
 		/**
 		 * The meta object literal for the '<em><b>Statement</b></em>' containment reference list feature.
@@ -3186,7 +3220,7 @@ public interface RoboMLPackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference FUNCTION__STATEMENT = eINSTANCE.getFunction_Statement();
+		EReference FUNC__STATEMENT = eINSTANCE.getFunc_Statement();
 
 		/**
 		 * The meta object literal for the '<em><b>Type</b></em>' containment reference feature.
@@ -3194,7 +3228,7 @@ public interface RoboMLPackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference FUNCTION__TYPE = eINSTANCE.getFunction_Type();
+		EReference FUNC__TYPE = eINSTANCE.getFunc_Type();
 
 		/**
 		 * The meta object literal for the '{@link roboML.impl.ParameterImpl <em>Parameter</em>}' class.
@@ -3205,22 +3239,6 @@ public interface RoboMLPackage extends EPackage {
 		 * @generated
 		 */
 		EClass PARAMETER = eINSTANCE.getParameter();
-
-		/**
-		 * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EAttribute PARAMETER__NAME = eINSTANCE.getParameter_Name();
-
-		/**
-		 * The meta object literal for the '<em><b>Datatype</b></em>' containment reference feature.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EReference PARAMETER__DATATYPE = eINSTANCE.getParameter_Datatype();
 
 		/**
 		 * The meta object literal for the '{@link roboML.impl.StatementImpl <em>Statement</em>}' class.
@@ -3321,22 +3339,6 @@ public interface RoboMLPackage extends EPackage {
 		 * @generated
 		 */
 		EClass VAR_DECL = eINSTANCE.getVarDecl();
-
-		/**
-		 * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EAttribute VAR_DECL__NAME = eINSTANCE.getVarDecl_Name();
-
-		/**
-		 * The meta object literal for the '<em><b>Datatype</b></em>' containment reference feature.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EReference VAR_DECL__DATATYPE = eINSTANCE.getVarDecl_Datatype();
 
 		/**
 		 * The meta object literal for the '<em><b>Expression</b></em>' containment reference feature.
@@ -3633,12 +3635,12 @@ public interface RoboMLPackage extends EPackage {
 		EClass VAR_CALL_EXPR = eINSTANCE.getVarCallExpr();
 
 		/**
-		 * The meta object literal for the '<em><b>Var Decl</b></em>' reference feature.
+		 * The meta object literal for the '<em><b>Declaration</b></em>' reference feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference VAR_CALL_EXPR__VAR_DECL = eINSTANCE.getVarCallExpr_VarDecl();
+		EReference VAR_CALL_EXPR__DECLARATION = eINSTANCE.getVarCallExpr_Declaration();
 
 		/**
 		 * The meta object literal for the '{@link roboML.impl.BooleanConstImpl <em>Boolean Const</em>}' class.
@@ -3887,6 +3889,32 @@ public interface RoboMLPackage extends EPackage {
 		 * @generated
 		 */
 		EReference CALL_STMT__FUNC_CALL = eINSTANCE.getCallStmt_FuncCall();
+
+		/**
+		 * The meta object literal for the '{@link roboML.impl.DeclarationImpl <em>Declaration</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see roboML.impl.DeclarationImpl
+		 * @see roboML.impl.RoboMLPackageImpl#getDeclaration()
+		 * @generated
+		 */
+		EClass DECLARATION = eINSTANCE.getDeclaration();
+
+		/**
+		 * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute DECLARATION__NAME = eINSTANCE.getDeclaration_Name();
+
+		/**
+		 * The meta object literal for the '<em><b>Datatype</b></em>' containment reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference DECLARATION__DATATYPE = eINSTANCE.getDeclaration_Datatype();
 
 	}
 

@@ -24,11 +24,11 @@ import roboML.Centimeters;
 import roboML.Clock;
 import roboML.DiffOp;
 import roboML.DivOp;
-import roboML.EntryFunction;
+import roboML.EntryFunc;
 import roboML.EqualOp;
 import roboML.Forward;
+import roboML.Func;
 import roboML.FuncCall;
-import roboML.Function;
 import roboML.If;
 import roboML.InfOp;
 import roboML.Left;
@@ -44,8 +44,8 @@ import roboML.OrOp;
 import roboML.PlusOp;
 import roboML.Return;
 import roboML.Right;
-import roboML.RoboML;
 import roboML.RoboMLPackage;
+import roboML.RoboMLProgram;
 import roboML.SpeedSetter;
 import roboML.SupOp;
 import roboML.TimeGetter;
@@ -96,8 +96,8 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 			case RoboMLPackage.DIV_OP:
 				sequence_MultiplicativeExpression(context, (DivOp) semanticObject); 
 				return; 
-			case RoboMLPackage.ENTRY_FUNCTION:
-				sequence_EntryFunction(context, (EntryFunction) semanticObject); 
+			case RoboMLPackage.ENTRY_FUNC:
+				sequence_EntryFunc(context, (EntryFunc) semanticObject); 
 				return; 
 			case RoboMLPackage.EQUAL_OP:
 				sequence_EqualityExpression(context, (EqualOp) semanticObject); 
@@ -105,11 +105,11 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 			case RoboMLPackage.FORWARD:
 				sequence_Forward(context, (Forward) semanticObject); 
 				return; 
+			case RoboMLPackage.FUNC:
+				sequence_Func(context, (Func) semanticObject); 
+				return; 
 			case RoboMLPackage.FUNC_CALL:
 				sequence_FuncCall(context, (FuncCall) semanticObject); 
-				return; 
-			case RoboMLPackage.FUNCTION:
-				sequence_Function(context, (Function) semanticObject); 
 				return; 
 			case RoboMLPackage.IF:
 				sequence_If(context, (If) semanticObject); 
@@ -159,8 +159,8 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 			case RoboMLPackage.RIGHT:
 				sequence_Right(context, (Right) semanticObject); 
 				return; 
-			case RoboMLPackage.ROBO_ML:
-				sequence_RoboML(context, (RoboML) semanticObject); 
+			case RoboMLPackage.ROBO_ML_PROGRAM:
+				sequence_RoboMLProgram(context, (RoboMLProgram) semanticObject); 
 				return; 
 			case RoboMLPackage.SPEED_SETTER:
 				sequence_SpeedSetter(context, (SpeedSetter) semanticObject); 
@@ -529,13 +529,13 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     EntryFunction returns EntryFunction
+	 *     EntryFunc returns EntryFunc
 	 *
 	 * Constraint:
-	 *     (voidtype=VoidType (statement+=Statement statement+=Statement*)?)
+	 *     (voidtype=VoidType statement+=Statement*)
 	 * </pre>
 	 */
-	protected void sequence_EntryFunction(ISerializationContext context, EntryFunction semanticObject) {
+	protected void sequence_EntryFunc(ISerializationContext context, EntryFunc semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -668,7 +668,7 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     AtomicExpression returns FuncCall
 	 *
 	 * Constraint:
-	 *     (function=[Function|EString] (params+=Expression params+=Expression*)?)
+	 *     (function=[Func|EString] (params+=Expression params+=Expression*)?)
 	 * </pre>
 	 */
 	protected void sequence_FuncCall(ISerializationContext context, FuncCall semanticObject) {
@@ -679,13 +679,13 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     Function returns Function
+	 *     Func returns Func
 	 *
 	 * Constraint:
-	 *     (type=Type name=EString (parameter+=Parameter parameter+=Parameter*)? (statement+=Statement statement+=Statement*)?)
+	 *     (type=Type name=EString (parameter+=Parameter parameter+=Parameter*)? statement+=Statement*)
 	 * </pre>
 	 */
-	protected void sequence_Function(ISerializationContext context, Function semanticObject) {
+	protected void sequence_Func(ISerializationContext context, Func semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -697,7 +697,7 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     If returns If
 	 *
 	 * Constraint:
-	 *     (expression=Expression thenBody+=Statement thenBody+=Statement* (elseBody+=Statement elseBody+=Statement*)?)
+	 *     (expression=Expression thenBody+=Statement* elseBody+=Statement*)
 	 * </pre>
 	 */
 	protected void sequence_If(ISerializationContext context, If semanticObject) {
@@ -736,7 +736,7 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     Loop returns Loop
 	 *
 	 * Constraint:
-	 *     (expression=Expression (body+=Statement body+=Statement*)?)
+	 *     (expression=Expression body+=Statement*)
 	 * </pre>
 	 */
 	protected void sequence_Loop(ISerializationContext context, Loop semanticObject) {
@@ -989,6 +989,7 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Declaration returns Parameter
 	 *     Parameter returns Parameter
 	 *
 	 * Constraint:
@@ -997,10 +998,10 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 */
 	protected void sequence_Parameter(ISerializationContext context, roboML.Parameter semanticObject) {
 		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, RoboMLPackage.Literals.PARAMETER__DATATYPE) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RoboMLPackage.Literals.PARAMETER__DATATYPE));
-			if (transientValues.isValueTransient(semanticObject, RoboMLPackage.Literals.PARAMETER__NAME) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RoboMLPackage.Literals.PARAMETER__NAME));
+			if (transientValues.isValueTransient(semanticObject, RoboMLPackage.Literals.DECLARATION__DATATYPE) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RoboMLPackage.Literals.DECLARATION__DATATYPE));
+			if (transientValues.isValueTransient(semanticObject, RoboMLPackage.Literals.DECLARATION__NAME) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RoboMLPackage.Literals.DECLARATION__NAME));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
 		feeder.accept(grammarAccess.getParameterAccess().getDatatypeDatatypeParserRuleCall_0_0(), semanticObject.getDatatype());
@@ -1016,17 +1017,11 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     Return returns Return
 	 *
 	 * Constraint:
-	 *     expression=Expression
+	 *     expression=Expression?
 	 * </pre>
 	 */
 	protected void sequence_Return(ISerializationContext context, Return semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, RoboMLPackage.Literals.RETURN__EXPRESSION) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RoboMLPackage.Literals.RETURN__EXPRESSION));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getReturnAccess().getExpressionExpressionParserRuleCall_1_0(), semanticObject.getExpression());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -1057,13 +1052,13 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     RoboML returns RoboML
+	 *     RoboMLProgram returns RoboMLProgram
 	 *
 	 * Constraint:
-	 *     ((function+=Function function+=Function*)? entryFunction=EntryFunction (function+=Function function+=Function*)?)
+	 *     (function+=Func* entryFunction=EntryFunc function+=Func*)
 	 * </pre>
 	 */
-	protected void sequence_RoboML(ISerializationContext context, RoboML semanticObject) {
+	protected void sequence_RoboMLProgram(ISerializationContext context, RoboMLProgram semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -1193,16 +1188,16 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     AtomicExpression returns VarCallExpr
 	 *
 	 * Constraint:
-	 *     varDecl=[VarDecl|EString]
+	 *     declaration=[Declaration|EString]
 	 * </pre>
 	 */
 	protected void sequence_VarCallExpr(ISerializationContext context, VarCallExpr semanticObject) {
 		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, RoboMLPackage.Literals.VAR_CALL_EXPR__VAR_DECL) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RoboMLPackage.Literals.VAR_CALL_EXPR__VAR_DECL));
+			if (transientValues.isValueTransient(semanticObject, RoboMLPackage.Literals.VAR_CALL_EXPR__DECLARATION) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RoboMLPackage.Literals.VAR_CALL_EXPR__DECLARATION));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getVarCallExprAccess().getVarDeclVarDeclEStringParserRuleCall_0_1(), semanticObject.eGet(RoboMLPackage.Literals.VAR_CALL_EXPR__VAR_DECL, false));
+		feeder.accept(grammarAccess.getVarCallExprAccess().getDeclarationDeclarationEStringParserRuleCall_0_1(), semanticObject.eGet(RoboMLPackage.Literals.VAR_CALL_EXPR__DECLARATION, false));
 		feeder.finish();
 	}
 	
@@ -1211,6 +1206,7 @@ public class RoboMLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 * <pre>
 	 * Contexts:
 	 *     Statement returns VarDecl
+	 *     Declaration returns VarDecl
 	 *     VarDecl returns VarDecl
 	 *
 	 * Constraint:

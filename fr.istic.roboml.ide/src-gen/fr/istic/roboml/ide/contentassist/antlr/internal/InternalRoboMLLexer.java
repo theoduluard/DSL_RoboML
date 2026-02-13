@@ -928,10 +928,10 @@ public class InternalRoboMLLexer extends Lexer {
         try {
             int _type = RULE_ID;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRoboML.g:6881:9: ( ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )* )
-            // InternalRoboML.g:6881:11: ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
+            // InternalRoboML.g:6480:9: ( ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )* )
+            // InternalRoboML.g:6480:11: ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
             {
-            // InternalRoboML.g:6881:11: ( '^' )?
+            // InternalRoboML.g:6480:11: ( '^' )?
             int alt1=2;
             int LA1_0 = input.LA(1);
 
@@ -940,7 +940,7 @@ public class InternalRoboMLLexer extends Lexer {
             }
             switch (alt1) {
                 case 1 :
-                    // InternalRoboML.g:6881:11: '^'
+                    // InternalRoboML.g:6480:11: '^'
                     {
                     match('^'); 
 
@@ -958,7 +958,7 @@ public class InternalRoboMLLexer extends Lexer {
                 recover(mse);
                 throw mse;}
 
-            // InternalRoboML.g:6881:40: ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
+            // InternalRoboML.g:6480:40: ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
             loop2:
             do {
                 int alt2=2;
@@ -1007,10 +1007,10 @@ public class InternalRoboMLLexer extends Lexer {
         try {
             int _type = RULE_INT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRoboML.g:6883:10: ( ( '0' .. '9' )+ )
-            // InternalRoboML.g:6883:12: ( '0' .. '9' )+
+            // InternalRoboML.g:6482:10: ( ( '0' .. '9' )+ )
+            // InternalRoboML.g:6482:12: ( '0' .. '9' )+
             {
-            // InternalRoboML.g:6883:12: ( '0' .. '9' )+
+            // InternalRoboML.g:6482:12: ( '0' .. '9' )+
             int cnt3=0;
             loop3:
             do {
@@ -1024,7 +1024,7 @@ public class InternalRoboMLLexer extends Lexer {
 
                 switch (alt3) {
             	case 1 :
-            	    // InternalRoboML.g:6883:13: '0' .. '9'
+            	    // InternalRoboML.g:6482:13: '0' .. '9'
             	    {
             	    matchRange('0','9'); 
 
@@ -1056,10 +1056,10 @@ public class InternalRoboMLLexer extends Lexer {
         try {
             int _type = RULE_STRING;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRoboML.g:6885:13: ( ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' ) )
-            // InternalRoboML.g:6885:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
+            // InternalRoboML.g:6484:13: ( ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' ) )
+            // InternalRoboML.g:6484:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
             {
-            // InternalRoboML.g:6885:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
+            // InternalRoboML.g:6484:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
             int alt6=2;
             int LA6_0 = input.LA(1);
 
@@ -1077,10 +1077,10 @@ public class InternalRoboMLLexer extends Lexer {
             }
             switch (alt6) {
                 case 1 :
-                    // InternalRoboML.g:6885:16: '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"'
+                    // InternalRoboML.g:6484:16: '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"'
                     {
                     match('\"'); 
-                    // InternalRoboML.g:6885:20: ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )*
+                    // InternalRoboML.g:6484:20: ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )*
                     loop4:
                     do {
                         int alt4=3;
@@ -1096,7 +1096,7 @@ public class InternalRoboMLLexer extends Lexer {
 
                         switch (alt4) {
                     	case 1 :
-                    	    // InternalRoboML.g:6885:21: '\\\\' .
+                    	    // InternalRoboML.g:6484:21: '\\\\' .
                     	    {
                     	    match('\\'); 
                     	    matchAny(); 
@@ -1104,7 +1104,7 @@ public class InternalRoboMLLexer extends Lexer {
                     	    }
                     	    break;
                     	case 2 :
-                    	    // InternalRoboML.g:6885:28: ~ ( ( '\\\\' | '\"' ) )
+                    	    // InternalRoboML.g:6484:28: ~ ( ( '\\\\' | '\"' ) )
                     	    {
                     	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='!')||(input.LA(1)>='#' && input.LA(1)<='[')||(input.LA(1)>=']' && input.LA(1)<='\uFFFF') ) {
                     	        input.consume();
@@ -1129,10 +1129,10 @@ public class InternalRoboMLLexer extends Lexer {
                     }
                     break;
                 case 2 :
-                    // InternalRoboML.g:6885:48: '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\''
+                    // InternalRoboML.g:6484:48: '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\''
                     {
                     match('\''); 
-                    // InternalRoboML.g:6885:53: ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )*
+                    // InternalRoboML.g:6484:53: ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )*
                     loop5:
                     do {
                         int alt5=3;
@@ -1148,7 +1148,7 @@ public class InternalRoboMLLexer extends Lexer {
 
                         switch (alt5) {
                     	case 1 :
-                    	    // InternalRoboML.g:6885:54: '\\\\' .
+                    	    // InternalRoboML.g:6484:54: '\\\\' .
                     	    {
                     	    match('\\'); 
                     	    matchAny(); 
@@ -1156,7 +1156,7 @@ public class InternalRoboMLLexer extends Lexer {
                     	    }
                     	    break;
                     	case 2 :
-                    	    // InternalRoboML.g:6885:61: ~ ( ( '\\\\' | '\\'' ) )
+                    	    // InternalRoboML.g:6484:61: ~ ( ( '\\\\' | '\\'' ) )
                     	    {
                     	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='&')||(input.LA(1)>='(' && input.LA(1)<='[')||(input.LA(1)>=']' && input.LA(1)<='\uFFFF') ) {
                     	        input.consume();
@@ -1199,12 +1199,12 @@ public class InternalRoboMLLexer extends Lexer {
         try {
             int _type = RULE_ML_COMMENT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRoboML.g:6887:17: ( '/*' ( options {greedy=false; } : . )* '*/' )
-            // InternalRoboML.g:6887:19: '/*' ( options {greedy=false; } : . )* '*/'
+            // InternalRoboML.g:6486:17: ( '/*' ( options {greedy=false; } : . )* '*/' )
+            // InternalRoboML.g:6486:19: '/*' ( options {greedy=false; } : . )* '*/'
             {
             match("/*"); 
 
-            // InternalRoboML.g:6887:24: ( options {greedy=false; } : . )*
+            // InternalRoboML.g:6486:24: ( options {greedy=false; } : . )*
             loop7:
             do {
                 int alt7=2;
@@ -1229,7 +1229,7 @@ public class InternalRoboMLLexer extends Lexer {
 
                 switch (alt7) {
             	case 1 :
-            	    // InternalRoboML.g:6887:52: .
+            	    // InternalRoboML.g:6486:52: .
             	    {
             	    matchAny(); 
 
@@ -1259,12 +1259,12 @@ public class InternalRoboMLLexer extends Lexer {
         try {
             int _type = RULE_SL_COMMENT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRoboML.g:6889:17: ( '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )? )
-            // InternalRoboML.g:6889:19: '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )?
+            // InternalRoboML.g:6488:17: ( '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )? )
+            // InternalRoboML.g:6488:19: '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )?
             {
             match("//"); 
 
-            // InternalRoboML.g:6889:24: (~ ( ( '\\n' | '\\r' ) ) )*
+            // InternalRoboML.g:6488:24: (~ ( ( '\\n' | '\\r' ) ) )*
             loop8:
             do {
                 int alt8=2;
@@ -1277,7 +1277,7 @@ public class InternalRoboMLLexer extends Lexer {
 
                 switch (alt8) {
             	case 1 :
-            	    // InternalRoboML.g:6889:24: ~ ( ( '\\n' | '\\r' ) )
+            	    // InternalRoboML.g:6488:24: ~ ( ( '\\n' | '\\r' ) )
             	    {
             	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='\t')||(input.LA(1)>='\u000B' && input.LA(1)<='\f')||(input.LA(1)>='\u000E' && input.LA(1)<='\uFFFF') ) {
             	        input.consume();
@@ -1297,7 +1297,7 @@ public class InternalRoboMLLexer extends Lexer {
                 }
             } while (true);
 
-            // InternalRoboML.g:6889:40: ( ( '\\r' )? '\\n' )?
+            // InternalRoboML.g:6488:40: ( ( '\\r' )? '\\n' )?
             int alt10=2;
             int LA10_0 = input.LA(1);
 
@@ -1306,9 +1306,9 @@ public class InternalRoboMLLexer extends Lexer {
             }
             switch (alt10) {
                 case 1 :
-                    // InternalRoboML.g:6889:41: ( '\\r' )? '\\n'
+                    // InternalRoboML.g:6488:41: ( '\\r' )? '\\n'
                     {
-                    // InternalRoboML.g:6889:41: ( '\\r' )?
+                    // InternalRoboML.g:6488:41: ( '\\r' )?
                     int alt9=2;
                     int LA9_0 = input.LA(1);
 
@@ -1317,7 +1317,7 @@ public class InternalRoboMLLexer extends Lexer {
                     }
                     switch (alt9) {
                         case 1 :
-                            // InternalRoboML.g:6889:41: '\\r'
+                            // InternalRoboML.g:6488:41: '\\r'
                             {
                             match('\r'); 
 
@@ -1349,10 +1349,10 @@ public class InternalRoboMLLexer extends Lexer {
         try {
             int _type = RULE_WS;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRoboML.g:6891:9: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
-            // InternalRoboML.g:6891:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
+            // InternalRoboML.g:6490:9: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
+            // InternalRoboML.g:6490:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
             {
-            // InternalRoboML.g:6891:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
+            // InternalRoboML.g:6490:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
             int cnt11=0;
             loop11:
             do {
@@ -1406,8 +1406,8 @@ public class InternalRoboMLLexer extends Lexer {
         try {
             int _type = RULE_ANY_OTHER;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRoboML.g:6893:16: ( . )
-            // InternalRoboML.g:6893:18: .
+            // InternalRoboML.g:6492:16: ( . )
+            // InternalRoboML.g:6492:18: .
             {
             matchAny(); 
 

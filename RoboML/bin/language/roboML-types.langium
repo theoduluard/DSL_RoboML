@@ -1,7 +1,7 @@
 
-interface RoboML {
+interface RoboMLProgram {
 	function: Func[]
-	entryFunction: EntryFunction
+	entryFunction: EntryFunc
 }
 
 interface Func {
@@ -11,9 +11,15 @@ interface Func {
 	^type: Type
 }
 
-interface Parameter {
+interface Parameter extends Declaration {
+}
+
+interface Declaration extends Statement {
 	name: string
 	datatype: Datatype
+}
+
+interface Statement {
 }
 
 interface Datatype extends Type {
@@ -22,10 +28,7 @@ interface Datatype extends Type {
 interface Type {
 }
 
-interface Statement {
-}
-
-interface EntryFunction {
+interface EntryFunc {
 	statement: Statement[]
 	voidtype: VoidType
 }
@@ -46,12 +49,10 @@ interface BooleanType extends Datatype {
 }
 
 interface Return extends Statement {
-	expression: Expression
+	expression?: Expression
 }
 
-interface VarDecl extends Statement {
-	name: string
-	datatype: Datatype
+interface VarDecl extends Declaration {
 	expression?: Expression
 }
 
@@ -61,7 +62,7 @@ interface VarAssign extends Statement {
 }
 
 interface VarCallExpr extends Expression {
-	varDecl: @VarDecl
+	declaration: @Declaration
 }
 
 interface If extends ControlStruct {
@@ -173,12 +174,12 @@ interface SensorExpr extends Expression {
 interface TimeGetter extends SensorExpr {
 }
 
-interface BooleanConst extends Expression {
-	value: boolean
-}
-
 interface NumberConst extends Expression {
 	value: number
+}
+
+interface BooleanConst extends Expression {
+	value: boolean
 }
 
 interface Centimeters extends DistanceUnit {

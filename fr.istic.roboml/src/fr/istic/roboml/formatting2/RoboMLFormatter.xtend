@@ -7,31 +7,31 @@ import com.google.inject.Inject
 import fr.istic.roboml.services.RoboMLGrammarAccess
 import org.eclipse.xtext.formatting2.AbstractFormatter2
 import org.eclipse.xtext.formatting2.IFormattableDocument
-import roboML.Function
-import roboML.RoboML
+import roboML.Func
+import roboML.RoboMLProgram
 
 class RoboMLFormatter extends AbstractFormatter2 {
 	
 	@Inject extension RoboMLGrammarAccess
 
-	def dispatch void format(RoboML roboML, extension IFormattableDocument document) {
+	def dispatch void format(RoboMLProgram roboMLProgram, extension IFormattableDocument document) {
 		// TODO: format HiddenRegions around keywords, attributes, cross references, etc. 
-		for (function : roboML.function) {
-			function.format
+		for (func : roboMLProgram.function) {
+			func.format
 		}
-		roboML.entryFunction.format
+		roboMLProgram.entryFunction.format
 	}
 
-	def dispatch void format(Function function, extension IFormattableDocument document) {
+	def dispatch void format(Func func, extension IFormattableDocument document) {
 		// TODO: format HiddenRegions around keywords, attributes, cross references, etc. 
-		function.type.format
-		for (parameter : function.parameter) {
+		func.type.format
+		for (parameter : func.parameter) {
 			parameter.format
 		}
-		for (statement : function.statement) {
+		for (statement : func.statement) {
 			statement.format
 		}
 	}
 	
-	// TODO: implement for EntryFunction, Parameter, Return, VarDecl, VarAssign, If, Loop, SpeedSetter, Unclock, Clock, Right, Left, Forward, Backward, CallStmt, FuncCall, OrOp, AndOp, EqualOp, DiffOp, SupOp, InfOp, PlusOp, MinusOp, MultOp, DivOp, ObstacleDistanceGetter
+	// TODO: implement for EntryFunc, Parameter, Return, VarDecl, VarAssign, If, Loop, SpeedSetter, Unclock, Clock, Right, Left, Forward, Backward, CallStmt, FuncCall, OrOp, AndOp, EqualOp, DiffOp, SupOp, InfOp, PlusOp, MinusOp, MultOp, DivOp, ObstacleDistanceGetter
 }

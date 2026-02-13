@@ -15,14 +15,14 @@ import org.eclipse.xtext.xbase.lib.IterableExtensions;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import roboML.RoboML;
+import roboML.RoboMLProgram;
 
 @ExtendWith(InjectionExtension.class)
 @InjectWith(RoboMLInjectorProvider.class)
 @SuppressWarnings("all")
 public class RoboMLParsingTest {
   @Inject
-  private ParseHelper<RoboML> parseHelper;
+  private ParseHelper<RoboMLProgram> parseHelper;
 
   @Test
   public void loadModel() {
@@ -30,7 +30,7 @@ public class RoboMLParsingTest {
       StringConcatenation _builder = new StringConcatenation();
       _builder.append("Hello Xtext!");
       _builder.newLine();
-      final RoboML result = this.parseHelper.parse(_builder);
+      final RoboMLProgram result = this.parseHelper.parse(_builder);
       Assertions.assertNotNull(result);
       final EList<Resource.Diagnostic> errors = result.eResource().getErrors();
       boolean _isEmpty = errors.isEmpty();

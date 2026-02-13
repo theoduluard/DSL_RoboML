@@ -11,7 +11,7 @@ package roboML;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link roboML.VarCallExpr#getVarDecl <em>Var Decl</em>}</li>
+ *   <li>{@link roboML.VarCallExpr#getDeclaration <em>Declaration</em>}</li>
  * </ul>
  *
  * @see roboML.RoboMLPackage#getVarCallExpr()
@@ -20,25 +20,25 @@ package roboML;
  */
 public interface VarCallExpr extends Expression {
 	/**
-	 * Returns the value of the '<em><b>Var Decl</b></em>' reference.
+	 * Returns the value of the '<em><b>Declaration</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the value of the '<em>Var Decl</em>' reference.
-	 * @see #setVarDecl(VarDecl)
-	 * @see roboML.RoboMLPackage#getVarCallExpr_VarDecl()
+	 * @return the value of the '<em>Declaration</em>' reference.
+	 * @see #setDeclaration(Declaration)
+	 * @see roboML.RoboMLPackage#getVarCallExpr_Declaration()
 	 * @model required="true"
 	 * @generated
 	 */
-	VarDecl getVarDecl();
+	Declaration getDeclaration();
 
 	/**
-	 * Sets the value of the '{@link roboML.VarCallExpr#getVarDecl <em>Var Decl</em>}' reference.
+	 * Sets the value of the '{@link roboML.VarCallExpr#getDeclaration <em>Declaration</em>}' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @param value the new value of the '<em>Var Decl</em>' reference.
-	 * @see #getVarDecl()
+	 * @param value the new value of the '<em>Declaration</em>' reference.
+	 * @see #getDeclaration()
 	 * @generated
 	 */
-	void setVarDecl(VarDecl value);
+	void setDeclaration(Declaration value);
 
 } // VarCallExpr

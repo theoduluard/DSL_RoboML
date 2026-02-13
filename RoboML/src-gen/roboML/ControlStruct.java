@@ -19,7 +19,6 @@ package roboML;
  * @generated
  */
 public interface ControlStruct extends Statement {
-
 	/**
 	 * Returns the value of the '<em><b>Expression</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
@@ -41,4 +40,5 @@ public interface ControlStruct extends Statement {
 	 * @generated
 	 */
 	void setExpression(Expression value);
+
 } // ControlStruct

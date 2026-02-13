@@ -141,6 +141,9 @@ public class LoopItemProvider extends ControlStructItemProvider {
 	protected void collectNewChildDescriptors(Collection<Object> newChildDescriptors, Object object) {
 		super.collectNewChildDescriptors(newChildDescriptors, object);
 
+		newChildDescriptors.add(
+				createChildParameter(RoboMLPackage.Literals.LOOP__BODY, RoboMLFactory.eINSTANCE.createParameter()));
+
 		newChildDescriptors
 				.add(createChildParameter(RoboMLPackage.Literals.LOOP__BODY, RoboMLFactory.eINSTANCE.createReturn()));
 

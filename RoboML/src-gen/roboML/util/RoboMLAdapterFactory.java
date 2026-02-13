@@ -67,18 +67,18 @@ public class RoboMLAdapterFactory extends AdapterFactoryImpl {
 	 */
 	protected RoboMLSwitch<Adapter> modelSwitch = new RoboMLSwitch<Adapter>() {
 		@Override
-		public Adapter caseRoboML(RoboML object) {
-			return createRoboMLAdapter();
+		public Adapter caseRoboMLProgram(RoboMLProgram object) {
+			return createRoboMLProgramAdapter();
 		}
 
 		@Override
-		public Adapter caseEntryFunction(EntryFunction object) {
-			return createEntryFunctionAdapter();
+		public Adapter caseEntryFunc(EntryFunc object) {
+			return createEntryFuncAdapter();
 		}
 
 		@Override
-		public Adapter caseFunction(Function object) {
-			return createFunctionAdapter();
+		public Adapter caseFunc(Func object) {
+			return createFuncAdapter();
 		}
 
 		@Override
@@ -332,6 +332,11 @@ public class RoboMLAdapterFactory extends AdapterFactoryImpl {
 		}
 
 		@Override
+		public Adapter caseDeclaration(Declaration object) {
+			return createDeclarationAdapter();
+		}
+
+		@Override
 		public Adapter defaultCase(EObject object) {
 			return createEObjectAdapter();
 		}
@@ -351,44 +356,44 @@ public class RoboMLAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link roboML.RoboML <em>Robo ML</em>}'.
+	 * Creates a new adapter for an object of class '{@link roboML.RoboMLProgram <em>Program</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see roboML.RoboML
+	 * @see roboML.RoboMLProgram
 	 * @generated
 	 */
-	public Adapter createRoboMLAdapter() {
+	public Adapter createRoboMLProgramAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link roboML.EntryFunction <em>Entry Function</em>}'.
+	 * Creates a new adapter for an object of class '{@link roboML.EntryFunc <em>Entry Func</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see roboML.EntryFunction
+	 * @see roboML.EntryFunc
 	 * @generated
 	 */
-	public Adapter createEntryFunctionAdapter() {
+	public Adapter createEntryFuncAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link roboML.Function <em>Function</em>}'.
+	 * Creates a new adapter for an object of class '{@link roboML.Func <em>Func</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see roboML.Function
+	 * @see roboML.Func
 	 * @generated
 	 */
-	public Adapter createFunctionAdapter() {
+	public Adapter createFuncAdapter() {
 		return null;
 	}
 
@@ -1089,6 +1094,20 @@ public class RoboMLAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createCallStmtAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link roboML.Declaration <em>Declaration</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see roboML.Declaration
+	 * @generated
+	 */
+	public Adapter createDeclarationAdapter() {
 		return null;
 	}
 

@@ -21,17 +21,17 @@ import org.eclipse.emf.edit.provider.ITreeItemContentProvider;
 import org.eclipse.emf.edit.provider.ItemProviderAdapter;
 import org.eclipse.emf.edit.provider.ViewerNotification;
 
-import roboML.RoboML;
 import roboML.RoboMLFactory;
 import roboML.RoboMLPackage;
+import roboML.RoboMLProgram;
 
 /**
- * This is the item provider adapter for a {@link roboML.RoboML} object.
+ * This is the item provider adapter for a {@link roboML.RoboMLProgram} object.
  * <!-- begin-user-doc -->
  * <!-- end-user-doc -->
  * @generated
  */
-public class RoboMLItemProvider extends ItemProviderAdapter implements IEditingDomainItemProvider,
+public class RoboMLProgramItemProvider extends ItemProviderAdapter implements IEditingDomainItemProvider,
 		IStructuredItemContentProvider, ITreeItemContentProvider, IItemLabelProvider, IItemPropertySource {
 	/**
 	 * This constructs an instance from a factory and a notifier.
@@ -39,7 +39,7 @@ public class RoboMLItemProvider extends ItemProviderAdapter implements IEditingD
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public RoboMLItemProvider(AdapterFactory adapterFactory) {
+	public RoboMLProgramItemProvider(AdapterFactory adapterFactory) {
 		super(adapterFactory);
 	}
 
@@ -70,8 +70,8 @@ public class RoboMLItemProvider extends ItemProviderAdapter implements IEditingD
 	public Collection<? extends EStructuralFeature> getChildrenFeatures(Object object) {
 		if (childrenFeatures == null) {
 			super.getChildrenFeatures(object);
-			childrenFeatures.add(RoboMLPackage.Literals.ROBO_ML__FUNCTION);
-			childrenFeatures.add(RoboMLPackage.Literals.ROBO_ML__ENTRY_FUNCTION);
+			childrenFeatures.add(RoboMLPackage.Literals.ROBO_ML_PROGRAM__FUNCTION);
+			childrenFeatures.add(RoboMLPackage.Literals.ROBO_ML_PROGRAM__ENTRY_FUNCTION);
 		}
 		return childrenFeatures;
 	}
@@ -90,14 +90,14 @@ public class RoboMLItemProvider extends ItemProviderAdapter implements IEditingD
 	}
 
 	/**
-	 * This returns RoboML.gif.
+	 * This returns RoboMLProgram.gif.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
 	@Override
 	public Object getImage(Object object) {
-		return overlayImage(object, getResourceLocator().getImage("full/obj16/RoboML"));
+		return overlayImage(object, getResourceLocator().getImage("full/obj16/RoboMLProgram"));
 	}
 
 	/**
@@ -118,7 +118,7 @@ public class RoboMLItemProvider extends ItemProviderAdapter implements IEditingD
 	 */
 	@Override
 	public String getText(Object object) {
-		return getString("_UI_RoboML_type");
+		return getString("_UI_RoboMLProgram_type");
 	}
 
 	/**
@@ -132,9 +132,9 @@ public class RoboMLItemProvider extends ItemProviderAdapter implements IEditingD
 	public void notifyChanged(Notification notification) {
 		updateChildren(notification);
 
-		switch (notification.getFeatureID(RoboML.class)) {
-		case RoboMLPackage.ROBO_ML__FUNCTION:
-		case RoboMLPackage.ROBO_ML__ENTRY_FUNCTION:
+		switch (notification.getFeatureID(RoboMLProgram.class)) {
+		case RoboMLPackage.ROBO_ML_PROGRAM__FUNCTION:
+		case RoboMLPackage.ROBO_ML_PROGRAM__ENTRY_FUNCTION:
 			fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), true, false));
 			return;
 		}
@@ -152,11 +152,11 @@ public class RoboMLItemProvider extends ItemProviderAdapter implements IEditingD
 	protected void collectNewChildDescriptors(Collection<Object> newChildDescriptors, Object object) {
 		super.collectNewChildDescriptors(newChildDescriptors, object);
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ROBO_ML__FUNCTION,
-				RoboMLFactory.eINSTANCE.createFunction()));
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ROBO_ML_PROGRAM__FUNCTION,
+				RoboMLFactory.eINSTANCE.createFunc()));
 
-		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ROBO_ML__ENTRY_FUNCTION,
-				RoboMLFactory.eINSTANCE.createEntryFunction()));
+		newChildDescriptors.add(createChildParameter(RoboMLPackage.Literals.ROBO_ML_PROGRAM__ENTRY_FUNCTION,
+				RoboMLFactory.eINSTANCE.createEntryFunc()));
 	}
 
 	/**

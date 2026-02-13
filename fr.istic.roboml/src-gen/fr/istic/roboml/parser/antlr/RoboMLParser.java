@@ -27,7 +27,7 @@ public class RoboMLParser extends AbstractAntlrParser {
 
 	@Override 
 	protected String getDefaultRuleName() {
-		return "RoboML";
+		return "RoboMLProgram";
 	}
 
 	public RoboMLGrammarAccess getGrammarAccess() {

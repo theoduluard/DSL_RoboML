@@ -24,68 +24,44 @@ import org.eclipse.xtext.service.GrammarProvider;
 @Singleton
 public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarElementFinder {
 	
-	public class RoboMLElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.RoboML");
+	public class RoboMLProgramElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.RoboMLProgram");
 		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Group cGroup_0 = (Group)cGroup.eContents().get(0);
-		private final Assignment cFunctionAssignment_0_0 = (Assignment)cGroup_0.eContents().get(0);
-		private final RuleCall cFunctionFunctionParserRuleCall_0_0_0 = (RuleCall)cFunctionAssignment_0_0.eContents().get(0);
-		private final Assignment cFunctionAssignment_0_1 = (Assignment)cGroup_0.eContents().get(1);
-		private final RuleCall cFunctionFunctionParserRuleCall_0_1_0 = (RuleCall)cFunctionAssignment_0_1.eContents().get(0);
+		private final Assignment cFunctionAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cFunctionFuncParserRuleCall_0_0 = (RuleCall)cFunctionAssignment_0.eContents().get(0);
 		private final Assignment cEntryFunctionAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cEntryFunctionEntryFunctionParserRuleCall_1_0 = (RuleCall)cEntryFunctionAssignment_1.eContents().get(0);
-		private final Group cGroup_2 = (Group)cGroup.eContents().get(2);
-		private final Assignment cFunctionAssignment_2_0 = (Assignment)cGroup_2.eContents().get(0);
-		private final RuleCall cFunctionFunctionParserRuleCall_2_0_0 = (RuleCall)cFunctionAssignment_2_0.eContents().get(0);
-		private final Assignment cFunctionAssignment_2_1 = (Assignment)cGroup_2.eContents().get(1);
-		private final RuleCall cFunctionFunctionParserRuleCall_2_1_0 = (RuleCall)cFunctionAssignment_2_1.eContents().get(0);
+		private final RuleCall cEntryFunctionEntryFuncParserRuleCall_1_0 = (RuleCall)cEntryFunctionAssignment_1.eContents().get(0);
+		private final Assignment cFunctionAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cFunctionFuncParserRuleCall_2_0 = (RuleCall)cFunctionAssignment_2.eContents().get(0);
 		
-		//RoboML returns RoboML:
-		//    (function+=Function ( function+=Function)* )?
-		//    entryFunction=EntryFunction
-		//    (function+=Function ( function+=Function)* )?;
+		//RoboMLProgram returns RoboMLProgram:
+		//    (function+=Func)*
+		//    entryFunction=EntryFunc
+		//    (function+=Func)*;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//(function+=Function ( function+=Function)* )?
-		//entryFunction=EntryFunction
-		//(function+=Function ( function+=Function)* )?
+		//(function+=Func)*
+		//entryFunction=EntryFunc
+		//(function+=Func)*
 		public Group getGroup() { return cGroup; }
 		
-		//(function+=Function ( function+=Function)* )?
-		public Group getGroup_0() { return cGroup_0; }
+		//(function+=Func)*
+		public Assignment getFunctionAssignment_0() { return cFunctionAssignment_0; }
 		
-		//function+=Function
-		public Assignment getFunctionAssignment_0_0() { return cFunctionAssignment_0_0; }
+		//Func
+		public RuleCall getFunctionFuncParserRuleCall_0_0() { return cFunctionFuncParserRuleCall_0_0; }
 		
-		//Function
-		public RuleCall getFunctionFunctionParserRuleCall_0_0_0() { return cFunctionFunctionParserRuleCall_0_0_0; }
-		
-		//( function+=Function)*
-		public Assignment getFunctionAssignment_0_1() { return cFunctionAssignment_0_1; }
-		
-		//Function
-		public RuleCall getFunctionFunctionParserRuleCall_0_1_0() { return cFunctionFunctionParserRuleCall_0_1_0; }
-		
-		//entryFunction=EntryFunction
+		//entryFunction=EntryFunc
 		public Assignment getEntryFunctionAssignment_1() { return cEntryFunctionAssignment_1; }
 		
-		//EntryFunction
-		public RuleCall getEntryFunctionEntryFunctionParserRuleCall_1_0() { return cEntryFunctionEntryFunctionParserRuleCall_1_0; }
+		//EntryFunc
+		public RuleCall getEntryFunctionEntryFuncParserRuleCall_1_0() { return cEntryFunctionEntryFuncParserRuleCall_1_0; }
 		
-		//(function+=Function ( function+=Function)* )?
-		public Group getGroup_2() { return cGroup_2; }
+		//(function+=Func)*
+		public Assignment getFunctionAssignment_2() { return cFunctionAssignment_2; }
 		
-		//function+=Function
-		public Assignment getFunctionAssignment_2_0() { return cFunctionAssignment_2_0; }
-		
-		//Function
-		public RuleCall getFunctionFunctionParserRuleCall_2_0_0() { return cFunctionFunctionParserRuleCall_2_0_0; }
-		
-		//( function+=Function)*
-		public Assignment getFunctionAssignment_2_1() { return cFunctionAssignment_2_1; }
-		
-		//Function
-		public RuleCall getFunctionFunctionParserRuleCall_2_1_0() { return cFunctionFunctionParserRuleCall_2_1_0; }
+		//Func
+		public RuleCall getFunctionFuncParserRuleCall_2_0() { return cFunctionFuncParserRuleCall_2_0; }
 	}
 	public class StatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.Statement");
@@ -196,15 +172,6 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.Expression");
 		private final RuleCall cOrExpressionParserRuleCall = (RuleCall)rule.eContents().get(1);
 		
-		//// --- Système de Priorité Opératoire ---
-		//// Ordre de priorité (du plus faible au plus fort) :
-		//// 1. OR (||)
-		//// 2. AND (&&)
-		//// 3. Egalité (==, !=)
-		//// 4. Comparaison (<, >, <=, >=)
-		//// 5. Addition/Soustraction (+, -)
-		//// 6. Multiplication/Division (*, /)
-		//// 7. Atomique (Parenthèses, Constantes, Appels)
 		//Expression returns Expression:
 		//    OrExpression;
 		@Override public ParserRule getRule() { return rule; }
@@ -235,8 +202,27 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//Millimeters
 		public RuleCall getMillimetersParserRuleCall_2() { return cMillimetersParserRuleCall_2; }
 	}
-	public class FunctionElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.Function");
+	public class DeclarationElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.Declaration");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cParameterParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cVarDeclParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		
+		//Declaration returns Declaration:
+		//    Parameter | VarDecl;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//Parameter | VarDecl
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//Parameter
+		public RuleCall getParameterParserRuleCall_0() { return cParameterParserRuleCall_0; }
+		
+		//VarDecl
+		public RuleCall getVarDeclParserRuleCall_1() { return cVarDeclParserRuleCall_1; }
+	}
+	public class FuncElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.Func");
 		private final Group cGroup = (Group)rule.eContents().get(1);
 		private final Keyword cLetKeyword_0 = (Keyword)cGroup.eContents().get(0);
 		private final Assignment cTypeAssignment_1 = (Assignment)cGroup.eContents().get(1);
@@ -253,23 +239,20 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cParameterParameterParserRuleCall_4_1_1_0 = (RuleCall)cParameterAssignment_4_1_1.eContents().get(0);
 		private final Keyword cRightParenthesisKeyword_5 = (Keyword)cGroup.eContents().get(5);
 		private final Keyword cLeftCurlyBracketKeyword_6 = (Keyword)cGroup.eContents().get(6);
-		private final Group cGroup_7 = (Group)cGroup.eContents().get(7);
-		private final Assignment cStatementAssignment_7_0 = (Assignment)cGroup_7.eContents().get(0);
-		private final RuleCall cStatementStatementParserRuleCall_7_0_0 = (RuleCall)cStatementAssignment_7_0.eContents().get(0);
-		private final Assignment cStatementAssignment_7_1 = (Assignment)cGroup_7.eContents().get(1);
-		private final RuleCall cStatementStatementParserRuleCall_7_1_0 = (RuleCall)cStatementAssignment_7_1.eContents().get(0);
+		private final Assignment cStatementAssignment_7 = (Assignment)cGroup.eContents().get(7);
+		private final RuleCall cStatementStatementParserRuleCall_7_0 = (RuleCall)cStatementAssignment_7.eContents().get(0);
 		private final Keyword cRightCurlyBracketKeyword_8 = (Keyword)cGroup.eContents().get(8);
 		
-		//Function returns Function:
-		//    'let' type=Type name=EString '(' ( parameter+=Parameter ( "," parameter+=Parameter)*  )? ')'
+		//Func returns Func:
+		//    'let' type=Type name=EString '(' (parameter+=Parameter ( "," parameter+=Parameter)* )? ')'
 		//    '{'
-		//        (statement+=Statement (statement+=Statement)* )?
+		//        (statement+=Statement)*
 		//    '}';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//'let' type=Type name=EString '(' ( parameter+=Parameter ( "," parameter+=Parameter)*  )? ')'
+		//'let' type=Type name=EString '(' (parameter+=Parameter ( "," parameter+=Parameter)* )? ')'
 		//'{'
-		//    (statement+=Statement (statement+=Statement)* )?
+		//    (statement+=Statement)*
 		//'}'
 		public Group getGroup() { return cGroup; }
 		
@@ -291,7 +274,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//'('
 		public Keyword getLeftParenthesisKeyword_3() { return cLeftParenthesisKeyword_3; }
 		
-		//( parameter+=Parameter ( "," parameter+=Parameter)*  )?
+		//(parameter+=Parameter ( "," parameter+=Parameter)* )?
 		public Group getGroup_4() { return cGroup_4; }
 		
 		//parameter+=Parameter
@@ -318,26 +301,17 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//'{'
 		public Keyword getLeftCurlyBracketKeyword_6() { return cLeftCurlyBracketKeyword_6; }
 		
-		//(statement+=Statement (statement+=Statement)* )?
-		public Group getGroup_7() { return cGroup_7; }
-		
-		//statement+=Statement
-		public Assignment getStatementAssignment_7_0() { return cStatementAssignment_7_0; }
-		
-		//Statement
-		public RuleCall getStatementStatementParserRuleCall_7_0_0() { return cStatementStatementParserRuleCall_7_0_0; }
-		
 		//(statement+=Statement)*
-		public Assignment getStatementAssignment_7_1() { return cStatementAssignment_7_1; }
+		public Assignment getStatementAssignment_7() { return cStatementAssignment_7; }
 		
 		//Statement
-		public RuleCall getStatementStatementParserRuleCall_7_1_0() { return cStatementStatementParserRuleCall_7_1_0; }
+		public RuleCall getStatementStatementParserRuleCall_7_0() { return cStatementStatementParserRuleCall_7_0; }
 		
 		//'}'
 		public Keyword getRightCurlyBracketKeyword_8() { return cRightCurlyBracketKeyword_8; }
 	}
-	public class EntryFunctionElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.EntryFunction");
+	public class EntryFuncElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.EntryFunc");
 		private final Group cGroup = (Group)rule.eContents().get(1);
 		private final Keyword cLetKeyword_0 = (Keyword)cGroup.eContents().get(0);
 		private final Assignment cVoidtypeAssignment_1 = (Assignment)cGroup.eContents().get(1);
@@ -346,23 +320,20 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cLeftParenthesisKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		private final Keyword cRightParenthesisKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		private final Keyword cLeftCurlyBracketKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Group cGroup_6 = (Group)cGroup.eContents().get(6);
-		private final Assignment cStatementAssignment_6_0 = (Assignment)cGroup_6.eContents().get(0);
-		private final RuleCall cStatementStatementParserRuleCall_6_0_0 = (RuleCall)cStatementAssignment_6_0.eContents().get(0);
-		private final Assignment cStatementAssignment_6_1 = (Assignment)cGroup_6.eContents().get(1);
-		private final RuleCall cStatementStatementParserRuleCall_6_1_0 = (RuleCall)cStatementAssignment_6_1.eContents().get(0);
+		private final Assignment cStatementAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cStatementStatementParserRuleCall_6_0 = (RuleCall)cStatementAssignment_6.eContents().get(0);
 		private final Keyword cRightCurlyBracketKeyword_7 = (Keyword)cGroup.eContents().get(7);
 		
-		//EntryFunction returns EntryFunction:
+		//EntryFunc returns EntryFunc:
 		//    'let' voidtype=VoidType 'entry' '(' ')'
 		//    '{'
-		//        (statement+=Statement (statement+=Statement)* )?
+		//        (statement+=Statement)*
 		//    '}';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'let' voidtype=VoidType 'entry' '(' ')'
 		//'{'
-		//    (statement+=Statement (statement+=Statement)* )?
+		//    (statement+=Statement)*
 		//'}'
 		public Group getGroup() { return cGroup; }
 		
@@ -387,20 +358,11 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//'{'
 		public Keyword getLeftCurlyBracketKeyword_5() { return cLeftCurlyBracketKeyword_5; }
 		
-		//(statement+=Statement (statement+=Statement)* )?
-		public Group getGroup_6() { return cGroup_6; }
-		
-		//statement+=Statement
-		public Assignment getStatementAssignment_6_0() { return cStatementAssignment_6_0; }
-		
-		//Statement
-		public RuleCall getStatementStatementParserRuleCall_6_0_0() { return cStatementStatementParserRuleCall_6_0_0; }
-		
 		//(statement+=Statement)*
-		public Assignment getStatementAssignment_6_1() { return cStatementAssignment_6_1; }
+		public Assignment getStatementAssignment_6() { return cStatementAssignment_6; }
 		
 		//Statement
-		public RuleCall getStatementStatementParserRuleCall_6_1_0() { return cStatementStatementParserRuleCall_6_1_0; }
+		public RuleCall getStatementStatementParserRuleCall_6_0() { return cStatementStatementParserRuleCall_6_0; }
 		
 		//'}'
 		public Keyword getRightCurlyBracketKeyword_7() { return cRightCurlyBracketKeyword_7; }
@@ -433,8 +395,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cNameEStringParserRuleCall_1_0 = (RuleCall)cNameAssignment_1.eContents().get(0);
 		
 		//Parameter returns Parameter:
-		//    datatype=Datatype name=EString
-		//    ;
+		//    datatype=Datatype name=EString;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//datatype=Datatype name=EString
@@ -459,13 +420,10 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cNumberKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		
 		//NumberType returns NumberType:
-		//    {NumberType}
-		//    'number'
-		//    ;
+		//    {NumberType} 'number';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{NumberType}
-		//'number'
+		//{NumberType} 'number'
 		public Group getGroup() { return cGroup; }
 		
 		//{NumberType}
@@ -481,13 +439,10 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cBooleanKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		
 		//BooleanType returns BooleanType:
-		//    {BooleanType}
-		//    'boolean'
-		//    ;
+		//    {BooleanType} 'boolean';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{BooleanType}
-		//'boolean'
+		//{BooleanType} 'boolean'
 		public Group getGroup() { return cGroup; }
 		
 		//{BooleanType}
@@ -499,26 +454,32 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	public class ReturnElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.Return");
 		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cReturnKeyword_0 = (Keyword)cGroup.eContents().get(0);
-		private final Assignment cExpressionAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cExpressionExpressionParserRuleCall_1_0 = (RuleCall)cExpressionAssignment_1.eContents().get(0);
+		private final Action cReturnAction_0 = (Action)cGroup.eContents().get(0);
+		private final Keyword cReturnKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cExpressionAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cExpressionExpressionParserRuleCall_2_0 = (RuleCall)cExpressionAssignment_2.eContents().get(0);
 		
+		//// Correction ici : Syntactic predicate pour l'expression optionnelle
 		//Return returns Return:
-		//    'Return' expression=Expression
-		//    ;
+		//    {Return}
+		//    'Return' (=>expression=Expression)?;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//'Return' expression=Expression
+		//{Return}
+		//'Return' (=>expression=Expression)?
 		public Group getGroup() { return cGroup; }
 		
-		//'Return'
-		public Keyword getReturnKeyword_0() { return cReturnKeyword_0; }
+		//{Return}
+		public Action getReturnAction_0() { return cReturnAction_0; }
 		
-		//expression=Expression
-		public Assignment getExpressionAssignment_1() { return cExpressionAssignment_1; }
+		//'Return'
+		public Keyword getReturnKeyword_1() { return cReturnKeyword_1; }
+		
+		//(=>expression=Expression)?
+		public Assignment getExpressionAssignment_2() { return cExpressionAssignment_2; }
 		
 		//Expression
-		public RuleCall getExpressionExpressionParserRuleCall_1_0() { return cExpressionExpressionParserRuleCall_1_0; }
+		public RuleCall getExpressionExpressionParserRuleCall_2_0() { return cExpressionExpressionParserRuleCall_2_0; }
 	}
 	public class VarDeclElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.VarDecl");
@@ -534,8 +495,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cExpressionExpressionParserRuleCall_3_1_0 = (RuleCall)cExpressionAssignment_3_1.eContents().get(0);
 		
 		//VarDecl returns VarDecl:
-		//    'var' datatype=Datatype name=EString ('=' expression=Expression)?
-		//    ;
+		//    'var' datatype=Datatype name=EString ('=' expression=Expression)?;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'var' datatype=Datatype name=EString ('=' expression=Expression)?
@@ -577,9 +537,9 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Assignment cExpressionAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cExpressionExpressionParserRuleCall_2_0 = (RuleCall)cExpressionAssignment_2.eContents().get(0);
 		
+		//// Correction ici : On s'assure que VarCallExpr est bien reconnu comme une cible
 		//VarAssign returns VarAssign:
-		//    varCallExpr=VarCallExpr '=' expression=Expression
-		//    ;
+		//    varCallExpr=VarCallExpr '=' expression=Expression;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//varCallExpr=VarCallExpr '=' expression=Expression
@@ -609,38 +569,23 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
 		private final Assignment cThenBodyAssignment_3 = (Assignment)cGroup.eContents().get(3);
 		private final RuleCall cThenBodyStatementParserRuleCall_3_0 = (RuleCall)cThenBodyAssignment_3.eContents().get(0);
-		private final Assignment cThenBodyAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cThenBodyStatementParserRuleCall_4_0 = (RuleCall)cThenBodyAssignment_4.eContents().get(0);
-		private final Keyword cRightCurlyBracketKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Group cGroup_6 = (Group)cGroup.eContents().get(6);
-		private final Keyword cElseKeyword_6_0 = (Keyword)cGroup_6.eContents().get(0);
-		private final Keyword cLeftCurlyBracketKeyword_6_1 = (Keyword)cGroup_6.eContents().get(1);
-		private final Assignment cElseBodyAssignment_6_2 = (Assignment)cGroup_6.eContents().get(2);
-		private final RuleCall cElseBodyStatementParserRuleCall_6_2_0 = (RuleCall)cElseBodyAssignment_6_2.eContents().get(0);
-		private final Assignment cElseBodyAssignment_6_3 = (Assignment)cGroup_6.eContents().get(3);
-		private final RuleCall cElseBodyStatementParserRuleCall_6_3_0 = (RuleCall)cElseBodyAssignment_6_3.eContents().get(0);
-		private final Keyword cRightCurlyBracketKeyword_6_4 = (Keyword)cGroup_6.eContents().get(4);
+		private final Keyword cRightCurlyBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		private final Group cGroup_5 = (Group)cGroup.eContents().get(5);
+		private final Keyword cElseKeyword_5_0 = (Keyword)cGroup_5.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_5_1 = (Keyword)cGroup_5.eContents().get(1);
+		private final Assignment cElseBodyAssignment_5_2 = (Assignment)cGroup_5.eContents().get(2);
+		private final RuleCall cElseBodyStatementParserRuleCall_5_2_0 = (RuleCall)cElseBodyAssignment_5_2.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_5_3 = (Keyword)cGroup_5.eContents().get(3);
 		
 		//If returns If:
 		//    'If' expression=Expression
-		//    '{'
-		//        thenBody+=Statement (thenBody+=Statement)*
-		//    '}'
-		//    ('Else'
-		//    '{'
-		//        elseBody+=Statement (elseBody+=Statement)*
-		//    '}')?
-		//    ;
+		//    '{' (thenBody+=Statement)* '}'
+		//    ('Else' '{' (elseBody+=Statement)* '}')?;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'If' expression=Expression
-		//'{'
-		//    thenBody+=Statement (thenBody+=Statement)*
-		//'}'
-		//('Else'
-		//'{'
-		//    elseBody+=Statement (elseBody+=Statement)*
-		//'}')?
+		//'{' (thenBody+=Statement)* '}'
+		//('Else' '{' (elseBody+=Statement)* '}')?
 		public Group getGroup() { return cGroup; }
 		
 		//'If'
@@ -655,47 +600,32 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//'{'
 		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
 		
-		//thenBody+=Statement
+		//(thenBody+=Statement)*
 		public Assignment getThenBodyAssignment_3() { return cThenBodyAssignment_3; }
 		
 		//Statement
 		public RuleCall getThenBodyStatementParserRuleCall_3_0() { return cThenBodyStatementParserRuleCall_3_0; }
 		
-		//(thenBody+=Statement)*
-		public Assignment getThenBodyAssignment_4() { return cThenBodyAssignment_4; }
-		
-		//Statement
-		public RuleCall getThenBodyStatementParserRuleCall_4_0() { return cThenBodyStatementParserRuleCall_4_0; }
-		
 		//'}'
-		public Keyword getRightCurlyBracketKeyword_5() { return cRightCurlyBracketKeyword_5; }
+		public Keyword getRightCurlyBracketKeyword_4() { return cRightCurlyBracketKeyword_4; }
 		
-		//('Else'
-		//'{'
-		//    elseBody+=Statement (elseBody+=Statement)*
-		//'}')?
-		public Group getGroup_6() { return cGroup_6; }
+		//('Else' '{' (elseBody+=Statement)* '}')?
+		public Group getGroup_5() { return cGroup_5; }
 		
 		//'Else'
-		public Keyword getElseKeyword_6_0() { return cElseKeyword_6_0; }
+		public Keyword getElseKeyword_5_0() { return cElseKeyword_5_0; }
 		
 		//'{'
-		public Keyword getLeftCurlyBracketKeyword_6_1() { return cLeftCurlyBracketKeyword_6_1; }
-		
-		//elseBody+=Statement
-		public Assignment getElseBodyAssignment_6_2() { return cElseBodyAssignment_6_2; }
-		
-		//Statement
-		public RuleCall getElseBodyStatementParserRuleCall_6_2_0() { return cElseBodyStatementParserRuleCall_6_2_0; }
+		public Keyword getLeftCurlyBracketKeyword_5_1() { return cLeftCurlyBracketKeyword_5_1; }
 		
 		//(elseBody+=Statement)*
-		public Assignment getElseBodyAssignment_6_3() { return cElseBodyAssignment_6_3; }
+		public Assignment getElseBodyAssignment_5_2() { return cElseBodyAssignment_5_2; }
 		
 		//Statement
-		public RuleCall getElseBodyStatementParserRuleCall_6_3_0() { return cElseBodyStatementParserRuleCall_6_3_0; }
+		public RuleCall getElseBodyStatementParserRuleCall_5_2_0() { return cElseBodyStatementParserRuleCall_5_2_0; }
 		
 		//'}'
-		public Keyword getRightCurlyBracketKeyword_6_4() { return cRightCurlyBracketKeyword_6_4; }
+		public Keyword getRightCurlyBracketKeyword_5_3() { return cRightCurlyBracketKeyword_5_3; }
 	}
 	public class LoopElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.Loop");
@@ -704,24 +634,17 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Assignment cExpressionAssignment_1 = (Assignment)cGroup.eContents().get(1);
 		private final RuleCall cExpressionExpressionParserRuleCall_1_0 = (RuleCall)cExpressionAssignment_1.eContents().get(0);
 		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
-		private final Assignment cBodyAssignment_3_0 = (Assignment)cGroup_3.eContents().get(0);
-		private final RuleCall cBodyStatementParserRuleCall_3_0_0 = (RuleCall)cBodyAssignment_3_0.eContents().get(0);
-		private final Assignment cBodyAssignment_3_1 = (Assignment)cGroup_3.eContents().get(1);
-		private final RuleCall cBodyStatementParserRuleCall_3_1_0 = (RuleCall)cBodyAssignment_3_1.eContents().get(0);
+		private final Assignment cBodyAssignment_3 = (Assignment)cGroup.eContents().get(3);
+		private final RuleCall cBodyStatementParserRuleCall_3_0 = (RuleCall)cBodyAssignment_3.eContents().get(0);
 		private final Keyword cRightCurlyBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
 		//Loop returns Loop:
 		//    'Loop' expression=Expression
-		//    '{'
-		//        (body+=Statement (body+=Statement)* )?
-		//    '}';
+		//    '{' (body+=Statement)* '}';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'Loop' expression=Expression
-		//'{'
-		//    (body+=Statement (body+=Statement)* )?
-		//'}'
+		//'{' (body+=Statement)* '}'
 		public Group getGroup() { return cGroup; }
 		
 		//'Loop'
@@ -736,20 +659,11 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//'{'
 		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
 		
-		//(body+=Statement (body+=Statement)* )?
-		public Group getGroup_3() { return cGroup_3; }
-		
-		//body+=Statement
-		public Assignment getBodyAssignment_3_0() { return cBodyAssignment_3_0; }
-		
-		//Statement
-		public RuleCall getBodyStatementParserRuleCall_3_0_0() { return cBodyStatementParserRuleCall_3_0_0; }
-		
 		//(body+=Statement)*
-		public Assignment getBodyAssignment_3_1() { return cBodyAssignment_3_1; }
+		public Assignment getBodyAssignment_3() { return cBodyAssignment_3; }
 		
 		//Statement
-		public RuleCall getBodyStatementParserRuleCall_3_1_0() { return cBodyStatementParserRuleCall_3_1_0; }
+		public RuleCall getBodyStatementParserRuleCall_3_0() { return cBodyStatementParserRuleCall_3_0; }
 		
 		//'}'
 		public Keyword getRightCurlyBracketKeyword_4() { return cRightCurlyBracketKeyword_4; }
@@ -767,8 +681,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cRightParenthesisKeyword_5 = (Keyword)cGroup.eContents().get(5);
 		
 		//SpeedSetter returns SpeedSetter:
-		//    'setSpeed' '(' expression=Expression 'in' distanceUnit=DistanceUnit ')'
-		//    ;
+		//    'setSpeed' '(' expression=Expression 'in' distanceUnit=DistanceUnit ')';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'setSpeed' '(' expression=Expression 'in' distanceUnit=DistanceUnit ')'
@@ -806,8 +719,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cExpressionExpressionParserRuleCall_1_0 = (RuleCall)cExpressionAssignment_1.eContents().get(0);
 		
 		//Unclock returns Unclock:
-		//    'Unclock' expression=Expression
-		//    ;
+		//    'Unclock' expression=Expression;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'Unclock' expression=Expression
@@ -830,8 +742,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cExpressionExpressionParserRuleCall_1_0 = (RuleCall)cExpressionAssignment_1.eContents().get(0);
 		
 		//Clock returns Clock:
-		//    'Clock' expression=Expression
-		//    ;
+		//    'Clock' expression=Expression;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'Clock' expression=Expression
@@ -857,8 +768,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cDistanceUnitDistanceUnitParserRuleCall_3_0 = (RuleCall)cDistanceUnitAssignment_3.eContents().get(0);
 		
 		//Right returns Right:
-		//    'Right' expression=Expression 'in' distanceUnit=DistanceUnit
-		//    ;
+		//    'Right' expression=Expression 'in' distanceUnit=DistanceUnit;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'Right' expression=Expression 'in' distanceUnit=DistanceUnit
@@ -893,8 +803,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cDistanceUnitDistanceUnitParserRuleCall_3_0 = (RuleCall)cDistanceUnitAssignment_3.eContents().get(0);
 		
 		//Left returns Left:
-		//    'Left' expression=Expression 'in' distanceUnit=DistanceUnit
-		//    ;
+		//    'Left' expression=Expression 'in' distanceUnit=DistanceUnit;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'Left' expression=Expression 'in' distanceUnit=DistanceUnit
@@ -929,8 +838,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cDistanceUnitDistanceUnitParserRuleCall_3_0 = (RuleCall)cDistanceUnitAssignment_3.eContents().get(0);
 		
 		//Forward returns Forward:
-		//    'Forward' expression=Expression 'in' distanceUnit=DistanceUnit
-		//    ;
+		//    'Forward' expression=Expression 'in' distanceUnit=DistanceUnit;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'Forward' expression=Expression 'in' distanceUnit=DistanceUnit
@@ -965,8 +873,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cDistanceUnitDistanceUnitParserRuleCall_3_0 = (RuleCall)cDistanceUnitAssignment_3.eContents().get(0);
 		
 		//Backward returns Backward:
-		//    'Backward' expression=Expression 'in' distanceUnit=DistanceUnit
-		//    ;
+		//    'Backward' expression=Expression 'in' distanceUnit=DistanceUnit;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'Backward' expression=Expression 'in' distanceUnit=DistanceUnit
@@ -996,8 +903,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cFuncCallFuncCallParserRuleCall_0 = (RuleCall)cFuncCallAssignment.eContents().get(0);
 		
 		//CallStmt returns CallStmt:
-		//    funcCall=FuncCall
-		//    ;
+		//    funcCall=FuncCall;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//funcCall=FuncCall
@@ -1010,8 +916,8 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.FuncCall");
 		private final Group cGroup = (Group)rule.eContents().get(1);
 		private final Assignment cFunctionAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final CrossReference cFunctionFunctionCrossReference_0_0 = (CrossReference)cFunctionAssignment_0.eContents().get(0);
-		private final RuleCall cFunctionFunctionEStringParserRuleCall_0_0_1 = (RuleCall)cFunctionFunctionCrossReference_0_0.eContents().get(1);
+		private final CrossReference cFunctionFuncCrossReference_0_0 = (CrossReference)cFunctionAssignment_0.eContents().get(0);
+		private final RuleCall cFunctionFuncEStringParserRuleCall_0_0_1 = (RuleCall)cFunctionFuncCrossReference_0_0.eContents().get(1);
 		private final Keyword cLeftParenthesisKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		private final Group cGroup_2 = (Group)cGroup.eContents().get(2);
 		private final Assignment cParamsAssignment_2_0 = (Assignment)cGroup_2.eContents().get(0);
@@ -1022,22 +928,22 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cParamsExpressionParserRuleCall_2_1_1_0 = (RuleCall)cParamsAssignment_2_1_1.eContents().get(0);
 		private final Keyword cRightParenthesisKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
+		//// Utilisation d'un prédicat pour différencier l'appel de la simple référence
 		//FuncCall returns FuncCall:
-		//    function=[Function|EString] '(' (params+=Expression ( "," params+=Expression)* )? ')'
-		//    ;
+		//    function=[Func|EString] '(' (params+=Expression ( "," params+=Expression)* )? ')';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//function=[Function|EString] '(' (params+=Expression ( "," params+=Expression)* )? ')'
+		//function=[Func|EString] '(' (params+=Expression ( "," params+=Expression)* )? ')'
 		public Group getGroup() { return cGroup; }
 		
-		//function=[Function|EString]
+		//function=[Func|EString]
 		public Assignment getFunctionAssignment_0() { return cFunctionAssignment_0; }
 		
-		//[Function|EString]
-		public CrossReference getFunctionFunctionCrossReference_0_0() { return cFunctionFunctionCrossReference_0_0; }
+		//[Func|EString]
+		public CrossReference getFunctionFuncCrossReference_0_0() { return cFunctionFuncCrossReference_0_0; }
 		
 		//EString
-		public RuleCall getFunctionFunctionEStringParserRuleCall_0_0_1() { return cFunctionFunctionEStringParserRuleCall_0_0_1; }
+		public RuleCall getFunctionFuncEStringParserRuleCall_0_0_1() { return cFunctionFuncEStringParserRuleCall_0_0_1; }
 		
 		//'('
 		public Keyword getLeftParenthesisKeyword_1() { return cLeftParenthesisKeyword_1; }
@@ -1068,23 +974,22 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	public class VarCallExprElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.VarCallExpr");
-		private final Assignment cVarDeclAssignment = (Assignment)rule.eContents().get(1);
-		private final CrossReference cVarDeclVarDeclCrossReference_0 = (CrossReference)cVarDeclAssignment.eContents().get(0);
-		private final RuleCall cVarDeclVarDeclEStringParserRuleCall_0_1 = (RuleCall)cVarDeclVarDeclCrossReference_0.eContents().get(1);
+		private final Assignment cDeclarationAssignment = (Assignment)rule.eContents().get(1);
+		private final CrossReference cDeclarationDeclarationCrossReference_0 = (CrossReference)cDeclarationAssignment.eContents().get(0);
+		private final RuleCall cDeclarationDeclarationEStringParserRuleCall_0_1 = (RuleCall)cDeclarationDeclarationCrossReference_0.eContents().get(1);
 		
 		//VarCallExpr returns VarCallExpr:
-		//    varDecl=[VarDecl|EString]
-		//    ;
+		//    declaration=[Declaration|EString];
 		@Override public ParserRule getRule() { return rule; }
 		
-		//varDecl=[VarDecl|EString]
-		public Assignment getVarDeclAssignment() { return cVarDeclAssignment; }
+		//declaration=[Declaration|EString]
+		public Assignment getDeclarationAssignment() { return cDeclarationAssignment; }
 		
-		//[VarDecl|EString]
-		public CrossReference getVarDeclVarDeclCrossReference_0() { return cVarDeclVarDeclCrossReference_0; }
+		//[Declaration|EString]
+		public CrossReference getDeclarationDeclarationCrossReference_0() { return cDeclarationDeclarationCrossReference_0; }
 		
 		//EString
-		public RuleCall getVarDeclVarDeclEStringParserRuleCall_0_1() { return cVarDeclVarDeclEStringParserRuleCall_0_1; }
+		public RuleCall getDeclarationDeclarationEStringParserRuleCall_0_1() { return cDeclarationDeclarationEStringParserRuleCall_0_1; }
 	}
 	public class OrExpressionElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.OrExpression");
@@ -1096,23 +1001,18 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Assignment cRightExprAssignment_1_2 = (Assignment)cGroup_1.eContents().get(2);
 		private final RuleCall cRightExprAndExpressionParserRuleCall_1_2_0 = (RuleCall)cRightExprAssignment_1_2.eContents().get(0);
 		
+		//// --- Priorités Opératoires ---
 		//OrExpression returns Expression:
-		//    AndExpression (
-		//        {OrOp.leftExpr=current} 'or' rightExpr=AndExpression
-		//    )*;
+		//    AndExpression ({OrOp.leftExpr=current} 'or' rightExpr=AndExpression)*;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//AndExpression (
-		//    {OrOp.leftExpr=current} 'or' rightExpr=AndExpression
-		//)*
+		//AndExpression ({OrOp.leftExpr=current} 'or' rightExpr=AndExpression)*
 		public Group getGroup() { return cGroup; }
 		
 		//AndExpression
 		public RuleCall getAndExpressionParserRuleCall_0() { return cAndExpressionParserRuleCall_0; }
 		
-		//(
-		//       {OrOp.leftExpr=current} 'or' rightExpr=AndExpression
-		//   )*
+		//({OrOp.leftExpr=current} 'or' rightExpr=AndExpression)*
 		public Group getGroup_1() { return cGroup_1; }
 		
 		//{OrOp.leftExpr=current}
@@ -1138,22 +1038,16 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cRightExprEqualityExpressionParserRuleCall_1_2_0 = (RuleCall)cRightExprAssignment_1_2.eContents().get(0);
 		
 		//AndExpression returns Expression:
-		//    EqualityExpression (
-		//        {AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression
-		//    )*;
+		//    EqualityExpression ({AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression)*;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//EqualityExpression (
-		//    {AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression
-		//)*
+		//EqualityExpression ({AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression)*
 		public Group getGroup() { return cGroup; }
 		
 		//EqualityExpression
 		public RuleCall getEqualityExpressionParserRuleCall_0() { return cEqualityExpressionParserRuleCall_0; }
 		
-		//(
-		//       {AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression
-		//   )*
+		//({AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression)*
 		public Group getGroup_1() { return cGroup_1; }
 		
 		//{AndOp.leftExpr=current}
@@ -1454,11 +1348,12 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cObstacleDistanceGetterParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
 		private final RuleCall cTimeGetterParserRuleCall_6 = (RuleCall)cAlternatives.eContents().get(6);
 		
+		//// Correction critique ici : Ordre et prédicats pour lever l'ambiguïté ID vs ID(...)
 		//AtomicExpression returns Expression:
 		//    '(' Expression ')' |
 		//    NumberConst |
 		//    BooleanConst |
-		//    FuncCall |
+		//    =>FuncCall |
 		//    VarCallExpr |
 		//    ObstacleDistanceGetter |
 		//    TimeGetter;
@@ -1467,7 +1362,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//'(' Expression ')' |
 		//NumberConst |
 		//BooleanConst |
-		//FuncCall |
+		//=>FuncCall |
 		//VarCallExpr |
 		//ObstacleDistanceGetter |
 		//TimeGetter
@@ -1491,7 +1386,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//BooleanConst
 		public RuleCall getBooleanConstParserRuleCall_2() { return cBooleanConstParserRuleCall_2; }
 		
-		//FuncCall
+		//=>FuncCall
 		public RuleCall getFuncCallParserRuleCall_3() { return cFuncCallParserRuleCall_3; }
 		
 		//VarCallExpr
@@ -1514,8 +1409,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final RuleCall cDistanceUnitDistanceUnitParserRuleCall_4_0 = (RuleCall)cDistanceUnitAssignment_4.eContents().get(0);
 		
 		//ObstacleDistanceGetter returns ObstacleDistanceGetter:
-		//    'getDistance' '(' ')' 'in' distanceUnit=DistanceUnit
-		//    ;
+		//    'getDistance' '(' ')' 'in' distanceUnit=DistanceUnit;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'getDistance' '(' ')' 'in' distanceUnit=DistanceUnit
@@ -1548,13 +1442,10 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cRightParenthesisKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
 		//TimeGetter returns TimeGetter:
-		//    {TimeGetter}
-		//    'getTimestamp' '(' ')'
-		//    ;
+		//    {TimeGetter} 'getTimestamp' '(' ')';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{TimeGetter}
-		//'getTimestamp' '(' ')'
+		//{TimeGetter} 'getTimestamp' '(' ')'
 		public Group getGroup() { return cGroup; }
 		
 		//{TimeGetter}
@@ -1569,30 +1460,13 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//')'
 		public Keyword getRightParenthesisKeyword_3() { return cRightParenthesisKeyword_3; }
 	}
-	public class BooleanConstElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.BooleanConst");
-		private final Assignment cValueAssignment = (Assignment)rule.eContents().get(1);
-		private final RuleCall cValueEBooleanParserRuleCall_0 = (RuleCall)cValueAssignment.eContents().get(0);
-		
-		//BooleanConst returns BooleanConst:
-		//    value?=EBoolean
-		//    ;
-		@Override public ParserRule getRule() { return rule; }
-		
-		//value?=EBoolean
-		public Assignment getValueAssignment() { return cValueAssignment; }
-		
-		//EBoolean
-		public RuleCall getValueEBooleanParserRuleCall_0() { return cValueEBooleanParserRuleCall_0; }
-	}
 	public class NumberConstElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.NumberConst");
 		private final Assignment cValueAssignment = (Assignment)rule.eContents().get(1);
 		private final RuleCall cValueEIntParserRuleCall_0 = (RuleCall)cValueAssignment.eContents().get(0);
 		
 		//NumberConst returns NumberConst:
-		//    value=EInt
-		//    ;
+		//    value=EInt;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//value=EInt
@@ -1600,6 +1474,21 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		
 		//EInt
 		public RuleCall getValueEIntParserRuleCall_0() { return cValueEIntParserRuleCall_0; }
+	}
+	public class BooleanConstElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.BooleanConst");
+		private final Assignment cValueAssignment = (Assignment)rule.eContents().get(1);
+		private final RuleCall cValueEBooleanParserRuleCall_0 = (RuleCall)cValueAssignment.eContents().get(0);
+		
+		//BooleanConst returns BooleanConst:
+		//    value?=EBoolean;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//value?=EBoolean
+		public Assignment getValueAssignment() { return cValueAssignment; }
+		
+		//EBoolean
+		public RuleCall getValueEBooleanParserRuleCall_0() { return cValueEBooleanParserRuleCall_0; }
 	}
 	public class EBooleanElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "fr.istic.roboml.RoboML.EBoolean");
@@ -1645,14 +1534,10 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Action cCentimetersAction_0 = (Action)cGroup.eContents().get(0);
 		private final Keyword cCmKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		
-		//Centimeters returns Centimeters:
-		//    {Centimeters}
-		//    'cm'
-		//    ;
+		//Centimeters returns Centimeters: {Centimeters} 'cm';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{Centimeters}
-		//'cm'
+		//{Centimeters} 'cm'
 		public Group getGroup() { return cGroup; }
 		
 		//{Centimeters}
@@ -1667,14 +1552,10 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Action cMetersAction_0 = (Action)cGroup.eContents().get(0);
 		private final Keyword cMKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		
-		//Meters returns Meters:
-		//    {Meters}
-		//    'm'
-		//    ;
+		//Meters returns Meters: {Meters} 'm';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{Meters}
-		//'m'
+		//{Meters} 'm'
 		public Group getGroup() { return cGroup; }
 		
 		//{Meters}
@@ -1689,14 +1570,10 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Action cMillimetersAction_0 = (Action)cGroup.eContents().get(0);
 		private final Keyword cMmKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		
-		//Millimeters returns Millimeters:
-		//    {Millimeters}
-		//    'mm'
-		//    ;
+		//Millimeters returns Millimeters: {Millimeters} 'mm';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{Millimeters}
-		//'mm'
+		//{Millimeters} 'mm'
 		public Group getGroup() { return cGroup; }
 		
 		//{Millimeters}
@@ -1711,14 +1588,10 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Action cVoidTypeAction_0 = (Action)cGroup.eContents().get(0);
 		private final Keyword cVoidKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		
-		//VoidType returns VoidType:
-		//    {VoidType}
-		//    'void'
-		//    ;
+		//VoidType returns VoidType: {VoidType} 'void';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{VoidType}
-		//'void'
+		//{VoidType} 'void'
 		public Group getGroup() { return cGroup; }
 		
 		//{VoidType}
@@ -1729,14 +1602,15 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	
-	private final RoboMLElements pRoboML;
+	private final RoboMLProgramElements pRoboMLProgram;
 	private final StatementElements pStatement;
 	private final TypeElements pType;
 	private final DatatypeElements pDatatype;
 	private final ExpressionElements pExpression;
 	private final DistanceUnitElements pDistanceUnit;
-	private final FunctionElements pFunction;
-	private final EntryFunctionElements pEntryFunction;
+	private final DeclarationElements pDeclaration;
+	private final FuncElements pFunc;
+	private final EntryFuncElements pEntryFunc;
 	private final EStringElements pEString;
 	private final ParameterElements pParameter;
 	private final NumberTypeElements pNumberType;
@@ -1765,8 +1639,8 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	private final AtomicExpressionElements pAtomicExpression;
 	private final ObstacleDistanceGetterElements pObstacleDistanceGetter;
 	private final TimeGetterElements pTimeGetter;
-	private final BooleanConstElements pBooleanConst;
 	private final NumberConstElements pNumberConst;
+	private final BooleanConstElements pBooleanConst;
 	private final EBooleanElements pEBoolean;
 	private final EIntElements pEInt;
 	private final CentimetersElements pCentimeters;
@@ -1783,14 +1657,15 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 			TerminalsGrammarAccess gaTerminals) {
 		this.grammar = internalFindGrammar(grammarProvider);
 		this.gaTerminals = gaTerminals;
-		this.pRoboML = new RoboMLElements();
+		this.pRoboMLProgram = new RoboMLProgramElements();
 		this.pStatement = new StatementElements();
 		this.pType = new TypeElements();
 		this.pDatatype = new DatatypeElements();
 		this.pExpression = new ExpressionElements();
 		this.pDistanceUnit = new DistanceUnitElements();
-		this.pFunction = new FunctionElements();
-		this.pEntryFunction = new EntryFunctionElements();
+		this.pDeclaration = new DeclarationElements();
+		this.pFunc = new FuncElements();
+		this.pEntryFunc = new EntryFuncElements();
 		this.pEString = new EStringElements();
 		this.pParameter = new ParameterElements();
 		this.pNumberType = new NumberTypeElements();
@@ -1819,8 +1694,8 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		this.pAtomicExpression = new AtomicExpressionElements();
 		this.pObstacleDistanceGetter = new ObstacleDistanceGetterElements();
 		this.pTimeGetter = new TimeGetterElements();
-		this.pBooleanConst = new BooleanConstElements();
 		this.pNumberConst = new NumberConstElements();
+		this.pBooleanConst = new BooleanConstElements();
 		this.pEBoolean = new EBooleanElements();
 		this.pEInt = new EIntElements();
 		this.pCentimeters = new CentimetersElements();
@@ -1856,16 +1731,16 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 
 	
-	//RoboML returns RoboML:
-	//    (function+=Function ( function+=Function)* )?
-	//    entryFunction=EntryFunction
-	//    (function+=Function ( function+=Function)* )?;
-	public RoboMLElements getRoboMLAccess() {
-		return pRoboML;
+	//RoboMLProgram returns RoboMLProgram:
+	//    (function+=Func)*
+	//    entryFunction=EntryFunc
+	//    (function+=Func)*;
+	public RoboMLProgramElements getRoboMLProgramAccess() {
+		return pRoboMLProgram;
 	}
 	
-	public ParserRule getRoboMLRule() {
-		return getRoboMLAccess().getRule();
+	public ParserRule getRoboMLProgramRule() {
+		return getRoboMLProgramAccess().getRule();
 	}
 	
 	//Statement returns Statement:
@@ -1898,15 +1773,6 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getDatatypeAccess().getRule();
 	}
 	
-	//// --- Système de Priorité Opératoire ---
-	//// Ordre de priorité (du plus faible au plus fort) :
-	//// 1. OR (||)
-	//// 2. AND (&&)
-	//// 3. Egalité (==, !=)
-	//// 4. Comparaison (<, >, <=, >=)
-	//// 5. Addition/Soustraction (+, -)
-	//// 6. Multiplication/Division (*, /)
-	//// 7. Atomique (Parenthèses, Constantes, Appels)
 	//Expression returns Expression:
 	//    OrExpression;
 	public ExpressionElements getExpressionAccess() {
@@ -1927,30 +1793,40 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getDistanceUnitAccess().getRule();
 	}
 	
-	//Function returns Function:
-	//    'let' type=Type name=EString '(' ( parameter+=Parameter ( "," parameter+=Parameter)*  )? ')'
+	//Declaration returns Declaration:
+	//    Parameter | VarDecl;
+	public DeclarationElements getDeclarationAccess() {
+		return pDeclaration;
+	}
+	
+	public ParserRule getDeclarationRule() {
+		return getDeclarationAccess().getRule();
+	}
+	
+	//Func returns Func:
+	//    'let' type=Type name=EString '(' (parameter+=Parameter ( "," parameter+=Parameter)* )? ')'
 	//    '{'
-	//        (statement+=Statement (statement+=Statement)* )?
+	//        (statement+=Statement)*
 	//    '}';
-	public FunctionElements getFunctionAccess() {
-		return pFunction;
+	public FuncElements getFuncAccess() {
+		return pFunc;
 	}
 	
-	public ParserRule getFunctionRule() {
-		return getFunctionAccess().getRule();
+	public ParserRule getFuncRule() {
+		return getFuncAccess().getRule();
 	}
 	
-	//EntryFunction returns EntryFunction:
+	//EntryFunc returns EntryFunc:
 	//    'let' voidtype=VoidType 'entry' '(' ')'
 	//    '{'
-	//        (statement+=Statement (statement+=Statement)* )?
+	//        (statement+=Statement)*
 	//    '}';
-	public EntryFunctionElements getEntryFunctionAccess() {
-		return pEntryFunction;
+	public EntryFuncElements getEntryFuncAccess() {
+		return pEntryFunc;
 	}
 	
-	public ParserRule getEntryFunctionRule() {
-		return getEntryFunctionAccess().getRule();
+	public ParserRule getEntryFuncRule() {
+		return getEntryFuncAccess().getRule();
 	}
 	
 	//EString returns ecore::EString:
@@ -1964,8 +1840,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//Parameter returns Parameter:
-	//    datatype=Datatype name=EString
-	//    ;
+	//    datatype=Datatype name=EString;
 	public ParameterElements getParameterAccess() {
 		return pParameter;
 	}
@@ -1975,9 +1850,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//NumberType returns NumberType:
-	//    {NumberType}
-	//    'number'
-	//    ;
+	//    {NumberType} 'number';
 	public NumberTypeElements getNumberTypeAccess() {
 		return pNumberType;
 	}
@@ -1987,9 +1860,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//BooleanType returns BooleanType:
-	//    {BooleanType}
-	//    'boolean'
-	//    ;
+	//    {BooleanType} 'boolean';
 	public BooleanTypeElements getBooleanTypeAccess() {
 		return pBooleanType;
 	}
@@ -1998,9 +1869,10 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getBooleanTypeAccess().getRule();
 	}
 	
+	//// Correction ici : Syntactic predicate pour l'expression optionnelle
 	//Return returns Return:
-	//    'Return' expression=Expression
-	//    ;
+	//    {Return}
+	//    'Return' (=>expression=Expression)?;
 	public ReturnElements getReturnAccess() {
 		return pReturn;
 	}
@@ -2010,8 +1882,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//VarDecl returns VarDecl:
-	//    'var' datatype=Datatype name=EString ('=' expression=Expression)?
-	//    ;
+	//    'var' datatype=Datatype name=EString ('=' expression=Expression)?;
 	public VarDeclElements getVarDeclAccess() {
 		return pVarDecl;
 	}
@@ -2020,9 +1891,9 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getVarDeclAccess().getRule();
 	}
 	
+	//// Correction ici : On s'assure que VarCallExpr est bien reconnu comme une cible
 	//VarAssign returns VarAssign:
-	//    varCallExpr=VarCallExpr '=' expression=Expression
-	//    ;
+	//    varCallExpr=VarCallExpr '=' expression=Expression;
 	public VarAssignElements getVarAssignAccess() {
 		return pVarAssign;
 	}
@@ -2033,14 +1904,8 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	
 	//If returns If:
 	//    'If' expression=Expression
-	//    '{'
-	//        thenBody+=Statement (thenBody+=Statement)*
-	//    '}'
-	//    ('Else'
-	//    '{'
-	//        elseBody+=Statement (elseBody+=Statement)*
-	//    '}')?
-	//    ;
+	//    '{' (thenBody+=Statement)* '}'
+	//    ('Else' '{' (elseBody+=Statement)* '}')?;
 	public IfElements getIfAccess() {
 		return pIf;
 	}
@@ -2051,9 +1916,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	
 	//Loop returns Loop:
 	//    'Loop' expression=Expression
-	//    '{'
-	//        (body+=Statement (body+=Statement)* )?
-	//    '}';
+	//    '{' (body+=Statement)* '}';
 	public LoopElements getLoopAccess() {
 		return pLoop;
 	}
@@ -2063,8 +1926,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//SpeedSetter returns SpeedSetter:
-	//    'setSpeed' '(' expression=Expression 'in' distanceUnit=DistanceUnit ')'
-	//    ;
+	//    'setSpeed' '(' expression=Expression 'in' distanceUnit=DistanceUnit ')';
 	public SpeedSetterElements getSpeedSetterAccess() {
 		return pSpeedSetter;
 	}
@@ -2074,8 +1936,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//Unclock returns Unclock:
-	//    'Unclock' expression=Expression
-	//    ;
+	//    'Unclock' expression=Expression;
 	public UnclockElements getUnclockAccess() {
 		return pUnclock;
 	}
@@ -2085,8 +1946,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//Clock returns Clock:
-	//    'Clock' expression=Expression
-	//    ;
+	//    'Clock' expression=Expression;
 	public ClockElements getClockAccess() {
 		return pClock;
 	}
@@ -2096,8 +1956,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//Right returns Right:
-	//    'Right' expression=Expression 'in' distanceUnit=DistanceUnit
-	//    ;
+	//    'Right' expression=Expression 'in' distanceUnit=DistanceUnit;
 	public RightElements getRightAccess() {
 		return pRight;
 	}
@@ -2107,8 +1966,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//Left returns Left:
-	//    'Left' expression=Expression 'in' distanceUnit=DistanceUnit
-	//    ;
+	//    'Left' expression=Expression 'in' distanceUnit=DistanceUnit;
 	public LeftElements getLeftAccess() {
 		return pLeft;
 	}
@@ -2118,8 +1976,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//Forward returns Forward:
-	//    'Forward' expression=Expression 'in' distanceUnit=DistanceUnit
-	//    ;
+	//    'Forward' expression=Expression 'in' distanceUnit=DistanceUnit;
 	public ForwardElements getForwardAccess() {
 		return pForward;
 	}
@@ -2129,8 +1986,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//Backward returns Backward:
-	//    'Backward' expression=Expression 'in' distanceUnit=DistanceUnit
-	//    ;
+	//    'Backward' expression=Expression 'in' distanceUnit=DistanceUnit;
 	public BackwardElements getBackwardAccess() {
 		return pBackward;
 	}
@@ -2140,8 +1996,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//CallStmt returns CallStmt:
-	//    funcCall=FuncCall
-	//    ;
+	//    funcCall=FuncCall;
 	public CallStmtElements getCallStmtAccess() {
 		return pCallStmt;
 	}
@@ -2150,9 +2005,9 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getCallStmtAccess().getRule();
 	}
 	
+	//// Utilisation d'un prédicat pour différencier l'appel de la simple référence
 	//FuncCall returns FuncCall:
-	//    function=[Function|EString] '(' (params+=Expression ( "," params+=Expression)* )? ')'
-	//    ;
+	//    function=[Func|EString] '(' (params+=Expression ( "," params+=Expression)* )? ')';
 	public FuncCallElements getFuncCallAccess() {
 		return pFuncCall;
 	}
@@ -2162,8 +2017,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//VarCallExpr returns VarCallExpr:
-	//    varDecl=[VarDecl|EString]
-	//    ;
+	//    declaration=[Declaration|EString];
 	public VarCallExprElements getVarCallExprAccess() {
 		return pVarCallExpr;
 	}
@@ -2172,10 +2026,9 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getVarCallExprAccess().getRule();
 	}
 	
+	//// --- Priorités Opératoires ---
 	//OrExpression returns Expression:
-	//    AndExpression (
-	//        {OrOp.leftExpr=current} 'or' rightExpr=AndExpression
-	//    )*;
+	//    AndExpression ({OrOp.leftExpr=current} 'or' rightExpr=AndExpression)*;
 	public OrExpressionElements getOrExpressionAccess() {
 		return pOrExpression;
 	}
@@ -2185,9 +2038,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//AndExpression returns Expression:
-	//    EqualityExpression (
-	//        {AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression
-	//    )*;
+	//    EqualityExpression ({AndOp.leftExpr=current} 'and' rightExpr=EqualityExpression)*;
 	public AndExpressionElements getAndExpressionAccess() {
 		return pAndExpression;
 	}
@@ -2248,11 +2099,12 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getMultiplicativeExpressionAccess().getRule();
 	}
 	
+	//// Correction critique ici : Ordre et prédicats pour lever l'ambiguïté ID vs ID(...)
 	//AtomicExpression returns Expression:
 	//    '(' Expression ')' |
 	//    NumberConst |
 	//    BooleanConst |
-	//    FuncCall |
+	//    =>FuncCall |
 	//    VarCallExpr |
 	//    ObstacleDistanceGetter |
 	//    TimeGetter;
@@ -2265,8 +2117,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//ObstacleDistanceGetter returns ObstacleDistanceGetter:
-	//    'getDistance' '(' ')' 'in' distanceUnit=DistanceUnit
-	//    ;
+	//    'getDistance' '(' ')' 'in' distanceUnit=DistanceUnit;
 	public ObstacleDistanceGetterElements getObstacleDistanceGetterAccess() {
 		return pObstacleDistanceGetter;
 	}
@@ -2276,9 +2127,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//TimeGetter returns TimeGetter:
-	//    {TimeGetter}
-	//    'getTimestamp' '(' ')'
-	//    ;
+	//    {TimeGetter} 'getTimestamp' '(' ')';
 	public TimeGetterElements getTimeGetterAccess() {
 		return pTimeGetter;
 	}
@@ -2287,26 +2136,24 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getTimeGetterAccess().getRule();
 	}
 	
-	//BooleanConst returns BooleanConst:
-	//    value?=EBoolean
-	//    ;
-	public BooleanConstElements getBooleanConstAccess() {
-		return pBooleanConst;
-	}
-	
-	public ParserRule getBooleanConstRule() {
-		return getBooleanConstAccess().getRule();
-	}
-	
 	//NumberConst returns NumberConst:
-	//    value=EInt
-	//    ;
+	//    value=EInt;
 	public NumberConstElements getNumberConstAccess() {
 		return pNumberConst;
 	}
 	
 	public ParserRule getNumberConstRule() {
 		return getNumberConstAccess().getRule();
+	}
+	
+	//BooleanConst returns BooleanConst:
+	//    value?=EBoolean;
+	public BooleanConstElements getBooleanConstAccess() {
+		return pBooleanConst;
+	}
+	
+	public ParserRule getBooleanConstRule() {
+		return getBooleanConstAccess().getRule();
 	}
 	
 	//EBoolean returns ecore::EBoolean:
@@ -2329,10 +2176,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getEIntAccess().getRule();
 	}
 	
-	//Centimeters returns Centimeters:
-	//    {Centimeters}
-	//    'cm'
-	//    ;
+	//Centimeters returns Centimeters: {Centimeters} 'cm';
 	public CentimetersElements getCentimetersAccess() {
 		return pCentimeters;
 	}
@@ -2341,10 +2185,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getCentimetersAccess().getRule();
 	}
 	
-	//Meters returns Meters:
-	//    {Meters}
-	//    'm'
-	//    ;
+	//Meters returns Meters: {Meters} 'm';
 	public MetersElements getMetersAccess() {
 		return pMeters;
 	}
@@ -2353,10 +2194,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getMetersAccess().getRule();
 	}
 	
-	//Millimeters returns Millimeters:
-	//    {Millimeters}
-	//    'mm'
-	//    ;
+	//Millimeters returns Millimeters: {Millimeters} 'mm';
 	public MillimetersElements getMillimetersAccess() {
 		return pMillimeters;
 	}
@@ -2365,10 +2203,7 @@ public class RoboMLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getMillimetersAccess().getRule();
 	}
 	
-	//VoidType returns VoidType:
-	//    {VoidType}
-	//    'void'
-	//    ;
+	//VoidType returns VoidType: {VoidType} 'void';
 	public VoidTypeElements getVoidTypeAccess() {
 		return pVoidType;
 	}
