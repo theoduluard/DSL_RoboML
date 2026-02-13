@@ -36,40 +36,52 @@ export class RoboMLValidator {
     }
 
     checkUniqueVariableName(varDecl: VarDecl, accept: ValidationAcceptor): void {
-        let container = varDecl.$container;
-        while (container && container.$type !== 'Func' && container.$type !== 'EntryFunction') {
-            container = container.$container;
-        }
+        let current: any = varDecl;
 
-        if (!container || !varDecl.name) return;
+        while (current) {
+            const parent = current.$container;
+            if (!parent) break;
 
-        if (container.$type === 'Func') {
-            const func = container as Func;
-            const parameters = func.parameter || [];
+            let siblingStatements: Statement[] = [];
 
-            const duplicateParam = parameters.find(p => p.name === varDecl.name);
+            if (parent.$type === 'Func' || parent.$type === 'EntryFunction') {
+                siblingStatements = parent.statement || [];
+            } else if (parent.$type === 'If') {
+                if (parent.thenBody && parent.thenBody.includes(current)) {
+                    siblingStatements = parent.thenBody;
+                } else if (parent.elseBody && parent.elseBody.includes(current)) {
+                    siblingStatements = parent.elseBody;
+                }
+            } else if (parent.$type === 'Loop') {
+                siblingStatements = parent.body || [];
+            }
 
-            if (duplicateParam) {
-                accept('error', `La variable '${varDecl.name}' utilise le même nom qu'un paramètre de la fonction.`, {
+            const duplicate = siblingStatements.find((s: any) =>
+                s.$type === 'VarDecl' &&
+                s !== varDecl &&
+                s.name === varDecl.name
+            );
+
+            if (duplicate) {
+                accept('error', `La variable '${varDecl.name}' est déjà définie dans cette portée.`, {
                     node: varDecl,
                     property: 'name'
                 });
                 return;
             }
-        }
 
-        const statements = (container as Func | EntryFunction).statement || [];
-        const duplicateVar = statements.find(s =>
-            s.$type === 'VarDecl' &&
-            s !== varDecl &&
-            (s as VarDecl).name === varDecl.name
-        );
+            if (parent.$type === 'Func') {
+                const duplicateParam = parent.parameter?.find((p: any) => p.name === varDecl.name);
+                if (duplicateParam) {
+                    accept('error', `La variable '${varDecl.name}' utilise le même nom qu'un paramètre de la fonction.`, {
+                        node: varDecl,
+                        property: 'name'
+                    });
+                    return;
+                }
+            }
 
-        if (duplicateVar) {
-            accept('error', `La variable '${varDecl.name}' est déjà définie dans cette portée.`, {
-                node: varDecl,
-                property: 'name'
-            });
+            current = parent;
         }
     }
 
@@ -192,7 +204,6 @@ export class RoboMLValidator {
     }
 
     checkDeadCode(node: Func | EntryFunction | If | Loop, accept: ValidationAcceptor): void {
-        // Fonction utilitaire interne pour vérifier un tableau d'instructions
         const checkStatements = (statements: Statement[]) => {
             let isDead = false;
             for (const stmt of statements) {
@@ -202,14 +213,12 @@ export class RoboMLValidator {
                         tags: [DiagnosticTag.Unnecessary]
                     });
                 }
-                // Si on rencontre un Return, tout le reste du bloc devient mort
                 if (stmt.$type === 'Return') {
                     isDead = true;
                 }
             }
         };
 
-        // On applique la vérification selon le type de nœud
         if (node.$type === 'Func' || node.$type === 'EntryFunction') {
             checkStatements(node.statement || []);
         } else if (node.$type === 'If') {
