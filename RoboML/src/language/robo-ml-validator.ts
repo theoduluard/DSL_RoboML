@@ -23,7 +23,7 @@ export function registerValidationChecks(services: RoboMLServices) {
         validator.checkUninitializedVariables],
         If: validator.checkDeadCode,
         Loop: validator.checkDeadCode,
-        VarDecl: [validator.checkUniqueVariableName, validator.checkVariableAssignmentType],
+        VarDecl: [validator.checkUniqueVariableName, validator.checkVariableAssignmentType, validator.checkSelfReferenceInDeclaration],
         Parameter: validator.checkUniqueParameterName,
         Return: validator.checkReturnType,
         FuncCall: validator.checkFunctionCallArguments,
@@ -424,6 +424,24 @@ export class RoboMLValidator {
                 node: callStmt,
                 property: 'funcCall'
             });
+        }
+    }
+
+    checkSelfReferenceInDeclaration(varDecl: VarDecl, accept: ValidationAcceptor): void {
+        if (!varDecl.expression) return;
+
+        const nodesToCheck = [varDecl.expression, ...AstUtils.streamAllContents(varDecl.expression)];
+
+        for (const node of nodesToCheck) {
+            if (node.$type === 'VarCallExpr') {
+                const call = node as VarCallExpr;
+                if (call.declaration?.ref === varDecl) {
+                    accept('error', `Cannot use variable '${varDecl.name}' in its own initialization.`, {
+                        node: call,
+                        property: 'declaration'
+                    });
+                }
+            }
         }
     }
 
