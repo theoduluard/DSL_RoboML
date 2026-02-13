@@ -1,5 +1,5 @@
 {
-    "projectName": "RoboMl",
+    "projectName": "RoboML",
     "languages": [{
         "id": "robo-ml",
         "grammar": "src/language/robo-ml.langium",

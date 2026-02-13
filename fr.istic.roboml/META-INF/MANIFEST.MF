@@ -9,5 +9,18 @@ Bundle-ActivationPolicy: lazy
 Require-Bundle: RoboML,
  org.eclipse.xtext,
  org.eclipse.xtext.xbase,
- org.eclipse.equinox.common;bundle-version="3.19.0"
+ org.eclipse.equinox.common;bundle-version="3.19.0",
+ io.typefox.xtext2langium;bundle-version="0.4.0",
+ org.eclipse.xtext.xbase.lib;bundle-version="2.41.0",
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
 Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: fr.istic.roboml.scoping,
+ fr.istic.roboml.generator,
+ fr.istic.roboml,
+ fr.istic.roboml.formatting2,
+ fr.istic.roboml.serializer,
+ fr.istic.roboml.validation,
+ fr.istic.roboml.services,
+ fr.istic.roboml.parser.antlr.internal,
+ fr.istic.roboml.parser.antlr
+Import-Package: org.apache.log4j

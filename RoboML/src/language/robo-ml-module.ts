@@ -1,14 +1,14 @@
 import { type Module, inject } from 'langium';
 import { createDefaultModule, createDefaultSharedModule, type DefaultSharedModuleContext, type LangiumServices, type LangiumSharedServices, type PartialLangiumServices } from 'langium/lsp';
-import { RoboMlGeneratedModule, RoboMlGeneratedSharedModule } from './generated/module.js';
-import { RoboMlValidator, registerValidationChecks } from './robo-ml-validator.js';
+import { RoboMLGeneratedModule, RoboMLGeneratedSharedModule } from './generated/module.js';
+import { RoboMLValidator, registerValidationChecks } from './robo-ml-validator.js';
 
 /**
  * Declaration of custom services - add your own service classes here.
  */
-export type RoboMlAddedServices = {
+export type RoboMLAddedServices = {
     validation: {
-        RoboMlValidator: RoboMlValidator
+        RoboMLValidator: RoboMLValidator
     }
 }
 
@@ -16,16 +16,16 @@ export type RoboMlAddedServices = {
  * Union of Langium default services and your custom services - use this as constructor parameter
  * of custom service classes.
  */
-export type RoboMlServices = LangiumServices & RoboMlAddedServices
+export type RoboMLServices = LangiumServices & RoboMLAddedServices
 
 /**
  * Dependency injection module that overrides Langium default services and contributes the
  * declared custom services. The Langium defaults can be partially specified to override only
  * selected services, while the custom services must be fully specified.
  */
-export const RoboMlModule: Module<RoboMlServices, PartialLangiumServices & RoboMlAddedServices> = {
+export const RoboMLModule: Module<RoboMLServices, PartialLangiumServices & RoboMLAddedServices> = {
     validation: {
-        RoboMlValidator: () => new RoboMlValidator()
+        RoboMLValidator: () => new RoboMLValidator()
     }
 };
 
@@ -44,25 +44,25 @@ export const RoboMlModule: Module<RoboMlServices, PartialLangiumServices & RoboM
  * @param context Optional module context with the LSP connection
  * @returns An object wrapping the shared services and the language-specific services
  */
-export function createRoboMlServices(context: DefaultSharedModuleContext): {
+export function createRoboMLServices(context: DefaultSharedModuleContext): {
     shared: LangiumSharedServices,
-    RoboMl: RoboMlServices
+    RoboML: RoboMLServices
 } {
     const shared = inject(
         createDefaultSharedModule(context),
-        RoboMlGeneratedSharedModule
+        RoboMLGeneratedSharedModule
     );
-    const RoboMl = inject(
+    const RoboML = inject(
         createDefaultModule({ shared }),
-        RoboMlGeneratedModule,
-        RoboMlModule
+        RoboMLGeneratedModule,
+        RoboMLModule
     );
-    shared.ServiceRegistry.register(RoboMl);
-    registerValidationChecks(RoboMl);
+    shared.ServiceRegistry.register(RoboML);
+    registerValidationChecks(RoboML);
     if (!context.connection) {
         // We don't run inside a language server
         // Therefore, initialize the configuration provider instantly
         shared.workspace.ConfigurationProvider.initialized({});
     }
-    return { shared, RoboMl };
+    return { shared, RoboML };
 }

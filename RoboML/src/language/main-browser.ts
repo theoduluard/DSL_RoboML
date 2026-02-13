@@ -1,7 +1,7 @@
 import { EmptyFileSystem } from 'langium';
 import { startLanguageServer } from 'langium/lsp';
 import { BrowserMessageReader, BrowserMessageWriter, createConnection } from 'vscode-languageserver/browser.js';
-import { createRoboMlServices } from './robo-ml-module.js';
+import { createRoboMLServices } from './robo-ml-module.js';
 
 declare const self: DedicatedWorkerGlobalScope;
 
@@ -10,6 +10,6 @@ const messageWriter = new BrowserMessageWriter(self);
 
 const connection = createConnection(messageReader, messageWriter);
 
-const { shared } = createRoboMlServices({ connection, ...EmptyFileSystem });
+const { shared } = createRoboMLServices({ connection, ...EmptyFileSystem });
 
 startLanguageServer(shared);
