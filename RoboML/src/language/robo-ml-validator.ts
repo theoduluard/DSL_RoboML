@@ -11,8 +11,13 @@ export function registerValidationChecks(services: RoboMLServices) {
     const validator = services.validation.RoboMLValidator;
     const checks: ValidationChecks<RoboMLAstType> = {
         RoboML: validator.checkUnusedFunctions,
-        Func: [validator.checkFunctionNameStartsWithLowerCase, validator.checkUnusedVariables, validator.checkUnusedParameters, validator.checkDeadCode,
-        validator.checkUniqueFunctionName],
+        Func: [
+            validator.checkFunctionNameStartsWithLowerCase,
+            validator.checkUnusedVariables,
+            validator.checkUnusedParameters,
+            validator.checkDeadCode,
+            validator.checkUniqueFunctionName
+        ],
         EntryFunction: [validator.checkUnusedVariables, validator.checkDeadCode],
         If: validator.checkDeadCode,
         Loop: validator.checkDeadCode,
@@ -64,7 +69,7 @@ export class RoboMLValidator {
             );
 
             if (duplicate) {
-                accept('error', `La variable '${varDecl.name}' est déjà définie dans cette portée.`, {
+                accept('error', `Variable '${varDecl.name}' is already defined in this scope.`, {
                     node: varDecl,
                     property: 'name'
                 });
@@ -74,7 +79,7 @@ export class RoboMLValidator {
             if (parent.$type === 'Func') {
                 const duplicateParam = parent.parameter?.find((p: any) => p.name === varDecl.name);
                 if (duplicateParam) {
-                    accept('error', `La variable '${varDecl.name}' utilise le même nom qu'un paramètre de la fonction.`, {
+                    accept('error', `Variable '${varDecl.name}' uses the same name as a function parameter.`, {
                         node: varDecl,
                         property: 'name'
                     });
@@ -96,7 +101,7 @@ export class RoboMLValidator {
         );
 
         if (duplicate) {
-            accept('error', `Le paramètre '${param.name}' est déjà défini dans cette fonction.`, {
+            accept('error', `Parameter '${param.name}' is already defined in this function.`, {
                 node: param,
                 property: 'name'
             });
@@ -104,8 +109,8 @@ export class RoboMLValidator {
     }
 
     /**
-     * Vérifie si des variables sont déclarées mais jamais utilisées.
-     * Grise la variable dans l'éditeur.
+     * Checks if variables are declared but never used.
+     * Grays out the variable in the editor.
      */
     checkUnusedVariables(container: Func | EntryFunction, accept: ValidationAcceptor): void {
         const declaredVariables = new Map<string, VarDecl>();
@@ -131,7 +136,7 @@ export class RoboMLValidator {
 
         for (const [name, decl] of declaredVariables) {
             if (!usedVariableNames.has(name)) {
-                accept('hint', `La variable '${name}' est déclarée mais jamais utilisée.`, {
+                accept('hint', `Variable '${name}' is declared but never used.`, {
                     node: decl,
                     property: 'name',
                     tags: [DiagnosticTag.Unnecessary]
@@ -156,7 +161,6 @@ export class RoboMLValidator {
         for (const node of allNodes) {
             if (node.$type === 'VarCallExpr') {
                 const call = node as VarCallExpr;
-                // On récupère le nom tapé dans le code (car la référence AST pointe vers VarDecl)
                 const refName = call.varDecl?.$refText;
                 if (refName) {
                     usedParameterNames.add(refName);
@@ -166,7 +170,7 @@ export class RoboMLValidator {
 
         for (const [name, param] of declaredParameters) {
             if (!usedParameterNames.has(name)) {
-                accept('hint', `Le paramètre '${name}' est déclaré mais jamais utilisé.`, {
+                accept('hint', `Parameter '${name}' is declared but never used.`, {
                     node: param,
                     property: 'name',
                     tags: [DiagnosticTag.Unnecessary]
@@ -185,7 +189,6 @@ export class RoboMLValidator {
         for (const node of allNodes) {
             if (node.$type === 'FuncCall') {
                 const call = node as FuncCall;
-                // On récupère la référence directe vers la fonction en mémoire
                 const linkedFunc = call.function?.ref;
                 if (linkedFunc) {
                     usedFunctions.add(linkedFunc);
@@ -195,7 +198,7 @@ export class RoboMLValidator {
 
         for (const func of declaredFunctions) {
             if (!usedFunctions.has(func)) {
-                accept('hint', `La fonction '${func.name}' est déclarée mais jamais appelée.`, {
+                accept('hint', `Function '${func.name}' is declared but never called.`, {
                     node: func,
                     property: 'name',
                     tags: [DiagnosticTag.Unnecessary]
@@ -209,7 +212,7 @@ export class RoboMLValidator {
             let isDead = false;
             for (const stmt of statements) {
                 if (isDead) {
-                    accept('warning', 'Code mort : cette instruction ne sera jamais exécutée.', {
+                    accept('warning', 'Dead code: this statement will never be executed.', {
                         node: stmt,
                         tags: [DiagnosticTag.Unnecessary]
                     });
@@ -240,7 +243,7 @@ export class RoboMLValidator {
         );
 
         if (duplicate) {
-            accept('error', `Une fonction nommée '${func.name}' existe déjà.`, {
+            accept('error', `A function named '${func.name}' already exists.`, {
                 node: func,
                 property: 'name'
             });
