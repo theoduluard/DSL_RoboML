@@ -1,5 +1,5 @@
 import { ValidationAcceptor, ValidationChecks, AstUtils } from 'langium';
-import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter, VarCallExpr, FuncCall, RoboML, If, Loop, Statement, Expression } from './generated/ast.js';
+import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter, VarCallExpr, FuncCall, RoboML, If, Loop, Statement, Expression, VarAssign } from './generated/ast.js';
 import type { RoboMLServices } from './robo-ml-module.js';
 import { DiagnosticTag } from 'vscode-languageserver-types';
 
@@ -16,9 +16,11 @@ export function registerValidationChecks(services: RoboMLServices) {
             validator.checkUnusedVariables,
             validator.checkUnusedParameters,
             validator.checkDeadCode,
-            validator.checkUniqueFunctionName
+            validator.checkUniqueFunctionName,
+            validator.checkUninitializedVariables
         ],
-        EntryFunction: [validator.checkUnusedVariables, validator.checkDeadCode],
+        EntryFunction: [validator.checkUnusedVariables, validator.checkDeadCode,
+        validator.checkUninitializedVariables],
         If: validator.checkDeadCode,
         Loop: validator.checkDeadCode,
         VarDecl: [validator.checkUniqueVariableName, validator.checkVariableAssignmentType],
@@ -300,6 +302,38 @@ export class RoboMLValidator {
                 node: varDecl,
                 property: 'expression'
             });
+        }
+    }
+
+    checkUninitializedVariables(container: Func | EntryFunction, accept: ValidationAcceptor): void {
+        const initialized = new Set<VarDecl>();
+        const allNodes = AstUtils.streamAllContents(container);
+
+        for (const node of allNodes) {
+            if (node.$type === 'VarDecl') {
+                const decl = node as VarDecl;
+                if (decl.expression) {
+                    initialized.add(decl);
+                }
+            } else if (node.$type === 'VarCallExpr') {
+                const call = node as VarCallExpr;
+                const decl = call.varDecl?.ref;
+                if (!decl) continue;
+
+                const parent = call.$container;
+                const isLeftOfAssignment = parent?.$type === 'VarAssign' && (parent as VarAssign).varCallExpr === call;
+
+                if (isLeftOfAssignment) {
+                    initialized.add(decl);
+                } else {
+                    if (!initialized.has(decl)) {
+                        accept('warning', `Variable '${decl.name}' is used before being assigned a value.`, {
+                            node: call,
+                            property: 'varDecl'
+                        });
+                    }
+                }
+            }
         }
     }
 
