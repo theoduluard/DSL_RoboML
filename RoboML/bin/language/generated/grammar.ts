@@ -16,7 +16,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     {
       "$type": "ParserRule",
       "entry": true,
-      "name": "RoboML",
+      "name": "RoboMLProgram",
       "returnType": {
         "$ref": "#/interfaces@0"
       },
@@ -24,35 +24,17 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
         "$type": "Group",
         "elements": [
           {
-            "$type": "Group",
-            "elements": [
-              {
-                "$type": "Assignment",
-                "feature": "function",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@6"
-                  },
-                  "arguments": []
-                }
+            "$type": "Assignment",
+            "feature": "function",
+            "operator": "+=",
+            "terminal": {
+              "$type": "RuleCall",
+              "rule": {
+                "$ref": "#/rules@7"
               },
-              {
-                "$type": "Assignment",
-                "feature": "function",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@6"
-                  },
-                  "arguments": []
-                },
-                "cardinality": "*"
-              }
-            ],
-            "cardinality": "?"
+              "arguments": []
+            },
+            "cardinality": "*"
           },
           {
             "$type": "Assignment",
@@ -61,41 +43,23 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "terminal": {
               "$type": "RuleCall",
               "rule": {
-                "$ref": "#/rules@7"
+                "$ref": "#/rules@8"
               },
               "arguments": []
             }
           },
           {
-            "$type": "Group",
-            "elements": [
-              {
-                "$type": "Assignment",
-                "feature": "function",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@6"
-                  },
-                  "arguments": []
-                }
+            "$type": "Assignment",
+            "feature": "function",
+            "operator": "+=",
+            "terminal": {
+              "$type": "RuleCall",
+              "rule": {
+                "$ref": "#/rules@7"
               },
-              {
-                "$type": "Assignment",
-                "feature": "function",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@6"
-                  },
-                  "arguments": []
-                },
-                "cardinality": "*"
-              }
-            ],
-            "cardinality": "?"
+              "arguments": []
+            },
+            "cardinality": "*"
           }
         ]
       },
@@ -109,18 +73,11 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Statement",
       "returnType": {
-        "$ref": "#/interfaces@5"
+        "$ref": "#/interfaces@4"
       },
       "definition": {
         "$type": "Alternatives",
         "elements": [
-          {
-            "$type": "RuleCall",
-            "rule": {
-              "$ref": "#/rules@12"
-            },
-            "arguments": []
-          },
           {
             "$type": "RuleCall",
             "rule": {
@@ -204,6 +161,13 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
               "$ref": "#/rules@24"
             },
             "arguments": []
+          },
+          {
+            "$type": "RuleCall",
+            "rule": {
+              "$ref": "#/rules@25"
+            },
+            "arguments": []
           }
         ]
       },
@@ -218,7 +182,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Type",
       "returnType": {
-        "$ref": "#/interfaces@4"
+        "$ref": "#/interfaces@6"
       },
       "definition": {
         "$type": "Alternatives",
@@ -226,14 +190,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@43"
-            },
-            "arguments": []
-          },
-          {
-            "$type": "RuleCall",
-            "rule": {
-              "$ref": "#/rules@10"
+              "$ref": "#/rules@44"
             },
             "arguments": []
           },
@@ -241,6 +198,13 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "$type": "RuleCall",
             "rule": {
               "$ref": "#/rules@11"
+            },
+            "arguments": []
+          },
+          {
+            "$type": "RuleCall",
+            "rule": {
+              "$ref": "#/rules@12"
             },
             "arguments": []
           }
@@ -257,7 +221,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Datatype",
       "returnType": {
-        "$ref": "#/interfaces@3"
+        "$ref": "#/interfaces@5"
       },
       "definition": {
         "$type": "Alternatives",
@@ -265,14 +229,14 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@10"
+              "$ref": "#/rules@11"
             },
             "arguments": []
           },
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@11"
+              "$ref": "#/rules@12"
             },
             "arguments": []
           }
@@ -289,12 +253,12 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Expression",
       "returnType": {
-        "$ref": "#/interfaces@8"
+        "$ref": "#/interfaces@9"
       },
       "definition": {
         "$type": "RuleCall",
         "rule": {
-          "$ref": "#/rules@27"
+          "$ref": "#/rules@28"
         },
         "arguments": []
       },
@@ -309,18 +273,11 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "DistanceUnit",
       "returnType": {
-        "$ref": "#/interfaces@9"
+        "$ref": "#/interfaces@10"
       },
       "definition": {
         "$type": "Alternatives",
         "elements": [
-          {
-            "$type": "RuleCall",
-            "rule": {
-              "$ref": "#/rules@40"
-            },
-            "arguments": []
-          },
           {
             "$type": "RuleCall",
             "rule": {
@@ -332,6 +289,45 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "$type": "RuleCall",
             "rule": {
               "$ref": "#/rules@42"
+            },
+            "arguments": []
+          },
+          {
+            "$type": "RuleCall",
+            "rule": {
+              "$ref": "#/rules@43"
+            },
+            "arguments": []
+          }
+        ]
+      },
+      "definesHiddenTokens": false,
+      "entry": false,
+      "fragment": false,
+      "hiddenTokens": [],
+      "parameters": [],
+      "wildcard": false
+    },
+    {
+      "$type": "ParserRule",
+      "name": "Declaration",
+      "returnType": {
+        "$ref": "#/interfaces@3"
+      },
+      "definition": {
+        "$type": "Alternatives",
+        "elements": [
+          {
+            "$type": "RuleCall",
+            "rule": {
+              "$ref": "#/rules@10"
+            },
+            "arguments": []
+          },
+          {
+            "$type": "RuleCall",
+            "rule": {
+              "$ref": "#/rules@14"
             },
             "arguments": []
           }
@@ -376,7 +372,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "terminal": {
               "$type": "RuleCall",
               "rule": {
-                "$ref": "#/rules@8"
+                "$ref": "#/rules@9"
               },
               "arguments": []
             }
@@ -395,7 +391,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                 "terminal": {
                   "$type": "RuleCall",
                   "rule": {
-                    "$ref": "#/rules@9"
+                    "$ref": "#/rules@10"
                   },
                   "arguments": []
                 }
@@ -414,7 +410,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "terminal": {
                       "$type": "RuleCall",
                       "rule": {
-                        "$ref": "#/rules@9"
+                        "$ref": "#/rules@10"
                       },
                       "arguments": []
                     }
@@ -434,35 +430,17 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "value": "{"
           },
           {
-            "$type": "Group",
-            "elements": [
-              {
-                "$type": "Assignment",
-                "feature": "statement",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@1"
-                  },
-                  "arguments": []
-                }
+            "$type": "Assignment",
+            "feature": "statement",
+            "operator": "+=",
+            "terminal": {
+              "$type": "RuleCall",
+              "rule": {
+                "$ref": "#/rules@1"
               },
-              {
-                "$type": "Assignment",
-                "feature": "statement",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@1"
-                  },
-                  "arguments": []
-                },
-                "cardinality": "*"
-              }
-            ],
-            "cardinality": "?"
+              "arguments": []
+            },
+            "cardinality": "*"
           },
           {
             "$type": "Keyword",
@@ -479,9 +457,9 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     },
     {
       "$type": "ParserRule",
-      "name": "EntryFunction",
+      "name": "EntryFunc",
       "returnType": {
-        "$ref": "#/interfaces@6"
+        "$ref": "#/interfaces@7"
       },
       "definition": {
         "$type": "Group",
@@ -497,7 +475,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "terminal": {
               "$type": "RuleCall",
               "rule": {
-                "$ref": "#/rules@43"
+                "$ref": "#/rules@44"
               },
               "arguments": []
             }
@@ -519,35 +497,17 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "value": "{"
           },
           {
-            "$type": "Group",
-            "elements": [
-              {
-                "$type": "Assignment",
-                "feature": "statement",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@1"
-                  },
-                  "arguments": []
-                }
+            "$type": "Assignment",
+            "feature": "statement",
+            "operator": "+=",
+            "terminal": {
+              "$type": "RuleCall",
+              "rule": {
+                "$ref": "#/rules@1"
               },
-              {
-                "$type": "Assignment",
-                "feature": "statement",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@1"
-                  },
-                  "arguments": []
-                },
-                "cardinality": "*"
-              }
-            ],
-            "cardinality": "?"
+              "arguments": []
+            },
+            "cardinality": "*"
           },
           {
             "$type": "Keyword",
@@ -572,14 +532,14 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@46"
+              "$ref": "#/rules@47"
             },
             "arguments": []
           },
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@44"
+              "$ref": "#/rules@45"
             },
             "arguments": []
           }
@@ -620,7 +580,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "terminal": {
               "$type": "RuleCall",
               "rule": {
-                "$ref": "#/rules@8"
+                "$ref": "#/rules@9"
               },
               "arguments": []
             }
@@ -638,7 +598,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "NumberType",
       "returnType": {
-        "$ref": "#/interfaces@10"
+        "$ref": "#/interfaces@11"
       },
       "definition": {
         "$type": "Group",
@@ -646,7 +606,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "Action",
             "type": {
-              "$ref": "#/interfaces@10"
+              "$ref": "#/interfaces@11"
             }
           },
           {
@@ -666,7 +626,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "BooleanType",
       "returnType": {
-        "$ref": "#/interfaces@11"
+        "$ref": "#/interfaces@12"
       },
       "definition": {
         "$type": "Group",
@@ -674,7 +634,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "Action",
             "type": {
-              "$ref": "#/interfaces@11"
+              "$ref": "#/interfaces@12"
             }
           },
           {
@@ -694,11 +654,17 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Return",
       "returnType": {
-        "$ref": "#/interfaces@12"
+        "$ref": "#/interfaces@13"
       },
       "definition": {
         "$type": "Group",
         "elements": [
+          {
+            "$type": "Action",
+            "type": {
+              "$ref": "#/interfaces@13"
+            }
+          },
           {
             "$type": "Keyword",
             "value": "Return"
@@ -713,7 +679,8 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                 "$ref": "#/rules@4"
               },
               "arguments": []
-            }
+            },
+            "cardinality": "?"
           }
         ]
       },
@@ -728,7 +695,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "VarDecl",
       "returnType": {
-        "$ref": "#/interfaces@13"
+        "$ref": "#/interfaces@14"
       },
       "definition": {
         "$type": "Group",
@@ -756,7 +723,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "terminal": {
               "$type": "RuleCall",
               "rule": {
-                "$ref": "#/rules@8"
+                "$ref": "#/rules@9"
               },
               "arguments": []
             }
@@ -796,7 +763,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "VarAssign",
       "returnType": {
-        "$ref": "#/interfaces@14"
+        "$ref": "#/interfaces@15"
       },
       "definition": {
         "$type": "Group",
@@ -808,7 +775,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "terminal": {
               "$type": "RuleCall",
               "rule": {
-                "$ref": "#/rules@26"
+                "$ref": "#/rules@27"
               },
               "arguments": []
             }
@@ -842,7 +809,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "If",
       "returnType": {
-        "$ref": "#/interfaces@16"
+        "$ref": "#/interfaces@17"
       },
       "definition": {
         "$type": "Group",
@@ -866,18 +833,6 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "Keyword",
             "value": "{"
-          },
-          {
-            "$type": "Assignment",
-            "feature": "thenBody",
-            "operator": "+=",
-            "terminal": {
-              "$type": "RuleCall",
-              "rule": {
-                "$ref": "#/rules@1"
-              },
-              "arguments": []
-            }
           },
           {
             "$type": "Assignment",
@@ -917,18 +872,6 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "$ref": "#/rules@1"
                   },
                   "arguments": []
-                }
-              },
-              {
-                "$type": "Assignment",
-                "feature": "elseBody",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@1"
-                  },
-                  "arguments": []
                 },
                 "cardinality": "*"
               },
@@ -952,7 +895,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Loop",
       "returnType": {
-        "$ref": "#/interfaces@18"
+        "$ref": "#/interfaces@19"
       },
       "definition": {
         "$type": "Group",
@@ -978,35 +921,17 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "value": "{"
           },
           {
-            "$type": "Group",
-            "elements": [
-              {
-                "$type": "Assignment",
-                "feature": "body",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@1"
-                  },
-                  "arguments": []
-                }
+            "$type": "Assignment",
+            "feature": "body",
+            "operator": "+=",
+            "terminal": {
+              "$type": "RuleCall",
+              "rule": {
+                "$ref": "#/rules@1"
               },
-              {
-                "$type": "Assignment",
-                "feature": "body",
-                "operator": "+=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@1"
-                  },
-                  "arguments": []
-                },
-                "cardinality": "*"
-              }
-            ],
-            "cardinality": "?"
+              "arguments": []
+            },
+            "cardinality": "*"
           },
           {
             "$type": "Keyword",
@@ -1025,7 +950,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "SpeedSetter",
       "returnType": {
-        "$ref": "#/interfaces@19"
+        "$ref": "#/interfaces@20"
       },
       "definition": {
         "$type": "Group",
@@ -1083,7 +1008,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Unclock",
       "returnType": {
-        "$ref": "#/interfaces@21"
+        "$ref": "#/interfaces@22"
       },
       "definition": {
         "$type": "Group",
@@ -1117,7 +1042,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Clock",
       "returnType": {
-        "$ref": "#/interfaces@23"
+        "$ref": "#/interfaces@24"
       },
       "definition": {
         "$type": "Group",
@@ -1151,7 +1076,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Right",
       "returnType": {
-        "$ref": "#/interfaces@24"
+        "$ref": "#/interfaces@25"
       },
       "definition": {
         "$type": "Group",
@@ -1201,7 +1126,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Left",
       "returnType": {
-        "$ref": "#/interfaces@26"
+        "$ref": "#/interfaces@27"
       },
       "definition": {
         "$type": "Group",
@@ -1251,7 +1176,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Forward",
       "returnType": {
-        "$ref": "#/interfaces@27"
+        "$ref": "#/interfaces@28"
       },
       "definition": {
         "$type": "Group",
@@ -1301,7 +1226,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Backward",
       "returnType": {
-        "$ref": "#/interfaces@28"
+        "$ref": "#/interfaces@29"
       },
       "definition": {
         "$type": "Group",
@@ -1351,7 +1276,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "CallStmt",
       "returnType": {
-        "$ref": "#/interfaces@29"
+        "$ref": "#/interfaces@30"
       },
       "definition": {
         "$type": "Assignment",
@@ -1360,7 +1285,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
         "terminal": {
           "$type": "RuleCall",
           "rule": {
-            "$ref": "#/rules@25"
+            "$ref": "#/rules@26"
           },
           "arguments": []
         }
@@ -1376,7 +1301,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "FuncCall",
       "returnType": {
-        "$ref": "#/interfaces@30"
+        "$ref": "#/interfaces@31"
       },
       "definition": {
         "$type": "Group",
@@ -1393,7 +1318,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
               "terminal": {
                 "$type": "RuleCall",
                 "rule": {
-                  "$ref": "#/rules@8"
+                  "$ref": "#/rules@9"
                 },
                 "arguments": []
               },
@@ -1461,21 +1386,21 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "VarCallExpr",
       "returnType": {
-        "$ref": "#/interfaces@15"
+        "$ref": "#/interfaces@16"
       },
       "definition": {
         "$type": "Assignment",
-        "feature": "varDecl",
+        "feature": "declaration",
         "operator": "=",
         "terminal": {
           "$type": "CrossReference",
           "type": {
-            "$ref": "#/interfaces@13"
+            "$ref": "#/interfaces@3"
           },
           "terminal": {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@8"
+              "$ref": "#/rules@9"
             },
             "arguments": []
           },
@@ -1493,62 +1418,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "OrExpression",
       "returnType": {
-        "$ref": "#/interfaces@8"
-      },
-      "definition": {
-        "$type": "Group",
-        "elements": [
-          {
-            "$type": "RuleCall",
-            "rule": {
-              "$ref": "#/rules@28"
-            },
-            "arguments": []
-          },
-          {
-            "$type": "Group",
-            "elements": [
-              {
-                "$type": "Action",
-                "type": {
-                  "$ref": "#/interfaces@31"
-                },
-                "feature": "leftExpr",
-                "operator": "="
-              },
-              {
-                "$type": "Keyword",
-                "value": "or"
-              },
-              {
-                "$type": "Assignment",
-                "feature": "rightExpr",
-                "operator": "=",
-                "terminal": {
-                  "$type": "RuleCall",
-                  "rule": {
-                    "$ref": "#/rules@28"
-                  },
-                  "arguments": []
-                }
-              }
-            ],
-            "cardinality": "*"
-          }
-        ]
-      },
-      "definesHiddenTokens": false,
-      "entry": false,
-      "fragment": false,
-      "hiddenTokens": [],
-      "parameters": [],
-      "wildcard": false
-    },
-    {
-      "$type": "ParserRule",
-      "name": "AndExpression",
-      "returnType": {
-        "$ref": "#/interfaces@8"
+        "$ref": "#/interfaces@9"
       },
       "definition": {
         "$type": "Group",
@@ -1566,14 +1436,14 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
               {
                 "$type": "Action",
                 "type": {
-                  "$ref": "#/interfaces@34"
+                  "$ref": "#/interfaces@32"
                 },
                 "feature": "leftExpr",
                 "operator": "="
               },
               {
                 "$type": "Keyword",
-                "value": "and"
+                "value": "or"
               },
               {
                 "$type": "Assignment",
@@ -1601,9 +1471,9 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     },
     {
       "$type": "ParserRule",
-      "name": "EqualityExpression",
+      "name": "AndExpression",
       "returnType": {
-        "$ref": "#/interfaces@8"
+        "$ref": "#/interfaces@9"
       },
       "definition": {
         "$type": "Group",
@@ -1616,6 +1486,61 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "arguments": []
           },
           {
+            "$type": "Group",
+            "elements": [
+              {
+                "$type": "Action",
+                "type": {
+                  "$ref": "#/interfaces@35"
+                },
+                "feature": "leftExpr",
+                "operator": "="
+              },
+              {
+                "$type": "Keyword",
+                "value": "and"
+              },
+              {
+                "$type": "Assignment",
+                "feature": "rightExpr",
+                "operator": "=",
+                "terminal": {
+                  "$type": "RuleCall",
+                  "rule": {
+                    "$ref": "#/rules@30"
+                  },
+                  "arguments": []
+                }
+              }
+            ],
+            "cardinality": "*"
+          }
+        ]
+      },
+      "definesHiddenTokens": false,
+      "entry": false,
+      "fragment": false,
+      "hiddenTokens": [],
+      "parameters": [],
+      "wildcard": false
+    },
+    {
+      "$type": "ParserRule",
+      "name": "EqualityExpression",
+      "returnType": {
+        "$ref": "#/interfaces@9"
+      },
+      "definition": {
+        "$type": "Group",
+        "elements": [
+          {
+            "$type": "RuleCall",
+            "rule": {
+              "$ref": "#/rules@31"
+            },
+            "arguments": []
+          },
+          {
             "$type": "Alternatives",
             "elements": [
               {
@@ -1624,7 +1549,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                   {
                     "$type": "Action",
                     "type": {
-                      "$ref": "#/interfaces@35"
+                      "$ref": "#/interfaces@36"
                     },
                     "feature": "leftExpr",
                     "operator": "="
@@ -1640,7 +1565,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "terminal": {
                       "$type": "RuleCall",
                       "rule": {
-                        "$ref": "#/rules@30"
+                        "$ref": "#/rules@31"
                       },
                       "arguments": []
                     }
@@ -1653,7 +1578,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                   {
                     "$type": "Action",
                     "type": {
-                      "$ref": "#/interfaces@37"
+                      "$ref": "#/interfaces@38"
                     },
                     "feature": "leftExpr",
                     "operator": "="
@@ -1669,7 +1594,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "terminal": {
                       "$type": "RuleCall",
                       "rule": {
-                        "$ref": "#/rules@30"
+                        "$ref": "#/rules@31"
                       },
                       "arguments": []
                     }
@@ -1692,7 +1617,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "ComparisonExpression",
       "returnType": {
-        "$ref": "#/interfaces@8"
+        "$ref": "#/interfaces@9"
       },
       "definition": {
         "$type": "Group",
@@ -1700,7 +1625,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@31"
+              "$ref": "#/rules@32"
             },
             "arguments": []
           },
@@ -1713,7 +1638,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                   {
                     "$type": "Action",
                     "type": {
-                      "$ref": "#/interfaces@38"
+                      "$ref": "#/interfaces@39"
                     },
                     "feature": "leftExpr",
                     "operator": "="
@@ -1729,7 +1654,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "terminal": {
                       "$type": "RuleCall",
                       "rule": {
-                        "$ref": "#/rules@31"
+                        "$ref": "#/rules@32"
                       },
                       "arguments": []
                     }
@@ -1742,7 +1667,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                   {
                     "$type": "Action",
                     "type": {
-                      "$ref": "#/interfaces@39"
+                      "$ref": "#/interfaces@40"
                     },
                     "feature": "leftExpr",
                     "operator": "="
@@ -1758,7 +1683,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "terminal": {
                       "$type": "RuleCall",
                       "rule": {
-                        "$ref": "#/rules@31"
+                        "$ref": "#/rules@32"
                       },
                       "arguments": []
                     }
@@ -1781,7 +1706,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "AdditiveExpression",
       "returnType": {
-        "$ref": "#/interfaces@8"
+        "$ref": "#/interfaces@9"
       },
       "definition": {
         "$type": "Group",
@@ -1789,7 +1714,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@32"
+              "$ref": "#/rules@33"
             },
             "arguments": []
           },
@@ -1802,7 +1727,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                   {
                     "$type": "Action",
                     "type": {
-                      "$ref": "#/interfaces@40"
+                      "$ref": "#/interfaces@41"
                     },
                     "feature": "leftExpr",
                     "operator": "="
@@ -1818,7 +1743,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "terminal": {
                       "$type": "RuleCall",
                       "rule": {
-                        "$ref": "#/rules@32"
+                        "$ref": "#/rules@33"
                       },
                       "arguments": []
                     }
@@ -1831,7 +1756,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                   {
                     "$type": "Action",
                     "type": {
-                      "$ref": "#/interfaces@42"
+                      "$ref": "#/interfaces@43"
                     },
                     "feature": "leftExpr",
                     "operator": "="
@@ -1847,7 +1772,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "terminal": {
                       "$type": "RuleCall",
                       "rule": {
-                        "$ref": "#/rules@32"
+                        "$ref": "#/rules@33"
                       },
                       "arguments": []
                     }
@@ -1870,7 +1795,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "MultiplicativeExpression",
       "returnType": {
-        "$ref": "#/interfaces@8"
+        "$ref": "#/interfaces@9"
       },
       "definition": {
         "$type": "Group",
@@ -1878,7 +1803,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@33"
+              "$ref": "#/rules@34"
             },
             "arguments": []
           },
@@ -1891,7 +1816,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                   {
                     "$type": "Action",
                     "type": {
-                      "$ref": "#/interfaces@43"
+                      "$ref": "#/interfaces@44"
                     },
                     "feature": "leftExpr",
                     "operator": "="
@@ -1907,7 +1832,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "terminal": {
                       "$type": "RuleCall",
                       "rule": {
-                        "$ref": "#/rules@33"
+                        "$ref": "#/rules@34"
                       },
                       "arguments": []
                     }
@@ -1920,7 +1845,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                   {
                     "$type": "Action",
                     "type": {
-                      "$ref": "#/interfaces@44"
+                      "$ref": "#/interfaces@45"
                     },
                     "feature": "leftExpr",
                     "operator": "="
@@ -1936,7 +1861,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
                     "terminal": {
                       "$type": "RuleCall",
                       "rule": {
-                        "$ref": "#/rules@33"
+                        "$ref": "#/rules@34"
                       },
                       "arguments": []
                     }
@@ -1959,7 +1884,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "AtomicExpression",
       "returnType": {
-        "$ref": "#/interfaces@8"
+        "$ref": "#/interfaces@9"
       },
       "definition": {
         "$type": "Alternatives",
@@ -1994,14 +1919,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@36"
-            },
-            "arguments": []
-          },
-          {
-            "$type": "RuleCall",
-            "rule": {
-              "$ref": "#/rules@25"
+              "$ref": "#/rules@38"
             },
             "arguments": []
           },
@@ -2015,7 +1933,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@34"
+              "$ref": "#/rules@27"
             },
             "arguments": []
           },
@@ -2023,6 +1941,13 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "$type": "RuleCall",
             "rule": {
               "$ref": "#/rules@35"
+            },
+            "arguments": []
+          },
+          {
+            "$type": "RuleCall",
+            "rule": {
+              "$ref": "#/rules@36"
             },
             "arguments": []
           }
@@ -2039,7 +1964,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "ObstacleDistanceGetter",
       "returnType": {
-        "$ref": "#/interfaces@45"
+        "$ref": "#/interfaces@46"
       },
       "definition": {
         "$type": "Group",
@@ -2085,7 +2010,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "TimeGetter",
       "returnType": {
-        "$ref": "#/interfaces@47"
+        "$ref": "#/interfaces@48"
       },
       "definition": {
         "$type": "Group",
@@ -2093,7 +2018,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "Action",
             "type": {
-              "$ref": "#/interfaces@47"
+              "$ref": "#/interfaces@48"
             }
           },
           {
@@ -2119,18 +2044,18 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     },
     {
       "$type": "ParserRule",
-      "name": "BooleanConst",
+      "name": "NumberConst",
       "returnType": {
-        "$ref": "#/interfaces@48"
+        "$ref": "#/interfaces@49"
       },
       "definition": {
         "$type": "Assignment",
         "feature": "value",
-        "operator": "?=",
+        "operator": "=",
         "terminal": {
           "$type": "RuleCall",
           "rule": {
-            "$ref": "#/rules@38"
+            "$ref": "#/rules@40"
           },
           "arguments": []
         }
@@ -2144,14 +2069,14 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     },
     {
       "$type": "ParserRule",
-      "name": "NumberConst",
+      "name": "BooleanConst",
       "returnType": {
-        "$ref": "#/interfaces@49"
+        "$ref": "#/interfaces@50"
       },
       "definition": {
         "$type": "Assignment",
         "feature": "value",
-        "operator": "=",
+        "operator": "?=",
         "terminal": {
           "$type": "RuleCall",
           "rule": {
@@ -2206,7 +2131,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "RuleCall",
             "rule": {
-              "$ref": "#/rules@45"
+              "$ref": "#/rules@46"
             },
             "arguments": []
           }
@@ -2223,7 +2148,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Centimeters",
       "returnType": {
-        "$ref": "#/interfaces@50"
+        "$ref": "#/interfaces@51"
       },
       "definition": {
         "$type": "Group",
@@ -2231,7 +2156,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "Action",
             "type": {
-              "$ref": "#/interfaces@50"
+              "$ref": "#/interfaces@51"
             }
           },
           {
@@ -2251,7 +2176,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Meters",
       "returnType": {
-        "$ref": "#/interfaces@51"
+        "$ref": "#/interfaces@52"
       },
       "definition": {
         "$type": "Group",
@@ -2259,7 +2184,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "Action",
             "type": {
-              "$ref": "#/interfaces@51"
+              "$ref": "#/interfaces@52"
             }
           },
           {
@@ -2279,7 +2204,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "Millimeters",
       "returnType": {
-        "$ref": "#/interfaces@52"
+        "$ref": "#/interfaces@53"
       },
       "definition": {
         "$type": "Group",
@@ -2287,7 +2212,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "Action",
             "type": {
-              "$ref": "#/interfaces@52"
+              "$ref": "#/interfaces@53"
             }
           },
           {
@@ -2307,7 +2232,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "$type": "ParserRule",
       "name": "VoidType",
       "returnType": {
-        "$ref": "#/interfaces@7"
+        "$ref": "#/interfaces@8"
       },
       "definition": {
         "$type": "Group",
@@ -2315,7 +2240,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           {
             "$type": "Action",
             "type": {
-              "$ref": "#/interfaces@7"
+              "$ref": "#/interfaces@8"
             }
           },
           {
@@ -2729,7 +2654,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
   "interfaces": [
     {
       "$type": "Interface",
-      "name": "RoboML",
+      "name": "RoboMLProgram",
       "attributes": [
         {
           "$type": "TypeAttribute",
@@ -2751,7 +2676,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@6"
+              "$ref": "#/interfaces@7"
             }
           },
           "isOptional": false
@@ -2794,7 +2719,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "elementType": {
               "$type": "SimpleType",
               "typeRef": {
-                "$ref": "#/interfaces@5"
+                "$ref": "#/interfaces@4"
               }
             }
           },
@@ -2806,7 +2731,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@4"
+              "$ref": "#/interfaces@6"
             }
           },
           "isOptional": false
@@ -2817,6 +2742,21 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     {
       "$type": "Interface",
       "name": "Parameter",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@3"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "Declaration",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@4"
+        }
+      ],
       "attributes": [
         {
           "$type": "TypeAttribute",
@@ -2833,12 +2773,17 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@3"
+              "$ref": "#/interfaces@5"
             }
           },
           "isOptional": false
         }
-      ],
+      ]
+    },
+    {
+      "$type": "Interface",
+      "name": "Statement",
+      "attributes": [],
       "superTypes": []
     },
     {
@@ -2846,7 +2791,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "Datatype",
       "superTypes": [
         {
-          "$ref": "#/interfaces@4"
+          "$ref": "#/interfaces@6"
         }
       ],
       "attributes": []
@@ -2859,13 +2804,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     },
     {
       "$type": "Interface",
-      "name": "Statement",
-      "attributes": [],
-      "superTypes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "EntryFunction",
+      "name": "EntryFunc",
       "attributes": [
         {
           "$type": "TypeAttribute",
@@ -2875,7 +2814,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "elementType": {
               "$type": "SimpleType",
               "typeRef": {
-                "$ref": "#/interfaces@5"
+                "$ref": "#/interfaces@4"
               }
             }
           },
@@ -2887,7 +2826,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@7"
+              "$ref": "#/interfaces@8"
             }
           },
           "isOptional": false
@@ -2900,7 +2839,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "VoidType",
       "superTypes": [
         {
-          "$ref": "#/interfaces@4"
+          "$ref": "#/interfaces@6"
         }
       ],
       "attributes": []
@@ -2922,7 +2861,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "NumberType",
       "superTypes": [
         {
-          "$ref": "#/interfaces@3"
+          "$ref": "#/interfaces@5"
         }
       ],
       "attributes": []
@@ -2932,7 +2871,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "BooleanType",
       "superTypes": [
         {
-          "$ref": "#/interfaces@3"
+          "$ref": "#/interfaces@5"
         }
       ],
       "attributes": []
@@ -2942,20 +2881,20 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "Return",
       "superTypes": [
         {
-          "$ref": "#/interfaces@5"
+          "$ref": "#/interfaces@4"
         }
       ],
       "attributes": [
         {
           "$type": "TypeAttribute",
           "name": "expression",
+          "isOptional": true,
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@8"
+              "$ref": "#/interfaces@9"
             }
-          },
-          "isOptional": false
+          }
         }
       ]
     },
@@ -2964,30 +2903,10 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "VarDecl",
       "superTypes": [
         {
-          "$ref": "#/interfaces@5"
+          "$ref": "#/interfaces@3"
         }
       ],
       "attributes": [
-        {
-          "$type": "TypeAttribute",
-          "name": "name",
-          "type": {
-            "$type": "SimpleType",
-            "primitiveType": "string"
-          },
-          "isOptional": false
-        },
-        {
-          "$type": "TypeAttribute",
-          "name": "datatype",
-          "type": {
-            "$type": "SimpleType",
-            "typeRef": {
-              "$ref": "#/interfaces@3"
-            }
-          },
-          "isOptional": false
-        },
         {
           "$type": "TypeAttribute",
           "name": "expression",
@@ -2995,7 +2914,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@8"
+              "$ref": "#/interfaces@9"
             }
           }
         }
@@ -3006,7 +2925,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "VarAssign",
       "superTypes": [
         {
-          "$ref": "#/interfaces@5"
+          "$ref": "#/interfaces@4"
         }
       ],
       "attributes": [
@@ -3016,7 +2935,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@8"
+              "$ref": "#/interfaces@9"
             }
           },
           "isOptional": false
@@ -3027,7 +2946,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@15"
+              "$ref": "#/interfaces@16"
             }
           },
           "isOptional": false
@@ -3039,19 +2958,19 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "VarCallExpr",
       "superTypes": [
         {
-          "$ref": "#/interfaces@8"
+          "$ref": "#/interfaces@9"
         }
       ],
       "attributes": [
         {
           "$type": "TypeAttribute",
-          "name": "varDecl",
+          "name": "declaration",
           "type": {
             "$type": "ReferenceType",
             "referenceType": {
               "$type": "SimpleType",
               "typeRef": {
-                "$ref": "#/interfaces@13"
+                "$ref": "#/interfaces@3"
               }
             }
           },
@@ -3064,7 +2983,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "If",
       "superTypes": [
         {
-          "$ref": "#/interfaces@17"
+          "$ref": "#/interfaces@18"
         }
       ],
       "attributes": [
@@ -3076,7 +2995,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "elementType": {
               "$type": "SimpleType",
               "typeRef": {
-                "$ref": "#/interfaces@5"
+                "$ref": "#/interfaces@4"
               }
             }
           },
@@ -3090,7 +3009,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "elementType": {
               "$type": "SimpleType",
               "typeRef": {
-                "$ref": "#/interfaces@5"
+                "$ref": "#/interfaces@4"
               }
             }
           },
@@ -3103,7 +3022,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "ControlStruct",
       "superTypes": [
         {
-          "$ref": "#/interfaces@5"
+          "$ref": "#/interfaces@4"
         }
       ],
       "attributes": [
@@ -3113,7 +3032,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@8"
+              "$ref": "#/interfaces@9"
             }
           },
           "isOptional": false
@@ -3125,7 +3044,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "Loop",
       "superTypes": [
         {
-          "$ref": "#/interfaces@17"
+          "$ref": "#/interfaces@18"
         }
       ],
       "attributes": [
@@ -3137,7 +3056,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "elementType": {
               "$type": "SimpleType",
               "typeRef": {
-                "$ref": "#/interfaces@5"
+                "$ref": "#/interfaces@4"
               }
             }
           },
@@ -3150,7 +3069,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "SpeedSetter",
       "superTypes": [
         {
-          "$ref": "#/interfaces@20"
+          "$ref": "#/interfaces@21"
         }
       ],
       "attributes": [
@@ -3160,7 +3079,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@9"
+              "$ref": "#/interfaces@10"
             }
           },
           "isOptional": false
@@ -3172,75 +3091,13 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "Primitive",
       "superTypes": [
         {
-          "$ref": "#/interfaces@5"
+          "$ref": "#/interfaces@4"
         }
       ],
       "attributes": [
         {
           "$type": "TypeAttribute",
           "name": "expression",
-          "type": {
-            "$type": "SimpleType",
-            "typeRef": {
-              "$ref": "#/interfaces@8"
-            }
-          },
-          "isOptional": false
-        }
-      ]
-    },
-    {
-      "$type": "Interface",
-      "name": "Unclock",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@22"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "Rotation",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@20"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "Clock",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@22"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "Right",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@25"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "Movement",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@20"
-        }
-      ],
-      "attributes": [
-        {
-          "$type": "TypeAttribute",
-          "name": "distanceUnit",
           "type": {
             "$type": "SimpleType",
             "typeRef": {
@@ -3253,10 +3110,72 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     },
     {
       "$type": "Interface",
+      "name": "Unclock",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@23"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "Rotation",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@21"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "Clock",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@23"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "Right",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@26"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "Movement",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@21"
+        }
+      ],
+      "attributes": [
+        {
+          "$type": "TypeAttribute",
+          "name": "distanceUnit",
+          "type": {
+            "$type": "SimpleType",
+            "typeRef": {
+              "$ref": "#/interfaces@10"
+            }
+          },
+          "isOptional": false
+        }
+      ]
+    },
+    {
+      "$type": "Interface",
       "name": "Left",
       "superTypes": [
         {
-          "$ref": "#/interfaces@25"
+          "$ref": "#/interfaces@26"
         }
       ],
       "attributes": []
@@ -3266,7 +3185,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "Forward",
       "superTypes": [
         {
-          "$ref": "#/interfaces@25"
+          "$ref": "#/interfaces@26"
         }
       ],
       "attributes": []
@@ -3276,7 +3195,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "Backward",
       "superTypes": [
         {
-          "$ref": "#/interfaces@25"
+          "$ref": "#/interfaces@26"
         }
       ],
       "attributes": []
@@ -3286,7 +3205,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "CallStmt",
       "superTypes": [
         {
-          "$ref": "#/interfaces@5"
+          "$ref": "#/interfaces@4"
         }
       ],
       "attributes": [
@@ -3296,7 +3215,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@30"
+              "$ref": "#/interfaces@31"
             }
           },
           "isOptional": false
@@ -3308,7 +3227,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "FuncCall",
       "superTypes": [
         {
-          "$ref": "#/interfaces@8"
+          "$ref": "#/interfaces@9"
         }
       ],
       "attributes": [
@@ -3334,7 +3253,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
             "elementType": {
               "$type": "SimpleType",
               "typeRef": {
-                "$ref": "#/interfaces@8"
+                "$ref": "#/interfaces@9"
               }
             }
           },
@@ -3347,7 +3266,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "OrOp",
       "superTypes": [
         {
-          "$ref": "#/interfaces@32"
+          "$ref": "#/interfaces@33"
         }
       ],
       "attributes": []
@@ -3357,7 +3276,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "LogicExpr",
       "superTypes": [
         {
-          "$ref": "#/interfaces@33"
+          "$ref": "#/interfaces@34"
         }
       ],
       "attributes": []
@@ -3367,7 +3286,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "BinaryExpr",
       "superTypes": [
         {
-          "$ref": "#/interfaces@8"
+          "$ref": "#/interfaces@9"
         }
       ],
       "attributes": [
@@ -3377,7 +3296,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
           "type": {
             "$type": "SimpleType",
             "typeRef": {
-              "$ref": "#/interfaces@8"
+              "$ref": "#/interfaces@9"
             }
           },
           "isOptional": false
@@ -3385,138 +3304,6 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
         {
           "$type": "TypeAttribute",
           "name": "rightExpr",
-          "type": {
-            "$type": "SimpleType",
-            "typeRef": {
-              "$ref": "#/interfaces@8"
-            }
-          },
-          "isOptional": false
-        }
-      ]
-    },
-    {
-      "$type": "Interface",
-      "name": "AndOp",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@32"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "EqualOp",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@36"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "ComparisonExpr",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@33"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "DiffOp",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@36"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "SupOp",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@36"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "InfOp",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@36"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "PlusOp",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@41"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "ArithmeticExpr",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@33"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "MinusOp",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@41"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "MultOp",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@41"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "DivOp",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@41"
-        }
-      ],
-      "attributes": []
-    },
-    {
-      "$type": "Interface",
-      "name": "ObstacleDistanceGetter",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@46"
-        }
-      ],
-      "attributes": [
-        {
-          "$type": "TypeAttribute",
-          "name": "distanceUnit",
           "type": {
             "$type": "SimpleType",
             "typeRef": {
@@ -3529,10 +3316,142 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     },
     {
       "$type": "Interface",
+      "name": "AndOp",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@33"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "EqualOp",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@37"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "ComparisonExpr",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@34"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "DiffOp",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@37"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "SupOp",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@37"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "InfOp",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@37"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "PlusOp",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@42"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "ArithmeticExpr",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@34"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "MinusOp",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@42"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "MultOp",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@42"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "DivOp",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@42"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "$type": "Interface",
+      "name": "ObstacleDistanceGetter",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@47"
+        }
+      ],
+      "attributes": [
+        {
+          "$type": "TypeAttribute",
+          "name": "distanceUnit",
+          "type": {
+            "$type": "SimpleType",
+            "typeRef": {
+              "$ref": "#/interfaces@10"
+            }
+          },
+          "isOptional": false
+        }
+      ]
+    },
+    {
+      "$type": "Interface",
       "name": "SensorExpr",
       "superTypes": [
         {
-          "$ref": "#/interfaces@8"
+          "$ref": "#/interfaces@9"
         }
       ],
       "attributes": []
@@ -3542,37 +3461,17 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "TimeGetter",
       "superTypes": [
         {
-          "$ref": "#/interfaces@46"
+          "$ref": "#/interfaces@47"
         }
       ],
       "attributes": []
     },
     {
       "$type": "Interface",
-      "name": "BooleanConst",
-      "superTypes": [
-        {
-          "$ref": "#/interfaces@8"
-        }
-      ],
-      "attributes": [
-        {
-          "$type": "TypeAttribute",
-          "name": "value",
-          "type": {
-            "$type": "SimpleType",
-            "primitiveType": "boolean"
-          },
-          "isOptional": false
-        }
-      ]
-    },
-    {
-      "$type": "Interface",
       "name": "NumberConst",
       "superTypes": [
         {
-          "$ref": "#/interfaces@8"
+          "$ref": "#/interfaces@9"
         }
       ],
       "attributes": [
@@ -3589,10 +3488,30 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
     },
     {
       "$type": "Interface",
-      "name": "Centimeters",
+      "name": "BooleanConst",
       "superTypes": [
         {
           "$ref": "#/interfaces@9"
+        }
+      ],
+      "attributes": [
+        {
+          "$type": "TypeAttribute",
+          "name": "value",
+          "type": {
+            "$type": "SimpleType",
+            "primitiveType": "boolean"
+          },
+          "isOptional": false
+        }
+      ]
+    },
+    {
+      "$type": "Interface",
+      "name": "Centimeters",
+      "superTypes": [
+        {
+          "$ref": "#/interfaces@10"
         }
       ],
       "attributes": []
@@ -3602,7 +3521,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "Meters",
       "superTypes": [
         {
-          "$ref": "#/interfaces@9"
+          "$ref": "#/interfaces@10"
         }
       ],
       "attributes": []
@@ -3612,7 +3531,7 @@ export const RoboMLGrammar = (): Grammar => loadedRoboMLGrammar ?? (loadedRoboML
       "name": "Millimeters",
       "superTypes": [
         {
-          "$ref": "#/interfaces@9"
+          "$ref": "#/interfaces@10"
         }
       ],
       "attributes": []

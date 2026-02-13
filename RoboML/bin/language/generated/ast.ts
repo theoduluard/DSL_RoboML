@@ -91,17 +91,17 @@ export function isDistanceUnit(item: unknown): item is DistanceUnit {
     return reflection.isInstance(item, DistanceUnit);
 }
 
-export interface EntryFunction extends AstNode {
-    readonly $container: RoboML;
-    readonly $type: 'EntryFunction';
+export interface EntryFunc extends AstNode {
+    readonly $container: RoboMLProgram;
+    readonly $type: 'EntryFunc';
     statement: Array<Statement>;
     voidtype: VoidType;
 }
 
-export const EntryFunction = 'EntryFunction';
+export const EntryFunc = 'EntryFunc';
 
-export function isEntryFunction(item: unknown): item is EntryFunction {
-    return reflection.isInstance(item, EntryFunction);
+export function isEntryFunc(item: unknown): item is EntryFunc {
+    return reflection.isInstance(item, EntryFunc);
 }
 
 export interface Expression extends AstNode {
@@ -115,7 +115,7 @@ export function isExpression(item: unknown): item is Expression {
 }
 
 export interface Func extends AstNode {
-    readonly $container: RoboML;
+    readonly $container: RoboMLProgram;
     readonly $type: 'Func';
     name: string;
     parameter: Array<Parameter>;
@@ -129,33 +129,20 @@ export function isFunc(item: unknown): item is Func {
     return reflection.isInstance(item, Func);
 }
 
-export interface Parameter extends AstNode {
-    readonly $container: Func;
-    readonly $type: 'Parameter';
-    datatype: Datatype;
-    name: string;
-}
-
-export const Parameter = 'Parameter';
-
-export function isParameter(item: unknown): item is Parameter {
-    return reflection.isInstance(item, Parameter);
-}
-
-export interface RoboML extends AstNode {
-    readonly $type: 'RoboML';
-    entryFunction: EntryFunction;
+export interface RoboMLProgram extends AstNode {
+    readonly $type: 'RoboMLProgram';
+    entryFunction: EntryFunc;
     function: Array<Func>;
 }
 
-export const RoboML = 'RoboML';
+export const RoboMLProgram = 'RoboMLProgram';
 
-export function isRoboML(item: unknown): item is RoboML {
-    return reflection.isInstance(item, RoboML);
+export function isRoboMLProgram(item: unknown): item is RoboMLProgram {
+    return reflection.isInstance(item, RoboMLProgram);
 }
 
 export interface Statement extends AstNode {
-    readonly $type: 'Backward' | 'CallStmt' | 'Clock' | 'ControlStruct' | 'Forward' | 'If' | 'Left' | 'Loop' | 'Movement' | 'Primitive' | 'Return' | 'Right' | 'Rotation' | 'SpeedSetter' | 'Statement' | 'Unclock' | 'VarAssign' | 'VarDecl';
+    readonly $type: 'Backward' | 'CallStmt' | 'Clock' | 'ControlStruct' | 'Declaration' | 'Forward' | 'If' | 'Left' | 'Loop' | 'Movement' | 'Parameter' | 'Primitive' | 'Return' | 'Right' | 'Rotation' | 'SpeedSetter' | 'Statement' | 'Unclock' | 'VarAssign' | 'VarDecl';
 }
 
 export const Statement = 'Statement';
@@ -264,7 +251,7 @@ export function isSensorExpr(item: unknown): item is SensorExpr {
 export interface VarCallExpr extends Expression {
     readonly $container: VarAssign;
     readonly $type: 'VarCallExpr';
-    varDecl: Reference<VarDecl>;
+    declaration: Reference<Declaration>;
 }
 
 export const VarCallExpr = 'VarCallExpr';
@@ -295,6 +282,18 @@ export function isControlStruct(item: unknown): item is ControlStruct {
     return reflection.isInstance(item, ControlStruct);
 }
 
+export interface Declaration extends Statement {
+    readonly $type: 'Declaration' | 'Parameter' | 'VarDecl';
+    datatype: Datatype;
+    name: string;
+}
+
+export const Declaration = 'Declaration';
+
+export function isDeclaration(item: unknown): item is Declaration {
+    return reflection.isInstance(item, Declaration);
+}
+
 export interface Primitive extends Statement {
     readonly $type: 'Backward' | 'Clock' | 'Forward' | 'Left' | 'Movement' | 'Primitive' | 'Right' | 'Rotation' | 'SpeedSetter' | 'Unclock';
     expression: Expression;
@@ -308,7 +307,7 @@ export function isPrimitive(item: unknown): item is Primitive {
 
 export interface Return extends Statement {
     readonly $type: 'Return';
-    expression: Expression;
+    expression?: Expression;
 }
 
 export const Return = 'Return';
@@ -329,19 +328,6 @@ export function isVarAssign(item: unknown): item is VarAssign {
     return reflection.isInstance(item, VarAssign);
 }
 
-export interface VarDecl extends Statement {
-    readonly $type: 'VarDecl';
-    datatype: Datatype;
-    expression?: Expression;
-    name: string;
-}
-
-export const VarDecl = 'VarDecl';
-
-export function isVarDecl(item: unknown): item is VarDecl {
-    return reflection.isInstance(item, VarDecl);
-}
-
 export interface Datatype extends Type {
     readonly $type: 'BooleanType' | 'Datatype' | 'NumberType';
 }
@@ -353,7 +339,7 @@ export function isDatatype(item: unknown): item is Datatype {
 }
 
 export interface VoidType extends Type {
-    readonly $container: EntryFunction;
+    readonly $container: EntryFunc;
     readonly $type: 'VoidType';
 }
 
@@ -435,6 +421,28 @@ export const Loop = 'Loop';
 
 export function isLoop(item: unknown): item is Loop {
     return reflection.isInstance(item, Loop);
+}
+
+export interface Parameter extends Declaration {
+    readonly $container: Func;
+    readonly $type: 'Parameter';
+}
+
+export const Parameter = 'Parameter';
+
+export function isParameter(item: unknown): item is Parameter {
+    return reflection.isInstance(item, Parameter);
+}
+
+export interface VarDecl extends Declaration {
+    readonly $type: 'VarDecl';
+    expression?: Expression;
+}
+
+export const VarDecl = 'VarDecl';
+
+export function isVarDecl(item: unknown): item is VarDecl {
+    return reflection.isInstance(item, VarDecl);
 }
 
 export interface Movement extends Primitive {
@@ -662,10 +670,11 @@ export type RoboMLAstType = {
     ComparisonExpr: ComparisonExpr
     ControlStruct: ControlStruct
     Datatype: Datatype
+    Declaration: Declaration
     DiffOp: DiffOp
     DistanceUnit: DistanceUnit
     DivOp: DivOp
-    EntryFunction: EntryFunction
+    EntryFunc: EntryFunc
     EqualOp: EqualOp
     Expression: Expression
     Forward: Forward
@@ -690,7 +699,7 @@ export type RoboMLAstType = {
     Primitive: Primitive
     Return: Return
     Right: Right
-    RoboML: RoboML
+    RoboMLProgram: RoboMLProgram
     Rotation: Rotation
     SensorExpr: SensorExpr
     SpeedSetter: SpeedSetter
@@ -708,7 +717,7 @@ export type RoboMLAstType = {
 export class RoboMLAstReflection extends AbstractAstReflection {
 
     getAllTypes(): string[] {
-        return [AndOp, ArithmeticExpr, Backward, BinaryExpr, BooleanConst, BooleanType, CallStmt, Centimeters, Clock, ComparisonExpr, ControlStruct, Datatype, DiffOp, DistanceUnit, DivOp, EntryFunction, EqualOp, Expression, Forward, Func, FuncCall, If, InfOp, Left, LogicExpr, Loop, Meters, Millimeters, MinusOp, Movement, MultOp, NumberConst, NumberType, ObstacleDistanceGetter, OrOp, Parameter, PlusOp, Primitive, Return, Right, RoboML, Rotation, SensorExpr, SpeedSetter, Statement, SupOp, TimeGetter, Type, Unclock, VarAssign, VarCallExpr, VarDecl, VoidType];
+        return [AndOp, ArithmeticExpr, Backward, BinaryExpr, BooleanConst, BooleanType, CallStmt, Centimeters, Clock, ComparisonExpr, ControlStruct, Datatype, Declaration, DiffOp, DistanceUnit, DivOp, EntryFunc, EqualOp, Expression, Forward, Func, FuncCall, If, InfOp, Left, LogicExpr, Loop, Meters, Millimeters, MinusOp, Movement, MultOp, NumberConst, NumberType, ObstacleDistanceGetter, OrOp, Parameter, PlusOp, Primitive, Return, Right, RoboMLProgram, Rotation, SensorExpr, SpeedSetter, Statement, SupOp, TimeGetter, Type, Unclock, VarAssign, VarCallExpr, VarDecl, VoidType];
     }
 
     protected override computeIsSubtype(subtype: string, supertype: string): boolean {
@@ -742,10 +751,10 @@ export class RoboMLAstReflection extends AbstractAstReflection {
             }
             case CallStmt:
             case ControlStruct:
+            case Declaration:
             case Primitive:
             case Return:
-            case VarAssign:
-            case VarDecl: {
+            case VarAssign: {
                 return this.isSubtype(Statement, supertype);
             }
             case Centimeters:
@@ -786,6 +795,10 @@ export class RoboMLAstReflection extends AbstractAstReflection {
             case TimeGetter: {
                 return this.isSubtype(SensorExpr, supertype);
             }
+            case Parameter:
+            case VarDecl: {
+                return this.isSubtype(Declaration, supertype);
+            }
             default: {
                 return false;
             }
@@ -798,8 +811,8 @@ export class RoboMLAstReflection extends AbstractAstReflection {
             case 'FuncCall:function': {
                 return Func;
             }
-            case 'VarCallExpr:varDecl': {
-                return VarDecl;
+            case 'VarCallExpr:declaration': {
+                return Declaration;
             }
             default: {
                 throw new Error(`${referenceId} is not a valid reference id.`);
@@ -809,9 +822,9 @@ export class RoboMLAstReflection extends AbstractAstReflection {
 
     getTypeMetaData(type: string): TypeMetaData {
         switch (type) {
-            case EntryFunction: {
+            case EntryFunc: {
                 return {
-                    name: EntryFunction,
+                    name: EntryFunc,
                     properties: [
                         { name: 'statement', defaultValue: [] },
                         { name: 'voidtype' }
@@ -829,18 +842,9 @@ export class RoboMLAstReflection extends AbstractAstReflection {
                     ]
                 };
             }
-            case Parameter: {
+            case RoboMLProgram: {
                 return {
-                    name: Parameter,
-                    properties: [
-                        { name: 'datatype' },
-                        { name: 'name' }
-                    ]
-                };
-            }
-            case RoboML: {
-                return {
-                    name: RoboML,
+                    name: RoboMLProgram,
                     properties: [
                         { name: 'entryFunction' },
                         { name: 'function', defaultValue: [] }
@@ -885,7 +889,7 @@ export class RoboMLAstReflection extends AbstractAstReflection {
                 return {
                     name: VarCallExpr,
                     properties: [
-                        { name: 'varDecl' }
+                        { name: 'declaration' }
                     ]
                 };
             }
@@ -902,6 +906,15 @@ export class RoboMLAstReflection extends AbstractAstReflection {
                     name: ControlStruct,
                     properties: [
                         { name: 'expression' }
+                    ]
+                };
+            }
+            case Declaration: {
+                return {
+                    name: Declaration,
+                    properties: [
+                        { name: 'datatype' },
+                        { name: 'name' }
                     ]
                 };
             }
@@ -927,16 +940,6 @@ export class RoboMLAstReflection extends AbstractAstReflection {
                     properties: [
                         { name: 'expression' },
                         { name: 'varCallExpr' }
-                    ]
-                };
-            }
-            case VarDecl: {
-                return {
-                    name: VarDecl,
-                    properties: [
-                        { name: 'datatype' },
-                        { name: 'expression' },
-                        { name: 'name' }
                     ]
                 };
             }
@@ -991,6 +994,25 @@ export class RoboMLAstReflection extends AbstractAstReflection {
                     properties: [
                         { name: 'body', defaultValue: [] },
                         { name: 'expression' }
+                    ]
+                };
+            }
+            case Parameter: {
+                return {
+                    name: Parameter,
+                    properties: [
+                        { name: 'datatype' },
+                        { name: 'name' }
+                    ]
+                };
+            }
+            case VarDecl: {
+                return {
+                    name: VarDecl,
+                    properties: [
+                        { name: 'datatype' },
+                        { name: 'expression' },
+                        { name: 'name' }
                     ]
                 };
             }
