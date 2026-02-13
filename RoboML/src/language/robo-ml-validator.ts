@@ -1,5 +1,5 @@
 import { ValidationAcceptor, ValidationChecks, AstUtils } from 'langium';
-import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter, VarCallExpr, FuncCall, RoboML } from './generated/ast.js';
+import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter, VarCallExpr, FuncCall, RoboML, If, Loop, Statement } from './generated/ast.js';
 import type { RoboMLServices } from './robo-ml-module.js';
 import { DiagnosticTag } from 'vscode-languageserver-types';
 
@@ -10,11 +10,13 @@ export function registerValidationChecks(services: RoboMLServices) {
     const registry = services.validation.ValidationRegistry;
     const validator = services.validation.RoboMLValidator;
     const checks: ValidationChecks<RoboMLAstType> = {
-        Func: [validator.checkFunctionNameStartsWithLowerCase, validator.checkUnusedVariables, validator.checkUnusedParameters],
+        RoboML: validator.checkUnusedFunctions,
+        Func: [validator.checkFunctionNameStartsWithLowerCase, validator.checkUnusedVariables, validator.checkUnusedParameters, validator.checkDeadCode],
+        EntryFunction: [validator.checkUnusedVariables, validator.checkDeadCode],
+        If: validator.checkDeadCode,
+        Loop: validator.checkDeadCode,
         VarDecl: validator.checkUniqueVariableName,
-        Parameter: validator.checkUniqueParameterName,
-        EntryFunction: validator.checkUnusedVariables,
-        RoboML: validator.checkUnusedFunctions
+        Parameter: validator.checkUniqueParameterName
     };
     registry.register(checks, validator);
 }
@@ -186,6 +188,35 @@ export class RoboMLValidator {
                     tags: [DiagnosticTag.Unnecessary]
                 });
             }
+        }
+    }
+
+    checkDeadCode(node: Func | EntryFunction | If | Loop, accept: ValidationAcceptor): void {
+        // Fonction utilitaire interne pour vérifier un tableau d'instructions
+        const checkStatements = (statements: Statement[]) => {
+            let isDead = false;
+            for (const stmt of statements) {
+                if (isDead) {
+                    accept('warning', 'Code mort : cette instruction ne sera jamais exécutée.', {
+                        node: stmt,
+                        tags: [DiagnosticTag.Unnecessary]
+                    });
+                }
+                // Si on rencontre un Return, tout le reste du bloc devient mort
+                if (stmt.$type === 'Return') {
+                    isDead = true;
+                }
+            }
+        };
+
+        // On applique la vérification selon le type de nœud
+        if (node.$type === 'Func' || node.$type === 'EntryFunction') {
+            checkStatements(node.statement || []);
+        } else if (node.$type === 'If') {
+            checkStatements((node as If).thenBody || []);
+            checkStatements((node as If).elseBody || []);
+        } else if (node.$type === 'Loop') {
+            checkStatements((node as Loop).body || []);
         }
     }
 
