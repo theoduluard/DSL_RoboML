@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: fr.istic.roboml.ide
+Bundle-ManifestVersion: 2
+Bundle-Name: fr.istic.roboml.ide
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: fr.istic.roboml.ide; singleton:=true
+Bundle-ActivationPolicy: lazy
+Require-Bundle: fr.istic.roboml,
+ RoboML,
+ org.eclipse.xtext.ide,
+ org.eclipse.xtext.xbase.ide
+Bundle-RequiredExecutionEnvironment: JavaSE-21

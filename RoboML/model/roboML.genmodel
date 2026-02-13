@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/RoboML/src-gen" creationIcons="false" editDirectory="/RoboML.edit/src-gen"
+    editorDirectory="/RoboML.editor/src-gen" modelPluginID="RoboML" modelName="RoboML"
+    rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" codeFormatting="true"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>roboML.ecore</foreignModel>
+  <testsDirectory xsi:nil="true"/>
+  <genPackages prefix="RoboML" disposableProviderFactory="true" ecorePackage="roboML.ecore#/">
+    <genClasses ecoreClass="roboML.ecore#//RoboML">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//RoboML/function"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//RoboML/entryFunction"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//EntryFunction">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//EntryFunction/statement"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//EntryFunction/voidtype"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//Function">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute roboML.ecore#//Function/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//Function/parameter"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//Function/statement"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//Function/type"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//Parameter">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute roboML.ecore#//Parameter/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//Parameter/datatype"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//Statement"/>
+    <genClasses ecoreClass="roboML.ecore#//Primitive">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//Primitive/expression"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//Return">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//Return/expression"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//ControlStruct">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//ControlStruct/expression"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//FuncCall">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference roboML.ecore#//FuncCall/function"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//FuncCall/params"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//VarDecl">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute roboML.ecore#//VarDecl/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//VarDecl/datatype"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//VarDecl/expression"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//VarAssign">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//VarAssign/expression"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//VarAssign/varCallExpr"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//If">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//If/thenBody"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//If/elseBody"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//Loop">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//Loop/body"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//Type"/>
+    <genClasses ecoreClass="roboML.ecore#//Datatype"/>
+    <genClasses ecoreClass="roboML.ecore#//VoidType"/>
+    <genClasses ecoreClass="roboML.ecore#//NumberType"/>
+    <genClasses ecoreClass="roboML.ecore#//BooleanType"/>
+    <genClasses ecoreClass="roboML.ecore#//Rotation"/>
+    <genClasses ecoreClass="roboML.ecore#//SpeedSetter">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//SpeedSetter/distanceUnit"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//Unclock"/>
+    <genClasses ecoreClass="roboML.ecore#//Clock"/>
+    <genClasses ecoreClass="roboML.ecore#//Movement">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//Movement/distanceUnit"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//Right"/>
+    <genClasses ecoreClass="roboML.ecore#//Left"/>
+    <genClasses ecoreClass="roboML.ecore#//Forward"/>
+    <genClasses ecoreClass="roboML.ecore#//Backward"/>
+    <genClasses ecoreClass="roboML.ecore#//Expression"/>
+    <genClasses ecoreClass="roboML.ecore#//DistanceUnit"/>
+    <genClasses ecoreClass="roboML.ecore#//Centimeters"/>
+    <genClasses ecoreClass="roboML.ecore#//Meters"/>
+    <genClasses ecoreClass="roboML.ecore#//Millimeters"/>
+    <genClasses ecoreClass="roboML.ecore#//VarCallExpr">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference roboML.ecore#//VarCallExpr/varDecl"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//BooleanConst">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute roboML.ecore#//BooleanConst/value"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//LogicExpr"/>
+    <genClasses ecoreClass="roboML.ecore#//ComparisonExpr"/>
+    <genClasses ecoreClass="roboML.ecore#//OrOp"/>
+    <genClasses ecoreClass="roboML.ecore#//AndOp"/>
+    <genClasses ecoreClass="roboML.ecore#//EqualOp"/>
+    <genClasses ecoreClass="roboML.ecore#//DiffOp"/>
+    <genClasses ecoreClass="roboML.ecore#//SupOp"/>
+    <genClasses ecoreClass="roboML.ecore#//InfOp"/>
+    <genClasses ecoreClass="roboML.ecore#//NumberConst">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute roboML.ecore#//NumberConst/value"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//SensorExpr"/>
+    <genClasses ecoreClass="roboML.ecore#//ObstacleDistanceGetter">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//ObstacleDistanceGetter/distanceUnit"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//TimeGetter"/>
+    <genClasses ecoreClass="roboML.ecore#//ArithmeticExpr"/>
+    <genClasses ecoreClass="roboML.ecore#//PlusOp"/>
+    <genClasses ecoreClass="roboML.ecore#//MinusOp"/>
+    <genClasses ecoreClass="roboML.ecore#//DivOp"/>
+    <genClasses ecoreClass="roboML.ecore#//MultOp"/>
+    <genClasses ecoreClass="roboML.ecore#//BinaryExpr">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//BinaryExpr/leftExpr"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//BinaryExpr/rightExpr"/>
+    </genClasses>
+    <genClasses ecoreClass="roboML.ecore#//CallStmt">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference roboML.ecore#//CallStmt/funcCall"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>
