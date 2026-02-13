@@ -11,7 +11,8 @@ export function registerValidationChecks(services: RoboMLServices) {
     const validator = services.validation.RoboMLValidator;
     const checks: ValidationChecks<RoboMLAstType> = {
         RoboML: validator.checkUnusedFunctions,
-        Func: [validator.checkFunctionNameStartsWithLowerCase, validator.checkUnusedVariables, validator.checkUnusedParameters, validator.checkDeadCode],
+        Func: [validator.checkFunctionNameStartsWithLowerCase, validator.checkUnusedVariables, validator.checkUnusedParameters, validator.checkDeadCode,
+        validator.checkUniqueFunctionName],
         EntryFunction: [validator.checkUnusedVariables, validator.checkDeadCode],
         If: validator.checkDeadCode,
         Loop: validator.checkDeadCode,
@@ -226,6 +227,23 @@ export class RoboMLValidator {
             checkStatements((node as If).elseBody || []);
         } else if (node.$type === 'Loop') {
             checkStatements((node as Loop).body || []);
+        }
+    }
+
+    checkUniqueFunctionName(func: Func, accept: ValidationAcceptor): void {
+        const root = func.$container as RoboML;
+        if (!root || !root.function || !func.name) return;
+
+        const duplicate = root.function.find(f =>
+            f !== func &&
+            f.name === func.name
+        );
+
+        if (duplicate) {
+            accept('error', `Une fonction nommée '${func.name}' existe déjà.`, {
+                node: func,
+                property: 'name'
+            });
         }
     }
 
