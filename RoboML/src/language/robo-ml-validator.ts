@@ -1,5 +1,5 @@
 import type { ValidationAcceptor, ValidationChecks } from 'langium';
-import type { RoboMLAstType, Func, EntryFunction, VarDecl } from './generated/ast.js';
+import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter } from './generated/ast.js';
 import type { RoboMLServices } from './robo-ml-module.js';
 
 /**
@@ -10,7 +10,8 @@ export function registerValidationChecks(services: RoboMLServices) {
     const validator = services.validation.RoboMLValidator;
     const checks: ValidationChecks<RoboMLAstType> = {
         Func: validator.checkFunctionNameStartsWithLowerCase,
-        VarDecl: validator.checkUniqueVariableName
+        VarDecl: validator.checkUniqueVariableName,
+        Parameter: validator.checkUniqueParameterName
     };
     registry.register(checks, validator);
 }
@@ -62,6 +63,23 @@ export class RoboMLValidator {
         if (duplicateVar) {
             accept('error', `La variable '${varDecl.name}' est déjà définie dans cette portée.`, {
                 node: varDecl,
+                property: 'name'
+            });
+        }
+    }
+
+    checkUniqueParameterName(param: Parameter, accept: ValidationAcceptor): void {
+        const func = param.$container as Func;
+        if (!func || !func.parameter || !param.name) return;
+
+        const duplicate = func.parameter.find(p =>
+            p !== param &&
+            p.name === param.name
+        );
+
+        if (duplicate) {
+            accept('error', `Le paramètre '${param.name}' est déjà défini dans cette fonction.`, {
+                node: param,
                 property: 'name'
             });
         }
