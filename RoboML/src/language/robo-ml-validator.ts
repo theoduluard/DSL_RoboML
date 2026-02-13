@@ -1,5 +1,5 @@
 import { ValidationAcceptor, ValidationChecks, AstUtils } from 'langium';
-import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter, VarCallExpr, FuncCall, RoboML, If, Loop, Statement } from './generated/ast.js';
+import type { RoboMLAstType, Func, EntryFunction, VarDecl, Parameter, VarCallExpr, FuncCall, RoboML, If, Loop, Statement, Expression } from './generated/ast.js';
 import type { RoboMLServices } from './robo-ml-module.js';
 import { DiagnosticTag } from 'vscode-languageserver-types';
 
@@ -21,7 +21,7 @@ export function registerValidationChecks(services: RoboMLServices) {
         EntryFunction: [validator.checkUnusedVariables, validator.checkDeadCode],
         If: validator.checkDeadCode,
         Loop: validator.checkDeadCode,
-        VarDecl: validator.checkUniqueVariableName,
+        VarDecl: [validator.checkUniqueVariableName, validator.checkVariableAssignmentType],
         Parameter: validator.checkUniqueParameterName
     };
     registry.register(checks, validator);
@@ -246,6 +246,59 @@ export class RoboMLValidator {
             accept('error', `A function named '${func.name}' already exists.`, {
                 node: func,
                 property: 'name'
+            });
+        }
+    }
+
+    /**
+     * Helper to infer the type of any given expression.
+     */
+    inferType(expr: Expression): 'number' | 'boolean' | 'unknown' {
+        if (!expr) return 'unknown';
+
+        if (expr.$type === 'NumberConst' || expr.$type === 'ObstacleDistanceGetter' || expr.$type === 'TimeGetter') {
+            return 'number';
+        }
+        if (expr.$type === 'BooleanConst') {
+            return 'boolean';
+        }
+
+        if (expr.$type === 'VarCallExpr') {
+            const varDecl = (expr as VarCallExpr).varDecl?.ref;
+            if (varDecl && varDecl.datatype) {
+                return varDecl.datatype.$type === 'NumberType' ? 'number' : 'boolean';
+            }
+        }
+
+        if (expr.$type === 'FuncCall') {
+            const func = (expr as FuncCall).function?.ref;
+            if (func && func.type) {
+                if (func.type.$type === 'NumberType') return 'number';
+                if (func.type.$type === 'BooleanType') return 'boolean';
+            }
+        }
+
+        if (expr.$type === 'PlusOp' || expr.$type === 'MinusOp' || expr.$type === 'MultOp' || expr.$type === 'DivOp') {
+            return 'number';
+        }
+
+        if (expr.$type === 'EqualOp' || expr.$type === 'DiffOp' || expr.$type === 'SupOp' || expr.$type === 'InfOp' || expr.$type === 'AndOp' || expr.$type === 'OrOp') {
+            return 'boolean';
+        }
+
+        return 'unknown';
+    }
+
+    checkVariableAssignmentType(varDecl: VarDecl, accept: ValidationAcceptor): void {
+        if (!varDecl.datatype || !varDecl.expression) return;
+
+        const expectedType = varDecl.datatype.$type === 'NumberType' ? 'number' : 'boolean';
+        const actualType = this.inferType(varDecl.expression);
+
+        if (actualType !== 'unknown' && actualType !== expectedType) {
+            accept('error', `Type mismatch: Cannot assign '${actualType}' to a variable of type '${expectedType}'.`, {
+                node: varDecl,
+                property: 'expression'
             });
         }
     }
