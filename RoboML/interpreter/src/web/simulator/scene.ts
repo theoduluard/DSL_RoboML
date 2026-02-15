@@ -2,11 +2,11 @@ import * as Entities from "./entities.js"
 import { Vector } from "./utils.js"
 
 export interface Scene{
-    size:Vector;
-    entities:Entities.Entities[];
+    size: Vector;
+    entities: Entities.Entities[];
     robot: Entities.Robot;
-    time:number;
-    timestamps:Array<Entities.Timestamp>;
+    time: number;
+    timestamps: Array<Entities.Timestamp>;
 }
 
 export class BaseScene{
@@ -26,5 +26,3 @@ export class BaseScene{
         this.timestamps.push(new Entities.Timestamp(0, this.robot));
     }
 }
-
-// You can add new Scenes here

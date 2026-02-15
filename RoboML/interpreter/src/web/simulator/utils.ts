@@ -1,8 +1,8 @@
 import { Entities } from "./entities.js"
 
 export class Vector {
-    x:number;
-    y:number;
+    x: number;
+    y: number;
 
     static fromAngle(rad:number, norm:number) : Vector {
         return new Vector(Math.cos(rad) * norm, Math.sin(rad) * norm);
