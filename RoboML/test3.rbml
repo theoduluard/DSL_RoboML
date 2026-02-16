@@ -1,0 +1,11 @@
+let void entry() {
+    setSpeed(1 in cm)
+    var number count = 0
+    Loop count < 1000 {
+        If getDistance() in cm < 50 {
+            Clock 90
+        }
+        Forward 100 in cm
+        count = count + 1
+    }
+}
