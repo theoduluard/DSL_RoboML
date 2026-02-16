@@ -69,11 +69,36 @@ export class RoboMLInterpreter implements RoboMLVisitor {
 
     visitEntryFunc(node: EntryFunc): any {
         this.scopeStack.push(new Map());
-        for (const stmt of node.statement) {
-            stmt.accept(this);
+        try {
+            for (const stmt of node.statement) {
+                stmt.accept(this);
+            }
+        } catch (e) {
+            if (e instanceof ReturnException) {
+            } else {
+                throw e;
+            }
         }
+    
         this.scopeStack.pop();
     }
+
+    visitFunc(node: Func): any { 
+        this.scopeStack.push(new Map());
+        try {
+            for (const stmt of node.statement) {
+                stmt.accept(this);
+            }
+        } catch (e) {
+            if (e instanceof ReturnException) {
+            } else {
+                throw e;
+            }
+        }
+    
+        this.scopeStack.pop();
+    }
+
 
     // ==========================================
     // Statements
@@ -294,7 +319,6 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     visitBooleanType(node: BooleanType): any { return false; }
     visitNumberType(node: NumberType): any { return 0; }
     visitVoidType(node: VoidType): any { return undefined; }
-    visitFunc(node: Func): any { return undefined; }
 
     private defaultValue(datatype: Datatype): any {
         if (datatype.$type === 'NumberType') return 0;
