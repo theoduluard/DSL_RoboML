@@ -21,7 +21,7 @@ import {
     DistanceUnit, Centimeters, Meters, Millimeters,
     // Abstract types
     ControlStruct, Primitive, Movement, Rotation
-} from "./robo-ml-visitor.js"; 
+} from "./robo-ml-visitor.js";
 
 // Assurez-vous que ces chemins sont corrects par rapport à votre dossier semantics
 import { Robot } from "../../interpreter/src/web/simulator/entities.js";
@@ -29,7 +29,7 @@ import { Scene } from "../../interpreter/src/web/simulator/scene.js";
 
 export class RoboMLInterpreter implements RoboMLVisitor {
     private robot: Robot;
-    
+
     private scopeStack: Map<string, any>[] = [];
 
     constructor(robot: Robot) {
@@ -69,11 +69,36 @@ export class RoboMLInterpreter implements RoboMLVisitor {
 
     visitEntryFunc(node: EntryFunc): any {
         this.scopeStack.push(new Map());
-        for (const stmt of node.statement) {
-            stmt.accept(this);
+        try {
+            for (const stmt of node.statement) {
+                stmt.accept(this);
+            }
+        } catch (e) {
+            if (e instanceof ReturnException) {
+            } else {
+                throw e;
+            }
         }
+    
         this.scopeStack.pop();
     }
+
+    visitFunc(node: Func): any { 
+        this.scopeStack.push(new Map());
+        try {
+            for (const stmt of node.statement) {
+                stmt.accept(this);
+            }
+        } catch (e) {
+            if (e instanceof ReturnException) {
+            } else {
+                throw e;
+            }
+        }
+    
+        this.scopeStack.pop();
+    }
+
 
     // ==========================================
     // Statements
@@ -117,11 +142,11 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         const functionScope = new Map<string, any>();
 
         func.parameter.forEach((param, index) => {
-             functionScope.set(param.name, argsValues[index]);
+            functionScope.set(param.name, argsValues[index]);
         });
 
         this.scopeStack.push(functionScope);
-        
+
         let returnValue: any = undefined;
         try {
             for (const stmt of func.statement) {
@@ -134,7 +159,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
                 throw e;
             }
         }
-        
+
         this.scopeStack.pop();
         return returnValue;
     }
@@ -149,7 +174,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     // ==========================================
 
     visitDeclaration(node: Declaration): any { return undefined; }
-    
+
     visitVarDecl(node: VarDecl): any {
         const value = node.expression ? node.expression.accept(this) : this.defaultValue(node.datatype);
         this.scopeStack[this.scopeStack.length - 1].set(node.name, value);
@@ -187,12 +212,12 @@ export class RoboMLInterpreter implements RoboMLVisitor {
 
     visitLeft(node: Left): any {
         const dist = node.expression.accept(this);
-        this.robot.side(dist); 
+        this.robot.side(dist);
     }
 
     visitRight(node: Right): any {
         const dist = node.expression.accept(this);
-        this.robot.side(-dist); 
+        this.robot.side(-dist);
     }
 
     visitSpeedSetter(node: SpeedSetter): any {
@@ -201,10 +226,10 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         this.robot.speed = speed * unitFactor;
     }
 
-    visitClock(node: Clock): any { 
+    visitClock(node: Clock): any {
         const angle = node.expression.accept(this);
-        this.robot.turn(angle); 
-    } 
+        this.robot.turn(angle);
+    }
 
     visitUnclock(node: Unclock): any {
         const angle = node.expression.accept(this);
@@ -225,10 +250,10 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     visitMinusOp(node: MinusOp): any { return node.leftExpr.accept(this) - node.rightExpr.accept(this); }
     visitMultOp(node: MultOp): any { return node.leftExpr.accept(this) * node.rightExpr.accept(this); }
     visitDivOp(node: DivOp): any { return node.leftExpr.accept(this) / node.rightExpr.accept(this); }
-    
+
     visitAndOp(node: AndOp): any { return node.leftExpr.accept(this) && node.rightExpr.accept(this); }
     visitOrOp(node: OrOp): any { return node.leftExpr.accept(this) || node.rightExpr.accept(this); }
-    
+
     visitEqualOp(node: EqualOp): any { return node.leftExpr.accept(this) === node.rightExpr.accept(this); }
     visitDiffOp(node: DiffOp): any { return node.leftExpr.accept(this) !== node.rightExpr.accept(this); }
     visitInfOp(node: InfOp): any { return node.leftExpr.accept(this) < node.rightExpr.accept(this); }
@@ -237,7 +262,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     // ==========================================
     // Primitives & Sensors
     // ==========================================
-    
+
     visitNumberConst(node: NumberConst): any { return node.value; }
     visitBooleanConst(node: BooleanConst): any { return node.value; }
 
@@ -258,7 +283,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
                 const intersections = entity.intersect(ray);
                 for (const point of intersections) {
                     const dist = Math.sqrt(
-                        Math.pow(point.x - this.robot.pos.x, 2) + 
+                        Math.pow(point.x - this.robot.pos.x, 2) +
                         Math.pow(point.y - this.robot.pos.y, 2)
                     );
                     if (dist < minDistance) {
@@ -271,7 +296,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         if (minDistance === Infinity) minDistance = 1000;
 
         const unitFactor = node.distanceUnit.accept(this);
-        return minDistance / unitFactor; 
+        return minDistance / unitFactor;
     }
 
     visitTimeGetter(node: TimeGetter): any {
@@ -294,7 +319,6 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     visitBooleanType(node: BooleanType): any { return false; }
     visitNumberType(node: NumberType): any { return 0; }
     visitVoidType(node: VoidType): any { return undefined; }
-    visitFunc(node: Func): any { return undefined; }
 
     private defaultValue(datatype: Datatype): any {
         if (datatype.$type === 'NumberType') return 0;
