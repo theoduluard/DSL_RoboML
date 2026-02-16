@@ -21,18 +21,10 @@ export function setup(client: MonacoLanguageClient, uri: string) {
         if (event.target == errorModal) errorModal.style.display = "none";
     } 
 
-    // --- 1. Notification Handlers (Received from Server) ---
-
-    const hello = (async (person: string) => {
-        console.log(`Hello ${person}!`)
-    });
-
-    // Received when the server has finished interpreting the code
     const receiveExecutionResult = (async (scene: Scene) => {
         console.log("Scene received from server:", scene);
         setupSimulator(scene);
     });
-
 
     function setupSimulator(scene: Scene) {
         win.entities = []; 
@@ -65,9 +57,18 @@ export function setup(client: MonacoLanguageClient, uri: string) {
         );
     }
 
+    client.onNotification('custom/validationResult', (result: { status: 'ok' | 'error', message: string }) => {
+        if (result.status === 'ok') {
+            validModal.style.display = "block";
+            errorModal.style.display = "none";
+        } else {
+            if (errorModal) errorModal.textContent = result.message;
+            errorModal.style.display = "block";
+            validModal.style.display = "none";
+        }
+    });
 
-    client.onNotification('custom/hello', hello);
     client.onNotification('custom/executionResult', receiveExecutionResult);
-    win.hello = () => client.sendNotification('custom/hello');
     win.execute = () => client.sendNotification('custom/execute', uri);
+    win.validate = () => client.sendNotification('custom/validate', uri);
 }

@@ -5,7 +5,8 @@ import { createRoboMLServices } from './robo-ml-module.js';
 import { RoboMLProgram } from './generated/ast.js';
 import { BaseScene } from '../../interpreter/src/web/simulator/scene.js';
 import { RoboMLInterpreter } from '../semantics/interpreter.js';
-import { RoboMLProgram as VisitorRoboMLProgram } from '../semantics/robo-ml-visitor.js';
+import { RoboMLTypeChecker } from '../semantics/type-checker.js';
+
 
 declare const self: DedicatedWorkerGlobalScope;
 
@@ -18,23 +19,53 @@ const { shared } = createRoboMLServices({ connection, ...EmptyFileSystem });
 
 startLanguageServer(shared);
 
-function getModelFromUri(uri: string): RoboMLProgram | undefined {
-    const document = shared.workspace.LangiumDocuments.getDocument(URI.parse(uri));
-    if(document && (document.diagnostics === undefined || document.diagnostics.filter((i) => i.severity === 1).length === 0)) {
-        return document.parseResult.value as RoboMLProgram;
-    }
-    return undefined;
+function getDocument(uri: string) {
+    return shared.workspace.LangiumDocuments.getDocument(URI.parse(uri));
 }
 
 connection.onNotification("custom/execute", async (uri: string) => {
-    const model = getModelFromUri(uri);
-    if (model) {
-        const scene = new BaseScene(); 
+    const document = getDocument(uri);
+    
+    if (!document || (document.diagnostics && document.diagnostics.filter(d => d.severity === 1).length > 0)) {
+        console.error("Impossible d'exécuter : Le document contient des erreurs de syntaxe.");
+        return;
+    }
 
-        const interpreter = new RoboMLInterpreter(scene.robot);
+    const model = document.parseResult.value as RoboMLProgram;
+    const scene = new BaseScene(); 
+    
+    const interpreter = new RoboMLInterpreter(scene.robot);
+    
+    interpreter.visitRoboMLProgram(model as any); 
+
+    connection.sendNotification("custom/executionResult", scene);
+});
+
+connection.onNotification('custom/validate', async (uri: string) => {
+    const document = getDocument(uri);
+    
+    if (!document) {
+        connection.sendNotification('custom/validationResult', { status: 'error', message: "Document introuvable (interne)." });
+        return;
+    }
+
+    if (document.diagnostics && document.diagnostics.filter(d => d.severity === 1).length > 0) {
+        connection.sendNotification('custom/validationResult', { 
+            status: 'error', 
+            message: "Syntaxe invalide. Corrigez les erreurs rouges avant de vérifier les types." 
+        });
+        return;
+    }
+
+    const model = document.parseResult.value as RoboMLProgram;
+    const typeChecker = new RoboMLTypeChecker();
+
+    try {
+        typeChecker.visitRoboMLProgram(model as any);
         
-        const resultScene = interpreter.visitRoboMLProgram(model as VisitorRoboMLProgram);
-
-        connection.sendNotification("custom/executionResult", resultScene);
+        connection.sendNotification('custom/validationResult', { status: 'ok', message: "Code Valide ! Tout est cohérent." });
+    } catch (e) {
+        const errorMessage = e instanceof Error ? e.message : "Erreur inconnue";
+        connection.sendNotification('custom/validationResult', { status: 'error', message: errorMessage });
     }
 });
