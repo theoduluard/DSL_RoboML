@@ -1,5 +1,5 @@
 import { ValidationAcceptor, ValidationChecks, AstUtils } from 'langium';
-import type { RoboMLAstType, Func, EntryFunc, VarDecl, Parameter, VarCallExpr, Declaration, FuncCall, RoboMLProgram, If, Loop, Statement, Expression, VarAssign, Return, CallStmt } from './generated/ast.js';
+import type { RoboMLAstType, Func, EntryFunc, VarDecl, Parameter, VarCallExpr, Declaration, FuncCall, RoboMLProgram, If, Loop, Statement, Expression, VarAssign, Return, CallStmt, Clock, Unclock } from './generated/ast.js';
 import type { RoboMLServices } from './robo-ml-module.js';
 import { DiagnosticTag } from 'vscode-languageserver-types';
 
@@ -17,17 +17,30 @@ export function registerValidationChecks(services: RoboMLServices) {
             validator.checkUnusedParameters,
             validator.checkDeadCode,
             validator.checkUniqueFunctionName,
-            validator.checkUninitializedVariables
+            validator.checkUninitializedVariables,
+            validator.checkFunctionHasReturn
         ],
         EntryFunc: [validator.checkUnusedVariables, validator.checkDeadCode,
         validator.checkUninitializedVariables],
         If: validator.checkDeadCode,
         Loop: validator.checkDeadCode,
-        VarDecl: [validator.checkUniqueVariableName, validator.checkVariableAssignmentType],
+        VarDecl: [validator.checkUniqueVariableName, validator.checkVariableAssignmentType, validator.checkSelfReferenceInDeclaration],
         Parameter: validator.checkUniqueParameterName,
         Return: validator.checkReturnType,
         FuncCall: validator.checkFunctionCallArguments,
-        CallStmt: validator.checkUnusedReturnValue
+        CallStmt: validator.checkUnusedReturnValue,
+        Clock: validator.checkClockRotationType,
+        Unclock: validator.checkClockRotationType,
+        OrOp: validator.checkBinaryOperationTypes,
+        AndOp: validator.checkBinaryOperationTypes,
+        EqualOp: validator.checkBinaryOperationTypes,
+        DiffOp: validator.checkBinaryOperationTypes,
+        SupOp: validator.checkBinaryOperationTypes,
+        InfOp: validator.checkBinaryOperationTypes,
+        PlusOp: validator.checkBinaryOperationTypes,
+        MinusOp: validator.checkBinaryOperationTypes,
+        MultOp: validator.checkBinaryOperationTypes,
+        DivOp: validator.checkBinaryOperationTypes,
     };
     registry.register(checks, validator);
 }
@@ -424,6 +437,101 @@ export class RoboMLValidator {
                 node: callStmt,
                 property: 'funcCall'
             });
+        }
+    }
+
+    checkSelfReferenceInDeclaration(varDecl: VarDecl, accept: ValidationAcceptor): void {
+        if (!varDecl.expression) return;
+
+        const nodesToCheck = [varDecl.expression, ...AstUtils.streamAllContents(varDecl.expression)];
+
+        for (const node of nodesToCheck) {
+            if (node.$type === 'VarCallExpr') {
+                const call = node as VarCallExpr;
+                if (call.declaration?.ref === varDecl) {
+                    accept('error', `Cannot use variable '${varDecl.name}' in its own initialization.`, {
+                        node: call,
+                        property: 'declaration'
+                    });
+                }
+            }
+        }
+    }
+
+    /**
+     * Garantit qu'une fonction typée (number ou boolean) contient bien un return.
+     */
+    checkFunctionHasReturn(func: Func, accept: ValidationAcceptor): void {
+        const type = func.type?.$type;
+
+        // Si le type est VoidType ou non défini, aucune vérification nécessaire ici
+        if (!type || type === 'VoidType') {
+            return;
+        }
+
+        const expectedTypeName = type === 'NumberType' ? 'number' : 'boolean';
+
+        // On récupère tous les statements de type Return dans le corps de la fonction
+        const allReturns = AstUtils.streamAllContents(func).filter(n => n.$type === 'Return').toArray() as Return[];
+
+        if (allReturns.length === 0) {
+            accept('error', `A function of type '${expectedTypeName}' must return a value.`, {
+                node: func,
+                property: 'type'
+            });
+        }
+
+        // Optionnel : Vous pouvez aussi vérifier que chaque 'Return' trouvé possède bien une expression.
+        for (const ret of allReturns) {
+            if (!ret.expression) {
+                accept('error', `Return statement must return a value of type '${expectedTypeName}'.`, {
+                    node: ret
+                });
+            }
+        }
+    }
+
+    /**
+     * Vérifie que les commandes de rotation reçoivent une expression numérique.
+     */
+    checkClockRotationType(node: Clock | Unclock, accept: ValidationAcceptor): void {
+        const actualType = this.inferType(node.expression);
+        if (actualType !== 'number' && actualType !== 'unknown') {
+            accept('error', `Rotation angle must be a 'number', but found '${actualType}'.`, {
+                node: node,
+                property: 'expression'
+            });
+        }
+    }
+
+    /**
+     * Vérifie que les deux côtés d'une opération binaire ont le même type.
+     * Exemple: count > 1 (number vs number) OK, count > true (number vs boolean) ERROR.
+     */
+    checkBinaryOperationTypes(node: any, accept: ValidationAcceptor): void {
+        // On récupère les expressions gauche et droite (communes à tous vos types d'Op)
+        const leftExpr = node.leftExpr as Expression;
+        const rightExpr = node.rightExpr as Expression;
+
+        if (!leftExpr || !rightExpr) return;
+
+        const leftType = this.inferType(leftExpr);
+        const rightType = this.inferType(rightExpr);
+
+        if (leftType !== 'unknown' && rightType !== 'unknown' && leftType !== rightType) {
+            accept('error', `Type mismatch: Cannot compare or operate between '${leftType}' and '${rightType}'.`, {
+                node: node
+            });
+        }
+
+        // Optionnel : Forcer les opérateurs arithmétiques (+, -, *, /) à n'accepter que des numbers
+        const arithmeticOps = ['PlusOp', 'MinusOp', 'MultOp', 'DivOp'];
+        if (arithmeticOps.includes(node.$type)) {
+            if (leftType === 'boolean' || rightType === 'boolean') {
+                accept('error', `Arithmetic operations are only allowed on 'number'.`, {
+                    node: node
+                });
+            }
         }
     }
 

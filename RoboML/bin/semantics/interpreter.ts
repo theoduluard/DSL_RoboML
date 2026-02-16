@@ -108,9 +108,8 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     visitControlStruct(node: ControlStruct): any { return undefined; }
 
     visitLoop(node: Loop): any {
-        // Attention aux boucles infinies : on pourrait ajouter un garde-fou (max itérations)
         let safeGuard = 0;
-        while (node.expression.accept(this) === true && safeGuard < 10000) {
+        while (node.expression.accept(this) === true && safeGuard <= 10000) {
             for (const stmt of node.body) {
                 stmt.accept(this);
             }
