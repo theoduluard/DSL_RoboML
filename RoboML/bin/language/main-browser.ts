@@ -3,9 +3,7 @@ import { startLanguageServer } from 'langium/lsp';
 import { BrowserMessageReader, BrowserMessageWriter, createConnection } from 'vscode-languageserver/browser.js';
 import { createRoboMLServices } from './robo-ml-module.js';
 import { RoboMLProgram } from './generated/ast.js';
-import { Robot } from '../../interpreter/src/web/simulator/entities.js';
 import { BaseScene } from '../../interpreter/src/web/simulator/scene.js';
-import { Vector } from '../../interpreter/src/web/simulator/utils.js';
 import { RoboMLInterpreter } from '../semantics/interpreter.js';
 import { RoboMLProgram as VisitorRoboMLProgram } from '../semantics/robo-ml-visitor.js';
 
