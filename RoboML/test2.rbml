@@ -1,0 +1,27 @@
+let number getSafetyBuffer(number baseDist, boolean multiplier) {
+    var number buffer = 0
+    If multiplier {
+        buffer = baseDist * 2
+    } Else {
+        buffer = baseDist + 5
+    }
+    Return buffer
+}
+
+let void entry() {
+    var number speed = 100
+    var number safeLimit = getSafetyBuffer(10, true)
+    
+    setSpeed(speed in mm)
+
+    Loop true {
+        var number dist = getDistance() in cm
+        
+        If dist > safeLimit {
+            Forward 50 in cm
+        } Else {
+            Backward 20 in cm
+            Clock 90
+        }
+    }
+}
