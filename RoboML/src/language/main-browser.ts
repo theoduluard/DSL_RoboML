@@ -32,17 +32,8 @@ connection.onNotification("custom/execute", async (uri: string) => {
     const model = getModelFromUri(uri);
     if (model) {
         const scene = new BaseScene(); 
-        
-        const robot = new Robot(
-            new Vector(1000, 1000), 
-            new Vector(200, 200), 
-            0, 
-            5,
-            scene
-        );
-        scene.robot = robot;
 
-        const interpreter = new RoboMLInterpreter(robot);
+        const interpreter = new RoboMLInterpreter(scene.robot);
         
         const resultScene = interpreter.visitRoboMLProgram(model as VisitorRoboMLProgram);
 

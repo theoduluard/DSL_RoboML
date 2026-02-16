@@ -93,7 +93,7 @@
     "activationEvents": [
         "onLanguage:robo-ml"
     ],
-    "main": "./out/extension/main.cjs",
+    "main": "./out/src/extension/main.cjs",
     "bin": {
         "robo-ml-cli": "./bin/cli.js"
     }

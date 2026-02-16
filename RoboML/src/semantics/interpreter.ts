@@ -275,7 +275,6 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     }
 
     visitTimeGetter(node: TimeGetter): any {
-        console.log(Date.now());
         return Date.now();
     }
 

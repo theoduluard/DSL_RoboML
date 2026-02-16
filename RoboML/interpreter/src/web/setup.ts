@@ -33,25 +33,8 @@ export function setup(client: MonacoLanguageClient, uri: string) {
         setupSimulator(scene);
     });
 
-    // Received when the server has finished validating/checking
-    const receiveValidationResult = (async (result: any) => {
-        // You can send a custom notification from server with "errors" array
-        // For now, let's assume result contains an 'errors' array
-        const errors = result.errors || []; 
-        
-        if(errors.length > 0){
-            const modal = document.getElementById("errorModal")! as HTMLElement;
-            modal.style.display = "block";
-        } else {
-            const modal = document.getElementById("validModal")! as HTMLElement;
-            modal.style.display = "block";
-        }
-    });
-
-    // --- 2. Simulator Setup ---
 
     function setupSimulator(scene: Scene) {
-        // Clear previous entities if needed
         win.entities = []; 
 
         const wideSide = Math.max(scene.size.x, scene.size.y);
@@ -82,24 +65,9 @@ export function setup(client: MonacoLanguageClient, uri: string) {
         );
     }
 
-    // --- 3. Wire up Listeners ---
 
-    // Listen for the "Hello" response
     client.onNotification('custom/hello', hello);
-
-    // Listen for the "Execution Result" containing the Scene data
-    // Important: Your server must send this notification after interpreting!
     client.onNotification('custom/executionResult', receiveExecutionResult);
-
-    // --- 4. Wire up UI Buttons (Send to Server) ---
-
-    // When user clicks "Hello" button (if exists)
     win.hello = () => client.sendNotification('custom/hello');
-
-    // When user clicks "Run" / "Execute"
-    // We send the URI to the server so it knows which file to interpret
     win.execute = () => client.sendNotification('custom/execute', uri);
-
-    // When user clicks "Verify" (optional)
-    // win.verify = () => client.sendNotification('custom/validate', uri);
 }

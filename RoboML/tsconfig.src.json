@@ -2,10 +2,11 @@
     "extends": "./tsconfig.json",
     "compilerOptions": {
         "noEmit": false,
-        "rootDir": "src",
+        "rootDir": ".",
     },
     "include": [
-      "src/**/*.ts"
+      "src/**/*.ts",
+      "interpreter"
     ]
   }
   
