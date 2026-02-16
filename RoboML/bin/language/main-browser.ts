@@ -33,17 +33,19 @@ connection.onNotification("custom/execute", async (uri: string) => {
 
     const model = document.parseResult.value as RoboMLProgram;
     const scene = new BaseScene(); 
-    
     const interpreter = new RoboMLInterpreter(scene.robot);
     
     try{
         interpreter.visitRoboMLProgram(model as any); 
-        connection.sendNotification("custom/executionResult", scene);
+        connection.sendNotification("custom/executionResult", {
+            status: 'ok',
+            response: scene
+        });
     }
     catch (e){
         connection.sendNotification("custom/executionResult", {
             status: 'error',
-            message: "Stack overflow. Check loops and recursions before launching again."
+            response: 'Stack overflow. Check loops and recursions before launching again.'
         });
     }
     
@@ -60,7 +62,7 @@ connection.onNotification('custom/validate', async (uri: string) => {
     if (document.diagnostics && document.diagnostics.filter(d => d.severity === 1).length > 0) {
         connection.sendNotification('custom/validationResult', { 
             status: 'error', 
-            message: "Invalid syntax. Please correct type errors before verifying again." 
+            message: "Invalid syntax. Please correct type and grammar errors before verifying again." 
         });
         return;
     }

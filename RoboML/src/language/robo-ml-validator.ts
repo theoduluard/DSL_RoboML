@@ -464,14 +464,12 @@ export class RoboMLValidator {
     checkFunctionHasReturn(func: Func, accept: ValidationAcceptor): void {
         const type = func.type?.$type;
 
-        // Si le type est VoidType ou non défini, aucune vérification nécessaire ici
         if (!type || type === 'VoidType') {
             return;
         }
 
         const expectedTypeName = type === 'NumberType' ? 'number' : 'boolean';
 
-        // On récupère tous les statements de type Return dans le corps de la fonction
         const allReturns = AstUtils.streamAllContents(func).filter(n => n.$type === 'Return').toArray() as Return[];
 
         if (allReturns.length === 0) {
@@ -481,7 +479,6 @@ export class RoboMLValidator {
             });
         }
 
-        // Optionnel : Vous pouvez aussi vérifier que chaque 'Return' trouvé possède bien une expression.
         for (const ret of allReturns) {
             if (!ret.expression) {
                 accept('error', `Return statement must return a value of type '${expectedTypeName}'.`, {
@@ -509,7 +506,6 @@ export class RoboMLValidator {
      * Exemple: count > 1 (number vs number) OK, count > true (number vs boolean) ERROR.
      */
     checkBinaryOperationTypes(node: any, accept: ValidationAcceptor): void {
-        // On récupère les expressions gauche et droite (communes à tous vos types d'Op)
         const leftExpr = node.leftExpr as Expression;
         const rightExpr = node.rightExpr as Expression;
 
@@ -524,7 +520,6 @@ export class RoboMLValidator {
             });
         }
 
-        // Optionnel : Forcer les opérateurs arithmétiques (+, -, *, /) à n'accepter que des numbers
         const arithmeticOps = ['PlusOp', 'MinusOp', 'MultOp', 'DivOp'];
         if (arithmeticOps.includes(node.$type)) {
             if (leftType === 'boolean' || rightType === 'boolean') {
