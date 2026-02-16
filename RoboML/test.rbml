@@ -1,0 +1,40 @@
+let number calculateDist(number val, boolean mode) {
+    var number res = 0
+    If mode {
+        res = val * 2
+    } Else {
+        res = val / 2
+    }
+    Return res
+}
+ 
+let void entry() {
+    var number speed = 5
+    var boolean isActive = true
+    var number obstacle = 0
+    setSpeed(speed in mm)
+ 
+    obstacle = getDistance() in m
+ 
+    If obstacle < 10 or isActive == true {
+        Forward 100 in cm
+        Left 90 in cm
+    } Else {
+        Backward 1 in m
+        Right 45 in cm
+    }
+ 
+    var number start = getTimestamp()
+    var number now = start
+ 
+    Loop now < start + 1000 {
+        Clock 10
+        Unclock 5
+        var number delta = calculateDist(10, false)
+        now = getTimestamp()
+    }
+    var number complexCalc = (5 + 2) * 3 - 1
+    If complexCalc != 20 and obstacle > 5 {
+        Return
+    }
+}
