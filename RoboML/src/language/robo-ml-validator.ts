@@ -17,7 +17,8 @@ export function registerValidationChecks(services: RoboMLServices) {
             validator.checkUnusedParameters,
             validator.checkDeadCode,
             validator.checkUniqueFunctionName,
-            validator.checkUninitializedVariables
+            validator.checkUninitializedVariables,
+            validator.checkFunctionHasReturn
         ],
         EntryFunc: [validator.checkUnusedVariables, validator.checkDeadCode,
         validator.checkUninitializedVariables],
@@ -441,6 +442,39 @@ export class RoboMLValidator {
                         property: 'declaration'
                     });
                 }
+            }
+        }
+    }
+
+    /**
+     * Garantit qu'une fonction typée (number ou boolean) contient bien un return.
+     */
+    checkFunctionHasReturn(func: Func, accept: ValidationAcceptor): void {
+        const type = func.type?.$type;
+
+        // Si le type est VoidType ou non défini, aucune vérification nécessaire ici
+        if (!type || type === 'VoidType') {
+            return;
+        }
+
+        const expectedTypeName = type === 'NumberType' ? 'number' : 'boolean';
+
+        // On récupère tous les statements de type Return dans le corps de la fonction
+        const allReturns = AstUtils.streamAllContents(func).filter(n => n.$type === 'Return').toArray() as Return[];
+
+        if (allReturns.length === 0) {
+            accept('error', `A function of type '${expectedTypeName}' must return a value.`, {
+                node: func,
+                property: 'type'
+            });
+        }
+
+        // Optionnel : Vous pouvez aussi vérifier que chaque 'Return' trouvé possède bien une expression.
+        for (const ret of allReturns) {
+            if (!ret.expression) {
+                accept('error', `Return statement must return a value of type '${expectedTypeName}'.`, {
+                    node: ret
+                });
             }
         }
     }
