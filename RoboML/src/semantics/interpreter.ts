@@ -54,7 +54,6 @@ export class RoboMLInterpreter implements RoboMLVisitor {
                 return this.scopeStack[i].get(name);
             }
         }
-        // Valeur par défaut (0) au lieu de crash pour éviter de bloquer le simu sur une erreur runtime
         console.warn(`Variable ${name} not found, returning 0`);
         return 0;
     }
@@ -187,29 +186,29 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     }
 
     visitLeft(node: Left): any {
-        const angle = node.expression.accept(this);
-        // On suppose que turn prend des degrés
-        this.robot.turn(angle); 
+        const dist = node.expression.accept(this);
+        this.robot.side(dist); 
     }
 
     visitRight(node: Right): any {
-        const angle = node.expression.accept(this);
-        this.robot.turn(-angle); 
+        const dist = node.expression.accept(this);
+        this.robot.side(-dist); 
     }
 
     visitSpeedSetter(node: SpeedSetter): any {
         const speed = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
-        // Ajustement : conversion grossière, 1 unité simu ≈ 1 cm
         this.robot.speed = speed * unitFactor;
     }
 
     visitClock(node: Clock): any { 
-        this.robot.turn(90); 
+        const angle = node.expression.accept(this);
+        this.robot.turn(angle); 
     } 
 
-    visitUnclock(node: Unclock): any { 
-        this.robot.turn(-90);
+    visitUnclock(node: Unclock): any {
+        const angle = node.expression.accept(this);
+        this.robot.turn(-angle);
     }
 
     // ==========================================
@@ -251,17 +250,13 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     visitSensorExpr(node: SensorExpr): any { return undefined; }
 
     visitObstacleDistanceGetter(node: ObstacleDistanceGetter): any {
-        // 1. Obtenir le rayon du capteur
         const ray = this.robot.getRay();
         let minDistance = Infinity;
 
-        // 2. Vérifier les collisions avec les entités de la scène
         if (this.robot.scene && this.robot.scene.entities) {
             for (const entity of this.robot.scene.entities) {
-                // intersect retourne un tableau de Vector
                 const intersections = entity.intersect(ray);
                 for (const point of intersections) {
-                    // Calcul de la distance euclidienne entre le robot et le point d'impact
                     const dist = Math.sqrt(
                         Math.pow(point.x - this.robot.pos.x, 2) + 
                         Math.pow(point.y - this.robot.pos.y, 2)
@@ -273,17 +268,14 @@ export class RoboMLInterpreter implements RoboMLVisitor {
             }
         }
 
-        // Si rien n'est détecté, on renvoie une grande distance (ex: 10m en cm)
         if (minDistance === Infinity) minDistance = 1000;
 
-        // 3. Convertir dans l'unité demandée
-        // Si la distance interne est en cm (100) et qu'on veut des m (factor 100)
-        // Résultat = 100 / 100 = 1m.
         const unitFactor = node.distanceUnit.accept(this);
         return minDistance / unitFactor; 
     }
 
     visitTimeGetter(node: TimeGetter): any {
+        console.log(Date.now());
         return Date.now();
     }
 
