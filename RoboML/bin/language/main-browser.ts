@@ -36,23 +36,31 @@ connection.onNotification("custom/execute", async (uri: string) => {
     
     const interpreter = new RoboMLInterpreter(scene.robot);
     
-    interpreter.visitRoboMLProgram(model as any); 
-
-    connection.sendNotification("custom/executionResult", scene);
+    try{
+        interpreter.visitRoboMLProgram(model as any); 
+        connection.sendNotification("custom/executionResult", scene);
+    }
+    catch (e){
+        connection.sendNotification("custom/executionResult", {
+            status: 'error',
+            message: "Stack overflow. Check loops and recursions before launching again."
+        });
+    }
+    
 });
 
 connection.onNotification('custom/validate', async (uri: string) => {
     const document = getDocument(uri);
     
     if (!document) {
-        connection.sendNotification('custom/validationResult', { status: 'error', message: "Document introuvable (interne)." });
+        connection.sendNotification('custom/validationResult', { status: 'error', message: "File not found." });
         return;
     }
 
     if (document.diagnostics && document.diagnostics.filter(d => d.severity === 1).length > 0) {
         connection.sendNotification('custom/validationResult', { 
             status: 'error', 
-            message: "Syntaxe invalide. Corrigez les erreurs rouges avant de vérifier les types." 
+            message: "Invalid syntax. Please correct type errors before verifying again." 
         });
         return;
     }
@@ -62,8 +70,7 @@ connection.onNotification('custom/validate', async (uri: string) => {
 
     try {
         typeChecker.visitRoboMLProgram(model as any);
-        
-        connection.sendNotification('custom/validationResult', { status: 'ok', message: "Code Valide ! Tout est cohérent." });
+        connection.sendNotification('custom/validationResult', { status: 'ok', message: "Valid types and code." });
     } catch (e) {
         const errorMessage = e instanceof Error ? e.message : "Erreur inconnue";
         connection.sendNotification('custom/validationResult', { status: 'error', message: errorMessage });

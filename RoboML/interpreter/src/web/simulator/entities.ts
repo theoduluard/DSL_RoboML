@@ -37,11 +37,9 @@ export class Robot implements Entities{
         const step = angle > 0 ? 1 : -1;
         const absAngle = Math.abs(angle);
 
-        // On simule la rotation degré par degré pour l'animation
         for (let i = 0; i < absAngle; i++) {
             this.rad += step * (Math.PI / 180);
             
-            // Mise à jour du temps et enregistrement de l'état
             this.scene.time += 1;
             this.scene.timestamps.push(new Timestamp(this.scene.time, this));
         }
@@ -56,18 +54,14 @@ export class Robot implements Entities{
         const direction = dist >= 0 ? 1 : -1;
         const totalDist = Math.abs(dist);
         
-        // On boucle tant qu'on n'a pas parcouru toute la distance
         while (travelled < totalDist) {
-            // On ne dépasse pas la distance restante si (speed > reste)
             const stepSize = Math.min(this.speed, totalDist - travelled);
             
-            // Calcul du vecteur de déplacement
             const vec = Vector.fromAngle(this.rad, stepSize * direction);
             this.pos = this.pos.plus(vec);
             
             travelled += stepSize;
             
-            // Enregistrement de l'étape pour le replay
             this.scene.time += 1;
             this.scene.timestamps.push(new Timestamp(this.scene.time, this));
         }
@@ -81,13 +75,11 @@ export class Robot implements Entities{
         let travelled = 0;
         const direction = dist >= 0 ? 1 : -1;
         const totalDist = Math.abs(dist);
-        // Angle perpendiculaire : +90 degrés (PI/2 radians)
         const sideAngle = this.rad + (Math.PI / 2);
 
         while (travelled < totalDist) {
             const stepSize = Math.min(this.speed, totalDist - travelled);
             
-            // On utilise l'angle décalé de 90°
             const vec = Vector.fromAngle(sideAngle, stepSize * direction);
             this.pos = this.pos.plus(vec);
             
@@ -99,7 +91,6 @@ export class Robot implements Entities{
     }
 
     getRay(){
-        // Rayon pour les capteurs (ex: lidar) projeté devant le robot
         return new Ray(this.pos, Vector.fromAngle(this.rad, 10000).scale(-1));
     }
 }
@@ -108,10 +99,7 @@ export class Timestamp extends Robot{
     time:number;
 
     constructor(time:number, robot:Robot){
-        // Copie des propriétés physiques du robot à un instant T
         super(robot.pos.scale(1), robot.size.scale(1), robot.rad, robot.speed, robot.scene);
-        // On écrase le rad car le constructeur attend des degrés mais robot.rad est déjà en radians
-        // Note: super() convertit en radians, donc on remet la valeur brute
         this.rad = robot.rad; 
         this.time = time;
     }
