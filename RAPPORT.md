@@ -47,12 +47,44 @@
 
 NB : Type checking is not executed at this step. See [validator](#validator) and [type-checking visitor](#type-checking-visitor) sections.
 
-## AST example 
+## AST example
+
+For the following code (The following syntax is not contratual): 
+
+```c
+// Auxiliar fonction with parameters and return type
+function emergency(number speed) boolean {
+    setSpeed(speed m)
+    Backward(50 cm)
+    Clock(180)
+    return true
+}
+
+// Main Function starts here
+var time = getTime()
+var dist = getDistance()
+
+setSpeed(10 cm)
+
+loop (dist < 100 and time > 0) {
+    dist = getDistance()
+    
+    if (dist < 10) {
+        emergency(20)
+    } else {
+        Forward(dist / 2)
+    }
+    
+    time = getTime()
+}
+```
+
+Here is the AST :
 
 ```
 RoboMLProgram
  ├── Func (name: "emergency", type: BooleanType)
- │    ├── Parameter (name: "speed")
+ │    ├── Parameter (name: "speed", type: number)
  │    ├── Statement: SpeedSetter
  │    │    ├── expression: VarCallExpr (ref: "speed")
  │    │    └── unit: Meters
@@ -92,7 +124,7 @@ RoboMLProgram
                 │    ├── thenBody
                 │    │    └── CallStmt
                 │    │         └── FuncCall ("emergency")
-                │    │              └── params: NumberConst (20)
+                │    │              └── params:         NumberConst (20)
                 │    └── elseBody
                 │         └── Forward
                 │              └── expression: DivOp (/)
@@ -161,8 +193,6 @@ graph TD
     IfStmt -->|else| MoveFwd
     MoveFwd -->|dist| DivExpr
 ```
-
-NB: We will use this code throughout this report.
 
 ## Concrete Syntax
 
