@@ -1,6 +1,7 @@
 # Labs on Domain-Specific Languages (DSL)
 
-
+> [!note]
+> A project report detailing our choices and the language structure has been provided [here](./RAPPORT.md).
 
 These lab sessions are to be realized in groups of two.
 
