@@ -50,8 +50,8 @@ NB : Type checking is not executed at this step. See [validator](#validator) and
 ## AST example 
 
 ```
-RoboML
- ├── Function (name: "emergency", type: BooleanType)
+RoboMLProgram
+ ├── Func (name: "emergency", type: BooleanType)
  │    ├── Parameter (name: "speed")
  │    ├── Statement: SpeedSetter
  │    │    ├── expression: VarCallExpr (ref: "speed")
@@ -64,7 +64,7 @@ RoboML
  │    └── Statement: Return
  │         └── expression: BooleanConst (true)
  │
- └── EntryFunction
+ └── EntryFunc
       ├── Statement: VarDecl (name: "time")
       │    └── expression: TimeGetter
       ├── Statement: VarDecl (name: "dist")
@@ -105,10 +105,10 @@ RoboML
 
 ```mermaid
 graph TD
-    Root[RoboML]
+    Root[RoboMLProgram]
     
     %% --- Function Definition ---
-    Func[Function: emergency]
+    Func[Func: emergency]
     Param[Parameter: speed]
     
     FuncStmt1[SpeedSetter]
@@ -121,7 +121,7 @@ graph TD
     Func --> FuncStmt1 & FuncStmt2 & FuncStmt3 & FuncStmt4
     
     %% --- Entry Function ---
-    Entry[EntryFunction]
+    Entry[EntryFunc]
     Root --> Entry
     
     %% Declarations
@@ -165,6 +165,9 @@ graph TD
 NB: We will use this code throughout this report.
 
 ## Concrete Syntax
+
+
+
 
 ## Validator
 
