@@ -40,10 +40,10 @@
         - ``ComparisonExpr:`` Comparisons (``EqualOp``, ``DiffOp``, ``SupOp`` (>), ``InfOp`` (<)). They take number types expression and return boolean typed expression.
 
 - Types and Units
-    - **Type** : Base class for types.
-        - **VoidType** : Used for functions returning nothing (especially EntryFunc).
-        - **Datatype** : Types carrying data (NumberType, BooleanType). 
-    - **DistanceUnit** : Units of measurement (**Meters**, **Centimeters**, **Millimeters**).
+    - ``Type`` : Base class for types.
+        - ``VoidType`` : Used for functions returning nothing (especially EntryFunc).
+        - ``Datatype`` : Types carrying data (NumberType, BooleanType). 
+    - ``DistanceUnit`` : Units of measurement (``Meters``, ``Centimeters``, ``Millimeters``).
 
 NB : Type checking is not executed at this step. See [validator](#validator) and [type-checking visitor](#type-checking-visitor) sections.
 
