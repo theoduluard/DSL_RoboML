@@ -280,15 +280,161 @@ graph TD
 
 ## Concrete Syntax
 
+![](./images/RoboMLProgram.png)
+![](./images/EntryFunc.png)
+![](./images/Func.png)
+![](./images/Parameter.png)
+
+### Statement
+
+![](./images/Statement.png)
+![](./images/Return.png)
+![](./images/VarDecl.png)
+![](./images/VarAssign.png)
+![](./images/SpeedSetter.png)
+![](./images/If.png)
+![](./images/Loop.png)
+![](./images/SpeedSetter.png)
+![](./images/Unclock.png)
+![](./images/Clock.png)
+![](./images/Left.png)
+![](./images/Right.png)
+![](./images/Forward.png)
+![](./images/Backward.png)
+![](./images/CallStmt.png)
 
 
+### Expressions
+
+#### Operations
+
+To avoid **left recursion** and to apply **operation priority** such as (from best priority to worse):
+1. Atomic expression (``5``, ``false``, ``square()``, ``x``, ``getDistance() in cm``, ``getTimestamp()``)
+2. Multiplicative expression (``*``, ``/``)
+3. Additive expression (``+``, ``-``)
+4. Comparision expression (``>``, ``<``)
+5. Equality expression (``==``, ``!=`` )
+6. And expression
+7. Or expression
+
+![](./images/Expression.png)
+![](./images/OrExpression.png)
+![](./images/AndExpression.png)
+![](./images/EqualityExpression.png)
+![](./images/ComparisonExpression.png)
+![](./images/AdditiveExpression.png)
+![](./images/MultExpression.png)
+![](./images/AtomicExpression.png)
+
+![](./images/TimeGetter.png)
+![](./images/ObstacleDistanceGetter.png)
+![](./images/FuncCall.png)
+![](./images/VarCallExpr.png)
+![](./images/Declaration.png)
+
+#### Constants
+
+![](./images/NumberConst.png)
+![](./images/BooleanConst.png)
+
+### Type and units
+
+![](./images/Type.png)
+![](./images/VoidType.png)
+![](./images/Datatype.png)
+![](./images/NumberType.png)
+![](./images/BooleanType.png)
+
+![](./images/DistanceUnit.png)
+![](./images/Meters.png)
+![](./images/Centimeters.png)
+![](./images/Millimeters.png)
+
+![](./images/EInt.png)
+![](./images/EBoolean.png)
+![](./images/EString.png)
 
 ## Validator
 
+The RoboML validator implements a robust set of checks to ensure program correctness and safety. These checks are categorized by their scope and purpose.
+
+### Naming & Uniqueness Constraints
+- **Unique Function Names :** Ensures that no two functions share the same name within the program to avoid conflicts.
+
+- **Unique Variable Names :** Verifies that a variable name is unique within its scope (e.g., function, loop, or conditional block) and does not shadow function parameters.
+
+- **Unique Parameter Names :** Checks that all parameter names within a single function definition are distinct.
+
+- **Naming Convention :** Warns if a function name does not start with a lowercase letter, encouraging standard camelCase naming conventions.
+
+### Dead Code & Unused Elements
+- **Unused Functions:** Identifies functions that are defined but never called in the program.
+
+- **Unused Variables:** Detects variables that are declared but never referenced.
+
+- **Unused Parameters:** Flags function parameters that are never used within the function body.
+
+- **Dead Code Detection:** Warns about unreachable statements following a return instruction in functions, loops, or conditional blocks.
+
+- **Unused Return Values:** Alerts when a function that returns a value (number or boolean) is called as a standalone statement without assigning or using its result.
+
+### Type Safety & Logic
+
+- **Variable Assignment Types:** Ensures that the value assigned to a variable matches its declared type (e.g., assigning a boolean to a number variable is flagged as an error).
+
+- **Return Type Consistency:** Verifies that a return statement matches the function's declared return type (void, number, or boolean).
+
+- **Binary Operation Compatibility:** Checks that operations (like +, -, >, ==, &&) are performed on compatible types (e.g., preventing number + boolean).
+
+- **Arithmetic Constraints:** Restricts arithmetic operations (+, -, *, /) to numerical operands only.
+
+- **Rotation Angle Type:** Ensures that Clock and Unclock commands receive a numerical expression for the rotation angle.
+
+### Control Flow & Initialization
+
+- **Function Return Requirement:** Errors if a non-void function (typed as number or boolean) lacks a return statement or returns no value.
+
+- **Uninitialized Variables:** Warns if a variable is used before it has been assigned a value.
+
+- **Self-Reference Check:** Prevents a variable from being used in its own initialization expression (e.g., ``var x = x + 1`` at declaration).
+
+- **Argument Mismatch:** Validates that function calls provide the correct number and types of arguments matching the function definition.
+
 ## Visitors
+
+The Visitor design pattern is used to traverse the Abstract Syntax Tree (AST) of RoboML. This allows us to separate the algorithms (semantic analysis, execution) from the object structure (the AST nodes).
 
 ### Type-checking visitor
 
+The [RoboMLTypeChecker](./RoboML/src/semantics/type-checker.ts) is responsible for semantic validation. Unlike syntactic validation (handled by the grammar), this visitor ensures type consistency:
+
+- Arithmetic operations must use numbers.
+
+- Conditions (if, loop) must use booleans.
+
+- Variables must be assigned values matching their declaration type.
+
+- Function calls must respect the signature (number and types of arguments).
+
 ### Interpreter
 
+The [interpreter](./RoboML/src/semantics/interpreter.ts) executes RoboML code in real-time within the web simulation context. It maintains the program state (variables) and interacts with the Robot entity.
+
+Key implementation details:
+- Scope Stack: A stack of Map objects is used to manage variable scopes (local vs global).
+
+- Robot Interaction: Movement nodes (Forward, Left, etc.) directly call methods on the Robot object.
+
+- Sensors: ObstacleDistanceGetter uses "Raycasting" on the 2D scene to simulate a distance sensor.
+
+- Return Exceptions: A ReturnException is thrown to interrupt the flow of execution when a return statement is encountered.
+
 ### Compiler
+
+The [RoboMLCompiler](./RoboML/src/semantics/compiler.ts) visits the AST and constructs a string representing the equivalent C++ code. It handles:
+
+- Code generation: Translating RoboML constructs (if, loop, move) into C++ syntax.
+
+- Unit Conversion: Converting all distances into a standard unit (e.g., millimeters) for the hardware libraries.
+
+- Boilerplate: Adding necessary headers (#include) and structure (setup, loop).
