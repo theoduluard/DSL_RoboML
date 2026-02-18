@@ -1,182 +1,219 @@
-html,body {
-    background: rgb(33,33,33);
+/* --- RESET & BASE STYLES --- */
+html, body {
+    background: rgb(33, 33, 33);
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     color: white;
     margin: 0;
-}
-h1 {
-    text-align: center;
-}
-footer {
-    text-align: center;
-    color: #444;
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-a:link {
-    color: gray;
-}
-a:visited {
-    color: lightskyblue;
-}
-/* for monaco */
-.wrapper {
-    padding: 0 5%;
-}
-#monaco-editor-root {
-    height: calc(100vh - 7.5rem - 70px);
+    padding: 0;
+    height: 100%; /* Important pour que l'app prenne tout l'écran */
 }
 
-html,body {
-    background: rgb(33,33,33);
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    color: white;
-    margin: 0;
-}
 h1 {
     text-align: center;
-}
-footer {
-    text-align: center;
-    color: #444;
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
+    margin: 10px 0;
+    font-size: 1.5rem;
 }
 
-/* for monaco */
-.wrapper {
+footer {
+    text-align: center;
+    color: #888; /* Légèrement plus clair pour lisibilité sur fond noir */
+    font-size: 0.9rem;
+    padding: 10px;
+    margin-top: auto; /* Pousse le footer vers le bas */
+}
+
+a:link { color: gray; }
+a:visited { color: lightskyblue; }
+
+/* --- BUTTONS TOOLBAR --- */
+#buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* INDISPENSABLE: Permet aux boutons de passer à la ligne sur mobile */
+    gap: 10px;       /* Espace entre les boutons */
+    padding: 0 10px; /* Marge sur les bords de l'écran */
+}
+
+.build {
+    /* Responsive Buttons */
+    flex: 1 1 150px; /* Grandissent, rétrécissent, min-largeur 150px */
+    max-width: 300px; /* Ne deviennent pas plus larges que 300px */
+    height: 40px;     /* Un peu plus haut pour le tactile */
+    
+    background: none;
+    border: 2px #fff solid;
+    color: #fff;
+    transition: 0.3s;
+    font-size: 1rem;  /* Ajusté pour mobile */
+    border-radius: 4px;
+    cursor: pointer;
+    
+    /* Centrer le texte */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.build:hover {
+    border-color: #6cf;
+    color: #6cf;
+}
+.build:active {
+    color: #fff;
+    border-color: #fff;
+}
+
+/* --- MAIN LAYOUT (DESKTOP FIRST) --- */
+#page-wrapper {
+    display: flex;
+    flex-direction: row; /* Côte à côte par défaut */
+    width: 100%;
+    max-width: 2000px;
+    margin: 10px auto;
+    height: calc(100vh - 120px); /* Hauteur totale moins le header/footer approx */
+    gap: 10px;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+/* Colonne Gauche: Editeur */
+#page-wrapper .editor {
+    flex: 1; /* Prend 50% de l'espace */
     display: flex;
     flex-direction: column;
+    min-width: 0; /* Empêche le débordement flex */
+    background: #1e1e1e; /* Fond de l'éditeur Monaco */
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.wrapper {
     height: 100%;
     width: 100%;
 }
 
 #monaco-editor-root {
-    flex-grow: 1;
+    height: 100%;
+    width: 100%;
 }
 
-/* for p5.js */
+/* Colonne Droite: Simulateur */
+#page-wrapper .simulator {
+    flex: 1; /* Prend 50% de l'espace */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000; /* Fond noir pour le simulateur */
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
 canvas {
     display: block;
+    max-width: 100%;
+    max-height: 100%;
+    /* Le canvas gardera son aspect ratio mais ne dépassera pas */
 }
 
-#buttons {
-    display: flex;
-    justify-content: center;
-}
-
-.build {
-    display: inline;
-    margin: 8px 10px;
-    width: 300px;
-    height: 30px;
-    background: none;
-    border: 2px #fff solid;
-    color: #fff;
-    transition: 0.3s;
-    font-size: 1.2rem;
-    border-radius: 4px;
-}
-.build:hover {
-    border-color: #6cf;
-    color: #6cf;
-    cursor: pointer;
-}
-.build:active {
-    color: #fff;
-    border-color: #fff;
-} 
-
-#page-wrapper {
-    display: flex;
-    max-width: 2000px;
-    margin: 4px auto;
-    padding: 4px;
-    min-height: 80vh;
-    justify-content: center;
-}
-#page-wrapper .editor {
-    display: flex;
-    width: 45%;
-}
-
-#page-wrapper .simulator {
-    display: flex;
-    width: 55%;
-}
-
-/* Typechecking Modal */
+/* --- MODALS --- */
 .modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
+    display: none;
+    position: fixed;
+    z-index: 1000; /* Toujours au dessus */
     left: 0;
     top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6); /* Un peu plus sombre */
+    backdrop-filter: blur(2px); /* Effet flou moderne */
 }
 
-/* Modal Content/Box */
 .modal-content {
     background-color: #fefefe;
     position: relative;
-    margin: auto;
+    margin: 10% auto; /* 10% du haut */
     padding: 0;
     border: 1px solid #888;
-    width: 80%;
+    width: 90%; /* Responsive width */
+    max-width: 600px;
     box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+    border-radius: 6px;
+    overflow: hidden;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
 }
 
 .modal-header {
-    padding: 2px 16px;
+    padding: 10px 16px;
     color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-#errorModal .modal-header {background-color: #880000;}
-#validModal .modal-header {background-color: #008800;}
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
 
-/* Modal Body */
+#errorModal .modal-header { background-color: #d32f2f; }
+#validModal .modal-header { background-color: #388e3c; }
+
 .modal-body {
-    padding: 2px 16px;
-    color: #222222;
+    padding: 20px 16px;
+    color: #222;
+    line-height: 1.5;
 }
 
-/* The Close Button */
 .close {
-    color: #aaa;
-    float: right;
+    color: rgba(255,255,255,0.8);
     font-size: 28px;
     font-weight: bold;
-}
-
-.error {
-    color: #cb0000;
-}
-
-.close:hover,
-.close:focus {
-    color: black;
-    text-decoration: none;
     cursor: pointer;
-} 
+    line-height: 1;
+}
 
-@media(max-width: 1000px) {
+.close:hover { color: white; }
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Pour Tablettes et Mobiles (moins de 900px) */
+@media(max-width: 900px) {
+    
+    /* On passe le layout principal en colonne */
     #page-wrapper {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        height: auto; /* La hauteur devient automatique, on scrolle */
+        min-height: 0;
     }
-    #page-wrapper .editor,
-    #page-wrapper .simulator
-    {
-        display: block;
-        width: auto;
+
+    /* L'éditeur prend toute la largeur et une hauteur fixe */
+    #page-wrapper .editor {
+        width: 100%;
+        height: 50vh; /* 50% de la hauteur de l'écran */
+        min-height: 300px;
+        margin-bottom: 10px;
     }
-    #fsm-canvas {
-        margin-top: 32px;
+
+    /* Le simulateur prend toute la largeur et une hauteur fixe */
+    #page-wrapper .simulator {
+        width: 100%;
+        height: 40vh; /* 40% de la hauteur de l'écran */
+        min-height: 300px;
     }
-    #page-wrapper {
-        min-height: auto;
+
+    /* Ajustement des boutons */
+    .build {
+        font-size: 0.9rem; /* Texte un peu plus petit */
+        padding: 5px;
     }
+    
+    h1 { font-size: 1.2rem; }
 }

@@ -15,7 +15,6 @@ export const defineUserServices = () => {
 };
 
 export const configureMonacoWorkers = () => {
-    // override the worker factory with your own direct definition
     useWorkerFactory({
         ignoreMapping: true,
         workerLoaders: {
@@ -25,7 +24,6 @@ export const configureMonacoWorkers = () => {
 };
 
 export const configureWorker = (): LanguageClientConfig => {
-    // vite does not extract the worker properly if it is URL is a variable
     const lsWorker = new Worker(new URL('./language/main-browser', import.meta.url), {
         type: 'module',
         name: 'RoboML Language Server'

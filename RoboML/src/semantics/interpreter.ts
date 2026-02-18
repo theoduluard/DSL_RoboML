@@ -206,17 +206,19 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     visitBackward(node: Backward): any {
         const dist = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
-        this.robot.move(-(dist * unitFactor));
+        this.robot.move(-dist * unitFactor);
     }
 
     visitLeft(node: Left): any {
         const dist = node.expression.accept(this);
-        this.robot.side(dist);
+        const unitFactor = node.distanceUnit.accept(this);
+        this.robot.side(dist * unitFactor);
     }
 
     visitRight(node: Right): any {
         const dist = node.expression.accept(this);
-        this.robot.side(-dist);
+        const unitFactor = node.distanceUnit.accept(this);
+        this.robot.side(-dist * unitFactor);
     }
 
     visitSpeedSetter(node: SpeedSetter): any {

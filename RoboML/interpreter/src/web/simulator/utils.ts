@@ -56,16 +56,18 @@ export class Ray {
         for (var i = 0; i < entities.length; i++) {
             let e = entities[i];
             let entityPOI = e.intersect(this);
-            console.log(entityPOI)
-            pois = pois.concat(entityPOI);
+            if(entityPOI) {
+                pois = pois.concat(entityPOI);
+            }
         }
 
         return this.findClosestIntersection(pois);
     }
 
     findClosestIntersection(pois: Vector[]) : Vector | undefined {
-        let idx = 0;
+        let idx = -1;
         let minDist = Infinity;
+        
         if (pois.length > 0) {
             for (var i = 0; i < pois.length; i++) {
                 let d = this.origin.minus(pois[i]).norm();
@@ -74,7 +76,7 @@ export class Ray {
                     idx = i;
                 }
             }
-            return pois[idx];
+            return idx !== -1 ? pois[idx] : undefined;
         } else {
             return undefined;
         }

@@ -29,77 +29,144 @@ export class Robot implements Entities{
         return [] as Vector[];
     }
 
-    /**
-     * Tourne le robot sur place.
-     * Génère une animation fluide en interpolant degré par degré.
-     */
-    turn(angle:number) : void {
-        const step = angle > 0 ? 1 : -1;
-        const absAngle = Math.abs(angle);
+    isColliding(): boolean {
+        const entities = this.scene.entities;
 
-        // On simule la rotation degré par degré pour l'animation
-        for (let i = 0; i < absAngle; i++) {
-            this.rad += step * (Math.PI / 180);
-            
-            // Mise à jour du temps et enregistrement de l'état
-            this.scene.time += 1;
-            this.scene.timestamps.push(new Timestamp(this.scene.time, this));
+        const halfX = this.size.x / 2;
+        const halfY = this.size.y / 2;
+
+        const rLeft = this.pos.x - halfX;
+        const rRight = this.pos.x + halfX;
+        const rTop = this.pos.y - halfY;
+        const rBottom = this.pos.y + halfY;
+
+        for (const entity of entities) {
+            if (entity === this) continue;
+
+            if (entity.type === "Wall") {
+                const p1 = entity.pos;
+                const p2 = entity.size;
+
+                if (this.lineIntersectsRect(p1, p2, rLeft, rTop, rRight, rBottom)) {
+                    return true;
+                }
+            } 
+            else {
+                const eLeft = entity.pos.x;
+                const eRight = entity.pos.x + entity.size.x;
+                const eTop = entity.pos.y;
+                const eBottom = entity.pos.y + entity.size.y;
+
+                const xOverlap = rLeft < eRight && rRight > eLeft;
+                const yOverlap = rTop < eBottom && rBottom > eTop;
+
+                if (xOverlap && yOverlap) {
+                    return true;
+                }
+            }
         }
+        return false;
     }
 
     /**
-     * Avance (dist > 0) ou recule (dist < 0) dans la direction actuelle.
-     * Utilise 'speed' pour déterminer la distance parcourue par 'tick' de simulation.
+     * Helper pour vérifier si une ligne (p1-p2) touche le rectangle du robot
      */
-    move(dist:number) : void {
+    private lineIntersectsRect(p1: Vector, p2: Vector, left: number, top: number, right: number, bottom: number): boolean {
+        if ((p1.x > left && p1.x < right && p1.y > top && p1.y < bottom) ||
+            (p2.x > left && p2.x < right && p2.y > top && p2.y < bottom)) {
+            return true;
+        }
+
+        if (this.lineIntersectsLine(p1, p2, {x: left, y: top}, {x: right, y: top})) return true;
+        if (this.lineIntersectsLine(p1, p2, {x: left, y: bottom}, {x: right, y: bottom})) return true;
+        if (this.lineIntersectsLine(p1, p2, {x: left, y: top}, {x: left, y: bottom})) return true;
+        if (this.lineIntersectsLine(p1, p2, {x: right, y: top}, {x: right, y: bottom})) return true;
+
+        return false;
+    }
+
+    /**
+     * Helper mathématique : Intersection segment-segment standard
+     */
+    private lineIntersectsLine(a1: {x:number, y:number}, a2: {x:number, y:number}, b1: {x:number, y:number}, b2: {x:number, y:number}): boolean {
+        const det = (a2.x - a1.x) * (b2.y - b1.y) - (b2.x - b1.x) * (a2.y - a1.y);
+        if (det === 0) return false;
+
+        const lambda = ((b2.y - b1.y) * (b2.x - a1.x) + (b1.x - b2.x) * (b2.y - a1.y)) / det;
+        const gamma = ((a1.y - a2.y) * (b2.x - a1.x) + (a2.x - a1.x) * (b2.y - a1.y)) / det;
+
+        return (0 < lambda && lambda < 1) && (0 < gamma && gamma < 1);
+    }
+
+    /**
+     * Helper pour enregistrer l'état actuel
+     */
+    private tick() {
+        this.scene.time += 1;
+        this.scene.timestamps.push(new Timestamp(this.scene.time, this));
+    }
+
+    /**
+     * Gère le mouvement et le rebond pour toute les directions.
+     */
+    private applyMovement(moveAngle: number, distance: number): void {        
         let travelled = 0;
-        const direction = dist >= 0 ? 1 : -1;
-        const totalDist = Math.abs(dist);
+        const direction = distance >= 0 ? 1 : -1;
+        const totalDist = Math.abs(distance);
         
-        // On boucle tant qu'on n'a pas parcouru toute la distance
-        while (travelled < totalDist) {
-            // On ne dépasse pas la distance restante si (speed > reste)
-            const stepSize = Math.min(this.speed, totalDist - travelled);
+        while (travelled < totalDist) {            
+            const stepSize = Math.min(this.speed, totalDist - travelled);            
+            const moveVec = Vector.fromAngle(moveAngle, stepSize * direction);            
+            this.pos = this.pos.plus(moveVec);
             
-            // Calcul du vecteur de déplacement
-            const vec = Vector.fromAngle(this.rad, stepSize * direction);
-            this.pos = this.pos.plus(vec);
+            if (this.isColliding()) {
+                this.tick();
+                const recoilStep = 2;
+                const backtrackVec = Vector.fromAngle(moveAngle, recoilStep * -direction);
+                
+                let safety = 0;
+                
+                while (this.isColliding() && safety < 100) {
+                    this.pos = this.pos.plus(backtrackVec);
+                    safety++;
+                    this.tick();
+                }
+
+                const marginVec = Vector.fromAngle(moveAngle, 1 * -direction);
+                this.pos = this.pos.plus(marginVec);
+                this.tick();
+                return; 
+            }
             
             travelled += stepSize;
-            
-            // Enregistrement de l'étape pour le replay
-            this.scene.time += 1;
-            this.scene.timestamps.push(new Timestamp(this.scene.time, this));
+            this.tick();
         }
     }
+    
+    move(dist: number): void {
+        this.applyMovement(this.rad, dist);
+    }
 
-    /**
-     * Déplacement latéral (Strafe).
-     * Mouvement perpendiculaire à l'orientation actuelle sans changer l'angle du regard.
-     */
-    side(dist:number) : void {
-        let travelled = 0;
-        const direction = dist >= 0 ? 1 : -1;
-        const totalDist = Math.abs(dist);
-        // Angle perpendiculaire : +90 degrés (PI/2 radians)
-        const sideAngle = this.rad + (Math.PI / 2);
+    side(dist: number): void {
+        this.applyMovement(this.rad - (Math.PI / 2), dist);
+    }
 
-        while (travelled < totalDist) {
-            const stepSize = Math.min(this.speed, totalDist - travelled);
+    turn(angle: number): void {
+        const direction = angle > 0 ? 1 : -1;
+        let remainingAngle = Math.abs(angle);
+        const rotationSpeed = this.speed * 0.1;
+
+        while (remainingAngle > 0) {
+            const step = Math.min(rotationSpeed, remainingAngle);
+            this.rad += step * direction * (Math.PI / 180);
             
-            // On utilise l'angle décalé de 90°
-            const vec = Vector.fromAngle(sideAngle, stepSize * direction);
-            this.pos = this.pos.plus(vec);
+            remainingAngle -= step;
             
-            travelled += stepSize;
-
-            this.scene.time += 1;
-            this.scene.timestamps.push(new Timestamp(this.scene.time, this));
+            this.tick();
         }
     }
 
     getRay(){
-        // Rayon pour les capteurs (ex: lidar) projeté devant le robot
         return new Ray(this.pos, Vector.fromAngle(this.rad, 10000).scale(-1));
     }
 }
@@ -108,10 +175,7 @@ export class Timestamp extends Robot{
     time:number;
 
     constructor(time:number, robot:Robot){
-        // Copie des propriétés physiques du robot à un instant T
         super(robot.pos.scale(1), robot.size.scale(1), robot.rad, robot.speed, robot.scene);
-        // On écrase le rad car le constructeur attend des degrés mais robot.rad est déjà en radians
-        // Note: super() convertit en radians, donc on remet la valeur brute
         this.rad = robot.rad; 
         this.time = time;
     }
