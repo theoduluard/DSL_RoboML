@@ -28,16 +28,28 @@ export class RoboMLCompiler implements RoboMLVisitor {
         code += `#include <PinChangeInt.h>\n`;
         code += `#include <PinChangeIntConfig.h>\n`;
         code += `#include <EEPROM.h>\n`;
+        code += `#define _NAMIKI_MOTOR \n`;
         code += `#include <TimerOne.h>\n`;
+        code += `#include <fuzzy_table.h>\n`;
+        code += `#include <PID_Beta6.h>\n`;
         code += `#include <MotorWheel.h>\n`;
         code += `#include <Omni4WD.h>\n\n`;
 
         // Initialisation physique réelle du robot
         code += `// Configuration des moteurs (Pins standards pour Omni4WD)\n`;
-        code += `MotorWheel wheel1(9, 8, 6, 7, 1);\n`;
-        code += `MotorWheel wheel2(10, 11, 14, 15, 1);\n`;
-        code += `MotorWheel wheel3(3, 2, 4, 5, 1);\n`;
-        code += `MotorWheel wheel4(12, 13, 16, 17, 1);\n\n`;
+
+        code += `irqISR(irq1, isr1);\n
+MotorWheel wheel1(3, 2, 4, 5, &irq1);\n`;
+
+        code += `irqISR(irq2, isr2);\n
+MotorWheel wheel2(11, 12, 14, 15, &irq2);\n`;
+
+        code += `irqISR(irq3, isr3);\n
+MotorWheel wheel3(9, 8, 16, 17, &irq3);\n`;
+
+        code += `irqISR(irq4, isr4);\n
+MotorWheel wheel4(10, 7, 18, 19, &irq4);\n\n`;
+
         code += `Omni4WD Omni(&wheel1, &wheel2, &wheel3, &wheel4);\n\n`;
 
         // Fonction utilitaire pour le capteur
