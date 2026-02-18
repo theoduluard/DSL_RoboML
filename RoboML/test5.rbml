@@ -1,0 +1,21 @@
+let void entry() {
+    // Initialisation de la vitesse (optionnel mais conseillé)
+    setSpeed(100 in mm)
+    
+    // Variable compteur pour gérer la boucle
+    var number i = 0
+
+    // On répète 36 fois la séquence pour faire un tour complet (360°)
+    // Hypothèse : 36 segments * 10 unités de rotation ≈ 1 tour complet
+    Loop i < 36 {
+        // 1. Avancer d'un petit pas (ex: 5 cm)
+        Forward 5 in cm
+
+        // 2. Tourner légèrement à droite
+        // La valeur '10' dépendra du calibrage physique du robot (durée ou angle)
+        Clock 10 
+
+        // Incrémentation du compteur
+        i = i + 1
+    }
+}
