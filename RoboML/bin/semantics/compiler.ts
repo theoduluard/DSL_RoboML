@@ -24,29 +24,44 @@ export class RoboMLCompiler implements RoboMLVisitor {
     visitRoboMLProgram(node: RoboMLProgram): any {
         let code = `// --- Auto-generated Arduino Code for RoboML ---\n\n`;
 
-        // Includes
+        // --- CORRECTION 1 & 2 : Ordre des includes et définition Moteur ---
         code += `#include <PinChangeInt.h>\n`;
         code += `#include <PinChangeIntConfig.h>\n`;
         code += `#include <EEPROM.h>\n`;
-        code += `#include <TimerOne.h>\n`;
+        code += `#define _NAMIKI_MOTOR\n`; // Indispensable avant les libs Omni
+        // code += `#include <TimerOne.h>\n`; // SUPPRIMÉ : Cause des conflits
+        code += `#include <fuzzy_table.h>\n`;
+        code += `#include <PID_Beta6.h>\n`;
         code += `#include <MotorWheel.h>\n`;
         code += `#include <Omni4WD.h>\n\n`;
 
         // Initialisation physique réelle du robot
         code += `// Configuration des moteurs (Pins standards pour Omni4WD)\n`;
-        code += `MotorWheel wheel1(9, 8, 6, 7, 1);\n`;
-        code += `MotorWheel wheel2(10, 11, 14, 15, 1);\n`;
-        code += `MotorWheel wheel3(3, 2, 4, 5, 1);\n`;
-        code += `MotorWheel wheel4(12, 13, 16, 17, 1);\n\n`;
+
+        code += `irqISR(irq1, isr1);\nMotorWheel wheel1(3, 2, 4, 5, &irq1);\n`;
+        code += `irqISR(irq2, isr2);\nMotorWheel wheel2(11, 12, 14, 15, &irq2);\n`;
+        code += `irqISR(irq3, isr3);\nMotorWheel wheel3(9, 8, 16, 17, &irq3);\n`;
+        code += `irqISR(irq4, isr4);\nMotorWheel wheel4(10, 7, 18, 19, &irq4);\n\n`;
+
         code += `Omni4WD Omni(&wheel1, &wheel2, &wheel3, &wheel4);\n\n`;
 
         // Fonction utilitaire pour le capteur
         code += `float getUltrasonicDistance() {\n`;
-        code += `  // Simulation d'une valeur de capteur (à remplacer par la lecture réelle si nécessaire)\n`;
+        code += `  // Simulation d'une valeur de capteur\n`;
         code += `  return 200.0;\n`;
         code += `}\n\n`;
 
         code += `float currentSpeed = 50.0; // Vitesse par défaut\n\n`;
+
+        // --- CORRECTION 3 : Ajout de la fonction delayWithPID ---
+        code += `// Fonction de délai qui maintient le PID actif\n`;
+        code += `void delayWithPID(unsigned long durationMs) {\n`;
+        code += `  unsigned long startTime = millis();\n`;
+        code += `  while (millis() - startTime < durationMs) {\n`;
+        code += `    Omni.PIDRegulate();\n`;
+        code += `    delay(5);\n`;
+        code += `  }\n`;
+        code += `}\n\n`;
 
         // Génération de toutes les fonctions déclarées
         if (node.function) {
@@ -57,10 +72,10 @@ export class RoboMLCompiler implements RoboMLVisitor {
 
         code += `void setup() {\n`;
         code += `  Serial.begin(9600);\n`;
-        code += `  TCCR1B=TCCR1B&0xf8|0x01;\n`;
-        code += `  TCCR2B=TCCR2B&0xf8|0x01;\n\n`;
+        code += `  TCCR1B=TCCR1B & 0xf8 | 0x01;\n`;
+        code += `  TCCR2B=TCCR2B & 0xf8 | 0x01;\n\n`;
 
-        code += `  // Activation de la régulation PID (standard pour ce robot)\n`;
+        code += `  // Activation de la régulation PID\n`;
         code += `  Omni.PIDEnable(0.31, 0.01, 0, 10);\n\n`;
 
         code += `  // --- Début du programme Entry --- \n`;
@@ -167,9 +182,8 @@ export class RoboMLCompiler implements RoboMLVisitor {
     }
 
     // ==========================================
-    // Mouvements & Robot
+    // Mouvements & Robot (AVEC CORRECTION PID)
     // ==========================================
-    // En Arduino, la distance se gère généralement avec un délai : Temps = Distance / Vitesse
 
     visitMovement(node: Movement): any { return ""; }
     visitRotation(node: Rotation): any { return ""; }
@@ -178,25 +192,29 @@ export class RoboMLCompiler implements RoboMLVisitor {
     visitForward(node: Forward): any {
         const dist = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
-        return `Omni.setCarAdvance(currentSpeed); delay((${dist} * ${unitFactor}) / currentSpeed * 1000); Omni.setCarStop();`;
+        // Utilisation de delayWithPID
+        return `Omni.setCarAdvance(currentSpeed); delayWithPID((${dist} * ${unitFactor}) / currentSpeed * 1000); Omni.setCarStop();`;
     }
 
     visitBackward(node: Backward): any {
         const dist = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
-        return `Omni.setCarBackoff(currentSpeed); delay((${dist} * ${unitFactor}) / currentSpeed * 1000); Omni.setCarStop();`;
+        // Utilisation de delayWithPID
+        return `Omni.setCarBackoff(currentSpeed); delayWithPID((${dist} * ${unitFactor}) / currentSpeed * 1000); Omni.setCarStop();`;
     }
 
     visitLeft(node: Left): any {
         const dist = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
-        return `Omni.setCarLeft(currentSpeed); delay((${dist} * ${unitFactor}) / currentSpeed * 1000); Omni.setCarStop();`;
+        // Utilisation de delayWithPID
+        return `Omni.setCarLeft(currentSpeed); delayWithPID((${dist} * ${unitFactor}) / currentSpeed * 1000); Omni.setCarStop();`;
     }
 
     visitRight(node: Right): any {
         const dist = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
-        return `Omni.setCarRight(currentSpeed); delay((${dist} * ${unitFactor}) / currentSpeed * 1000); Omni.setCarStop();`;
+        // Utilisation de delayWithPID
+        return `Omni.setCarRight(currentSpeed); delayWithPID((${dist} * ${unitFactor}) / currentSpeed * 1000); Omni.setCarStop();`;
     }
 
     visitSpeedSetter(node: SpeedSetter): any {
@@ -207,13 +225,14 @@ export class RoboMLCompiler implements RoboMLVisitor {
 
     visitClock(node: Clock): any {
         const angle = node.expression.accept(this);
-        // Le délai devra être ajusté selon la physique réelle du robot pour un angle donné
-        return `Omni.setCarRotateRight(currentSpeed); delay(${angle} * 10); Omni.setCarStop();`;
+        // Utilisation de delayWithPID
+        return `Omni.setCarRotateRight(currentSpeed); delayWithPID(${angle} * 9); Omni.setCarStop();`;
     }
 
     visitUnclock(node: Unclock): any {
         const angle = node.expression.accept(this);
-        return `Omni.setCarRotateLeft(currentSpeed); delay(${angle} * 10); Omni.setCarStop();`;
+        // Utilisation de delayWithPID
+        return `Omni.setCarRotateLeft(currentSpeed); delayWithPID(${angle} * 9); Omni.setCarStop();`;
     }
 
     // ==========================================
@@ -257,8 +276,6 @@ export class RoboMLCompiler implements RoboMLVisitor {
 
     visitObstacleDistanceGetter(node: ObstacleDistanceGetter): any {
         const unitFactor = node.distanceUnit.accept(this);
-        // Supposons que le robot a un capteur ultrason branché et une fonction générique getUltrasonicDistance()
-        // Cette fonction devra potentiellement être définie par l'étudiant dans l'exemple Arduino
         return `(getUltrasonicDistance() / ${unitFactor})`;
     }
 
