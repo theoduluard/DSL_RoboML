@@ -1,29 +1,20 @@
 import {
     RoboMLVisitor,
     RoboMLProgram, EntryFunc, Func, Statement,
-    // Structures de contrôle
     If, Loop, CallStmt, Return,
-    // Mouvements et Actions
     Forward, Backward, Left, Right, SpeedSetter, Clock, Unclock,
-    // Variables
     VarDecl, VarAssign, VarCallExpr, Declaration, Parameter,
-    // Expressions & Opérations
     Expression, BinaryExpr, ArithmeticExpr, LogicExpr, ComparisonExpr,
     PlusOp, MinusOp, MultOp, DivOp,
     AndOp, OrOp,
     EqualOp, DiffOp, SupOp, InfOp,
-    // Constantes et Primitives
     NumberConst, BooleanConst, FuncCall,
-    // Capteurs
     SensorExpr, ObstacleDistanceGetter, TimeGetter,
-    // Types et Unités
     Type, Datatype, BooleanType, NumberType, VoidType,
     DistanceUnit, Centimeters, Meters, Millimeters,
-    // Abstract types
     ControlStruct, Primitive, Movement, Rotation
 } from "./robo-ml-visitor.js";
 
-// Assurez-vous que ces chemins sont corrects par rapport à votre dossier semantics
 import { Robot } from "../../interpreter/src/web/simulator/entities.js";
 import { Scene } from "../../interpreter/src/web/simulator/scene.js";
 
@@ -37,7 +28,6 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         this.scopeStack.push(new Map<string, any>());
     }
 
-    // --- Helpers Gestion Variables ---
     private setVariable(name: string, value: any) {
         for (let i = this.scopeStack.length - 1; i >= 0; i--) {
             if (this.scopeStack[i].has(name)) {
@@ -67,7 +57,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         return this.robot.scene;
     }
 
-    visitEntryFunc(node: EntryFunc): any {
+    visitEntryFunc(node: EntryFunc): void {
         this.scopeStack.push(new Map());
         try {
             for (const stmt of node.statement) {
@@ -83,7 +73,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         this.scopeStack.pop();
     }
 
-    visitFunc(node: Func): any { 
+    visitFunc(node: Func): void { 
         this.scopeStack.push(new Map());
         try {
             for (const stmt of node.statement) {
@@ -104,12 +94,12 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     // Statements
     // ==========================================
 
-    visitStatement(node: Statement): any { return undefined; }
-    visitControlStruct(node: ControlStruct): any { return undefined; }
+    visitStatement(node: Statement): undefined { return undefined; }
+    visitControlStruct(node: ControlStruct): undefined { return undefined; }
 
-    visitLoop(node: Loop): any {
+    visitLoop(node: Loop): void {
         let safeGuard = 0;
-        while (node.expression.accept(this) === true && safeGuard <= 10000) {
+        while (node.expression.accept(this) === true) {
             for (const stmt of node.body) {
                 stmt.accept(this);
             }
@@ -117,7 +107,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         }
     }
 
-    visitIf(node: If): any {
+    visitIf(node: If): void {
         if (node.expression.accept(this) === true) {
             for (const stmt of node.thenBody) {
                 stmt.accept(this);
@@ -133,7 +123,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         return node.funcCall.accept(this);
     }
 
-    visitFuncCall(node: FuncCall): any {
+    visitFuncCall(node: FuncCall): ( void | number | boolean | undefined ) {
         const func = node.function.ref;
         if (!func) return undefined;
 
@@ -146,7 +136,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
 
         this.scopeStack.push(functionScope);
 
-        let returnValue: any = undefined;
+        let returnValue: ( void | number | boolean | undefined ) = undefined;
         try {
             for (const stmt of func.statement) {
                 stmt.accept(this);
@@ -163,7 +153,7 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         return returnValue;
     }
 
-    visitReturn(node: Return): any {
+    visitReturn(node: Return): void {
         const value = node.expression ? node.expression.accept(this) : undefined;
         throw new ReturnException(value);
     }
@@ -172,14 +162,14 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     // Variables
     // ==========================================
 
-    visitDeclaration(node: Declaration): any { return undefined; }
+    visitDeclaration(node: Declaration): undefined { return undefined; }
 
-    visitVarDecl(node: VarDecl): any {
+    visitVarDecl(node: VarDecl): void {
         const value = node.expression ? node.expression.accept(this) : this.defaultValue(node.datatype);
         this.scopeStack[this.scopeStack.length - 1].set(node.name, value);
     }
 
-    visitVarAssign(node: VarAssign): any {
+    visitVarAssign(node: VarAssign): void {
         const value = node.expression.accept(this);
         const varName = node.varCallExpr.declaration.ref?.name;
         if (varName) {
@@ -187,52 +177,52 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         }
     }
 
-    visitParameter(node: Parameter): any { return undefined; }
+    visitParameter(node: Parameter): undefined { return undefined; }
 
     // ==========================================
     // Mouvements & Robot
     // ==========================================
 
-    visitMovement(node: Movement): any { return undefined; }
-    visitRotation(node: Rotation): any { return undefined; }
-    visitPrimitive(node: Primitive): any { return undefined; }
+    visitMovement(node: Movement): undefined { return undefined; }
+    visitRotation(node: Rotation): undefined { return undefined; }
+    visitPrimitive(node: Primitive): undefined { return undefined; }
 
-    visitForward(node: Forward): any {
+    visitForward(node: Forward): void {
         const dist = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
         this.robot.move(dist * unitFactor);
     }
 
-    visitBackward(node: Backward): any {
+    visitBackward(node: Backward): void {
         const dist = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
         this.robot.move(-dist * unitFactor);
     }
 
-    visitLeft(node: Left): any {
+    visitLeft(node: Left): void {
         const dist = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
         this.robot.side(dist * unitFactor);
     }
 
-    visitRight(node: Right): any {
+    visitRight(node: Right): void {
         const dist = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
         this.robot.side(-dist * unitFactor);
     }
 
-    visitSpeedSetter(node: SpeedSetter): any {
+    visitSpeedSetter(node: SpeedSetter): void {
         const speed = node.expression.accept(this);
         const unitFactor = node.distanceUnit.accept(this);
         this.robot.speed = speed * unitFactor;
     }
 
-    visitClock(node: Clock): any {
+    visitClock(node: Clock): void {
         const angle = node.expression.accept(this);
         this.robot.turn(angle);
     }
 
-    visitUnclock(node: Unclock): any {
+    visitUnclock(node: Unclock): void {
         const angle = node.expression.accept(this);
         this.robot.turn(-angle);
     }
@@ -241,41 +231,41 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     // Opérations
     // ==========================================
 
-    visitExpression(node: Expression): any { return undefined; }
-    visitBinaryExpr(node: BinaryExpr): any { return undefined; }
-    visitArithmeticExpr(node: ArithmeticExpr): any { return undefined; }
-    visitLogicExpr(node: LogicExpr): any { return undefined; }
-    visitComparisonExpr(node: ComparisonExpr): any { return undefined; }
+    visitExpression(node: Expression): undefined { return undefined; }
+    visitBinaryExpr(node: BinaryExpr): undefined { return undefined; }
+    visitArithmeticExpr(node: ArithmeticExpr): undefined { return undefined; }
+    visitLogicExpr(node: LogicExpr): undefined { return undefined; }
+    visitComparisonExpr(node: ComparisonExpr): undefined { return undefined; }
 
-    visitPlusOp(node: PlusOp): any { return node.leftExpr.accept(this) + node.rightExpr.accept(this); }
-    visitMinusOp(node: MinusOp): any { return node.leftExpr.accept(this) - node.rightExpr.accept(this); }
-    visitMultOp(node: MultOp): any { return node.leftExpr.accept(this) * node.rightExpr.accept(this); }
-    visitDivOp(node: DivOp): any { return node.leftExpr.accept(this) / node.rightExpr.accept(this); }
+    visitPlusOp(node: PlusOp): number { return node.leftExpr.accept(this) + node.rightExpr.accept(this); }
+    visitMinusOp(node: MinusOp): number { return node.leftExpr.accept(this) - node.rightExpr.accept(this); }
+    visitMultOp(node: MultOp): number { return node.leftExpr.accept(this) * node.rightExpr.accept(this); }
+    visitDivOp(node: DivOp): number { return node.leftExpr.accept(this) / node.rightExpr.accept(this); }
 
-    visitAndOp(node: AndOp): any { return node.leftExpr.accept(this) && node.rightExpr.accept(this); }
-    visitOrOp(node: OrOp): any { return node.leftExpr.accept(this) || node.rightExpr.accept(this); }
+    visitAndOp(node: AndOp): boolean { return node.leftExpr.accept(this) && node.rightExpr.accept(this); }
+    visitOrOp(node: OrOp): boolean { return node.leftExpr.accept(this) || node.rightExpr.accept(this); }
 
-    visitEqualOp(node: EqualOp): any { return node.leftExpr.accept(this) === node.rightExpr.accept(this); }
-    visitDiffOp(node: DiffOp): any { return node.leftExpr.accept(this) !== node.rightExpr.accept(this); }
-    visitInfOp(node: InfOp): any { return node.leftExpr.accept(this) < node.rightExpr.accept(this); }
-    visitSupOp(node: SupOp): any { return node.leftExpr.accept(this) > node.rightExpr.accept(this); }
+    visitEqualOp(node: EqualOp): boolean { return node.leftExpr.accept(this) === node.rightExpr.accept(this); }
+    visitDiffOp(node: DiffOp): boolean { return node.leftExpr.accept(this) !== node.rightExpr.accept(this); }
+    visitInfOp(node: InfOp): boolean { return node.leftExpr.accept(this) < node.rightExpr.accept(this); }
+    visitSupOp(node: SupOp): boolean { return node.leftExpr.accept(this) > node.rightExpr.accept(this); }
 
     // ==========================================
     // Primitives & Sensors
     // ==========================================
 
-    visitNumberConst(node: NumberConst): any { return node.value; }
-    visitBooleanConst(node: BooleanConst): any { return node.value; }
+    visitNumberConst(node: NumberConst): number { return node.value; }
+    visitBooleanConst(node: BooleanConst): boolean { return node.value; }
 
-    visitVarCallExpr(node: VarCallExpr): any {
+    visitVarCallExpr(node: VarCallExpr): number {
         const name = node.declaration.ref?.name;
         if (name) return this.getVariable(name);
         return 0;
     }
 
-    visitSensorExpr(node: SensorExpr): any { return undefined; }
+    visitSensorExpr(node: SensorExpr): undefined { return undefined; }
 
-    visitObstacleDistanceGetter(node: ObstacleDistanceGetter): any {
+    visitObstacleDistanceGetter(node: ObstacleDistanceGetter): number {
         const ray = this.robot.getRay();
         let minDistance = Infinity;
 
@@ -297,10 +287,11 @@ export class RoboMLInterpreter implements RoboMLVisitor {
         if (minDistance === Infinity) minDistance = 1000;
 
         const unitFactor = node.distanceUnit.accept(this);
+
         return minDistance / unitFactor;
     }
 
-    visitTimeGetter(node: TimeGetter): any {
+    visitTimeGetter(node: TimeGetter): number {
         return Date.now();
     }
 
@@ -311,17 +302,17 @@ export class RoboMLInterpreter implements RoboMLVisitor {
     visitDistanceUnit(node: DistanceUnit): any { return undefined; }
 
     // Facteurs de conversion vers l'unité de base du simulateur (supposons cm)
-    visitCentimeters(node: Centimeters): any { return 10; }
-    visitMeters(node: Meters): any { return 1000; }
-    visitMillimeters(node: Millimeters): any { return 1; }
+    visitCentimeters(node: Centimeters): number { return 10; }
+    visitMeters(node: Meters): number { return 1000; }
+    visitMillimeters(node: Millimeters): number { return 1; }
 
-    visitType(node: Type): any { return undefined; }
-    visitDatatype(node: Datatype): any { return undefined; }
-    visitBooleanType(node: BooleanType): any { return false; }
-    visitNumberType(node: NumberType): any { return 0; }
-    visitVoidType(node: VoidType): any { return undefined; }
+    visitType(node: Type): undefined { return undefined; }
+    visitDatatype(node: Datatype): undefined { return undefined; }
+    visitBooleanType(node: BooleanType): boolean { return false; }
+    visitNumberType(node: NumberType): number { return 0; }
+    visitVoidType(node: VoidType): undefined { return undefined; }
 
-    private defaultValue(datatype: Datatype): any {
+    private defaultValue(datatype: Datatype): (number | boolean | undefined) {
         if (datatype.$type === 'NumberType') return 0;
         if (datatype.$type === 'BooleanType') return false;
         return undefined;

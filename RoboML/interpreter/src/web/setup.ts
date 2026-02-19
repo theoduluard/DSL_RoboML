@@ -27,8 +27,6 @@ export function setup(client: MonacoLanguageClient, uri: string) {
         if (event.target == errorModal) errorModal.style.display = "none";
     } 
 
-    
-
     client.onNotification('custom/validationResult', (result: { status: 'ok' | 'error', message: string }) => {
         if (result.status === 'ok') {
             validModal.style.display = "block";
